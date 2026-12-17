@@ -16,21 +16,23 @@ notifikasi update dinyalakan.
 - **Persen**: diskon + pajak, persen dari angka, perubahan persen
 - **Keuangan**: simulasi cicilan (efektif/flat), tabungan bunga majemuk,
   bagi tagihan
-- **BMI & Kesehatan**: BMI dengan indikator skala dan rentang berat ideal
+- **Kesehatan**: BMI dengan indikator skala dan rentang berat ideal
   (kg/cm atau lb/inci), BMR, TDEE dan kebutuhan kalori harian berdasarkan
   tingkat aktivitas, berat badan ideal, perkiraan lemak tubuh, kebutuhan
   air minum harian, zona detak jantung latihan, dan tanggal perkiraan
   lahir dari HPHT. Hasil kesehatan adalah perkiraan umum, bukan nasihat
   medis.
-- **Lanjutan**: grafik fungsi f(x), persamaan kuadrat dan linear,
+- **Lainnya** berisi alat lanjutan: grafik fungsi f(x), persamaan kuadrat dan linear,
   kalkulator pecahan, matriks 2×2 (determinan, invers, tambah, kali),
   statistik dasar (rata-rata, median, modus, simpangan baku), dan mode
   programmer (BIN/OCT/DEC/HEX, AND/OR/XOR/NOT, geser bit)
-- **Timer** hitung mundur dengan notifikasi selesai, umur & selisih
-  tanggal, kurs mata uang manual
+- Timer hitung mundur dengan notifikasi selesai, umur & selisih
+  tanggal, dan kurs mata uang manual juga ada di **Lainnya**
 - **Notifikasi** lengkap beserta izinnya: diminta saat pertama kali
-  dibuka (boleh ditolak), pengingat minum air berkala, pengingat
-  kesehatan harian, notifikasi update versi baru dari GitHub, dan
+  dibuka (boleh ditolak), pengingat minum air berkala (interval
+  30/60/90/120 menit), pengingat kesehatan harian pada jam pilihan
+  (default 08.00), notifikasi hasil perhitungan, notifikasi update
+  versi baru dari GitHub, dan
   notifikasi timer selesai — masing-masing bisa dinyalakan/dimatikan di
   Pengaturan, ada jam tenang 22.00–07.00 untuk pengingat berkala
 - **Riwayat** perhitungan tersimpan lokal; hasil bisa dipakai lagi,
@@ -56,7 +58,7 @@ Butuh JDK 17 dan Android SDK (platform + build-tools), lalu:
 KS_PASS='kata-sandi-keystore-lokalmu' ./build.sh
 ```
 
-Hasilnya `KalkulatorQ.apk` (package `com.kalkulatorq.app`, versi 1.1.1).
+Hasilnya `KalkulatorQ.apk` (package `com.kalkulatorq.app`, versi 1.1.2).
 Build pertama membuat keystore lokal `keystore.jks` dengan kata sandi dari
 `KS_PASS`; build berikutnya memakai keystore yang sama supaya APK baru
 bisa menimpa versi lama. **Jangan unggah keystore atau kata sandinya ke

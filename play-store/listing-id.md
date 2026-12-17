@@ -37,8 +37,9 @@ build with 💕 by Aliffatur
 ## Kategori
 Alat (Tools)
 
-## Catatan rilis v1.1.1
-Mode Lanjutan baru (grafik fungsi, persamaan, pecahan, matriks, statistik,
-programmer), Kalkulator BMI & Kesehatan lengkap, timer, notifikasi
-pengingat air/kesehatan/update dengan izin pertama install, ikon adaptif,
-dan splash screen.
+## Catatan rilis v1.1.2
+Disamakan dengan versi Space: 6 mode (Kalkulator, Konversi, Persen,
+Keuangan, Kesehatan, Lainnya berisi alat lanjutan dan timer), interval
+pengingat air 30/60/90/120 menit, jam pengingat kesehatan harian yang
+bisa diatur, dan notifikasi hasil perhitungan. Perbaikan crash v1.1.1
+tetap dipertahankan.

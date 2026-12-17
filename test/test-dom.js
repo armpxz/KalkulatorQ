@@ -53,7 +53,7 @@ function queryAll(sel, pool) { return (pool || registry).filter(el => matches(el
 const byId = {};
 function el(id, tag) { if (!byId[id]) { byId[id] = new El(tag || "div"); byId[id].id = id; } return byId[id]; }
 // Panel & segmen yang di HTML asli sudah ada isinya
-for (const p of ["calc","conv","pct","fin","bmi","adv","other","hist","set"]) { const e = el("panel-" + p, "section"); e._classes.add("panel"); }
+for (const p of ["calc","conv","pct","fin","bmi","other","hist","set"]) { const e = el("panel-" + p, "section"); e._classes.add("panel"); }
 el("panel-calc")._classes.add("on"); // seperti HTML asli
 for (const m of ["disc","of","change"]) { const b = new El("button"); b.setAttribute("data-pct", m); el("pctSeg").children.push(b); el("pct-" + m); }
 for (const m of ["loan","save","split"]) { const b = new El("button"); b.setAttribute("data-fin", m); el("finSeg").children.push(b); el("fin-" + m); }
@@ -95,7 +95,7 @@ function check(label, cond) { console.log((cond ? "PASS " : "FAIL ") + label); i
 check("tidak ada var history global", !/^\s*var\s+history\b/m.test(scripts.join("\n")));
 check("inisialisasi selesai (__kqReady)", sandbox.__kqReady === true);
 check("init bahasa id", app.settings.lang === "id");
-check("tab terbangun 9", queryAll(".tab").length >= 9);
+check("tab terbangun 8 (6 mode + Riwayat + Pengaturan)", queryAll(".tab").length >= 8);
 // Hitung 12+8×3 lewat tombol
 "12+8×3".split("").forEach(k => app.press(k));
 app.press("=");
@@ -149,8 +149,13 @@ check("grafik terplot", el("gResult").innerHTML.includes("x^2"));
 // Notifikasi & timer
 el("ntWater").checked = false; el("ntWater").onchange.call(el("ntWater"));
 check("saklar notifikasi air mati", app.settings.notif.water === false);
-el("ntWaterHours").value = "3"; el("ntWaterHours").onchange.call(el("ntWaterHours"));
-check("interval air 3 jam", app.settings.notif.waterHours === 3);
+el("ntWaterMinutes").value = "90"; el("ntWaterMinutes").onchange.call(el("ntWaterMinutes"));
+check("interval air 90 menit", app.settings.notif.waterMinutes === 90);
+el("ntHealthTime").value = "07:30"; el("ntHealthTime").onchange.call(el("ntHealthTime"));
+check("jam kesehatan 07:30", app.settings.notif.healthTime === "07:30");
+el("ntResult").checked = false; el("ntResult").onchange.call(el("ntResult"));
+check("saklar notifikasi hasil mati", app.settings.notif.result === false);
+check("tab Kesehatan", queryAll(".tab").some(b => ["Kesehatan","Health"].includes(b.textContent)));
 check("status izin tampil", el("notifPermStatus").textContent.length > 0);
 el("tmMin").value = "0"; el("tmSec").value = "30"; el("tmStart").onclick();
 check("timer berjalan", el("tmDisplay").textContent === "00:30");

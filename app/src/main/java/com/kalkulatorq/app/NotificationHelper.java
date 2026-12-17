@@ -37,11 +37,13 @@ public final class NotificationHelper {
     static final String CH_HEALTH = "health";
     static final String CH_UPDATE = "update";
     static final String CH_TIMER = "timer";
+    static final String CH_RESULT = "result";
     private static final int JOB_WATER = 4101;
     private static final int JOB_HEALTH = 4102;
     private static final int JOB_UPDATE = 4103;
     private static final int REQ_TIMER = 4201;
-    static final String CURRENT_VERSION = "1.1.1";
+    private static final int REQ_HEALTH = 4202;
+    static final String CURRENT_VERSION = "1.1.2";
     static final String RELEASES_URL = "https://github.com/armpxz/KalkulatorQ/releases";
 
     private NotificationHelper() {}
@@ -60,8 +62,16 @@ public final class NotificationHelper {
             e.putBoolean("health", o.optBoolean("health", true));
             e.putBoolean("update", o.optBoolean("update", true));
             e.putBoolean("timer", o.optBoolean("timer", true));
+            e.putBoolean("result", o.optBoolean("result", true));
             e.putBoolean("quiet", o.optBoolean("quiet", true));
-            e.putInt("waterHours", Math.max(1, Math.min(8, o.optInt("waterHours", 2))));
+            int wm = o.optInt("waterMinutes", 0);
+            if (wm != 30 && wm != 60 && wm != 90 && wm != 120) {
+                int oldHours = prefs(ctx).getInt("waterHours", 2);
+                wm = Math.max(30, Math.min(120, oldHours * 60));
+            }
+            e.putInt("waterMinutes", wm);
+            String ht = o.optString("healthTime", "08:00");
+            e.putString("healthTime", ht.matches("\\d{2}:\\d{2}") ? ht : "08:00");
             JSONObject texts = o.optJSONObject("texts");
             if (texts != null) {
                 java.util.Iterator<String> keys = texts.keys();
@@ -113,21 +123,20 @@ public final class NotificationHelper {
 
             try {
                 if (master && p.getBoolean("water", true)) {
-                    long hours = Math.max(1, Math.min(8, p.getInt("waterHours", 2)));
+                    int minutes = p.getInt("waterMinutes", 60);
+                    if (minutes != 30 && minutes != 60 && minutes != 90 && minutes != 120)
+                        minutes = 60;
+                    long period = minutes * 60_000L;
                     js.schedule(job(JOB_WATER, svc, "water")
-                            .setPeriodic(hours * 3600_000L, flex).build());
+                            .setPeriodic(period, Math.min(flex, period / 2)).build());
                 } else {
                     js.cancel(JOB_WATER);
                 }
             } catch (Exception ignored) {
             }
             try {
-                if (master && p.getBoolean("health", true)) {
-                    js.schedule(job(JOB_HEALTH, svc, "health")
-                            .setPeriodic(24 * 3600_000L, flex).build());
-                } else {
-                    js.cancel(JOB_HEALTH);
-                }
+                js.cancel(JOB_HEALTH); // diganti alarm harian pada jam pilihan
+                scheduleHealthAlarm(ctx, master && p.getBoolean("health", true));
             } catch (Exception ignored) {
             }
             try {
@@ -173,6 +182,8 @@ public final class NotificationHelper {
                 txt(ctx, "chUpdate", "Update aplikasi"), NotificationManager.IMPORTANCE_DEFAULT));
         nm.createNotificationChannel(new NotificationChannel(CH_TIMER,
                 txt(ctx, "chTimer", "Timer"), NotificationManager.IMPORTANCE_HIGH));
+        nm.createNotificationChannel(new NotificationChannel(CH_RESULT,
+                txt(ctx, "chResult", "Hasil perhitungan"), NotificationManager.IMPORTANCE_DEFAULT));
         } catch (Exception ignored) {
         }
     }
@@ -285,6 +296,65 @@ public final class NotificationHelper {
             return Integer.parseInt(s.replaceAll("[^0-9]", ""));
         } catch (Exception e) {
             return 0;
+        }
+    }
+
+    /** Alarm harian pengingat kesehatan pada jam pilihan (default 08:00). */
+    static void scheduleHealthAlarm(Context ctx, boolean enabled) {
+        try {
+            AlarmManager am = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
+            if (am == null) return;
+            Intent i = new Intent(ctx, TimerReceiver.class);
+            i.putExtra("kind", "health");
+            PendingIntent pi = PendingIntent.getBroadcast(ctx, REQ_HEALTH, i,
+                    PendingIntent.FLAG_UPDATE_CURRENT | PendingIntent.FLAG_IMMUTABLE);
+            if (!enabled) {
+                am.cancel(pi);
+                return;
+            }
+            String ht = prefs(ctx).getString("healthTime", "08:00");
+            int hour = 8, minute = 0;
+            try {
+                String[] parts = ht.split(":");
+                hour = Math.max(0, Math.min(23, Integer.parseInt(parts[0])));
+                minute = Math.max(0, Math.min(59, Integer.parseInt(parts[1])));
+            } catch (Exception ignored) {
+            }
+            Calendar cal = Calendar.getInstance();
+            cal.set(Calendar.HOUR_OF_DAY, hour);
+            cal.set(Calendar.MINUTE, minute);
+            cal.set(Calendar.SECOND, 0);
+            cal.set(Calendar.MILLISECOND, 0);
+            if (cal.getTimeInMillis() <= System.currentTimeMillis())
+                cal.add(Calendar.DAY_OF_YEAR, 1);
+            am.setInexactRepeating(AlarmManager.RTC_WAKEUP,
+                    cal.getTimeInMillis(), AlarmManager.INTERVAL_DAY, pi);
+        } catch (Exception ignored) {
+        }
+    }
+
+    static void healthFired(Context ctx) {
+        try {
+            SharedPreferences p = prefs(ctx);
+            if (!p.getBoolean("health", true) || quietNow(ctx)) return;
+            notify(ctx, 5102, CH_HEALTH,
+                    txt(ctx, "healthTitle", "Cek kesehatan hari ini"),
+                    txt(ctx, "healthBody", "Hitung BMI, kebutuhan kalori, dan air minummu di KalkulatorQ."),
+                    openAppIntent(ctx, "bmi"));
+        } catch (Exception ignored) {
+        }
+    }
+
+    /** Notifikasi hasil perhitungan seperti Space, bila dinyalakan. */
+    public static void resultFired(Context ctx, String title, String body) {
+        try {
+            if (!prefs(ctx).getBoolean("result", true)) return;
+            notify(ctx, 5105, CH_RESULT,
+                    title == null || title.isEmpty()
+                            ? txt(ctx, "resultTitle", "Hasil perhitungan") : title,
+                    body == null ? "" : body,
+                    openAppIntent(ctx, "hist"));
+        } catch (Exception ignored) {
         }
     }
 

@@ -44,7 +44,7 @@ echo "== aapt2 link"
   -I "$ANDROID_JAR" \
   --manifest "$APP/AndroidManifest.xml" \
   -A "$APP/assets" \
-  --version-code 5 --version-name "1.1.1" \
+  --version-code 6 --version-name "1.1.2" \
   --min-sdk-version 24 --target-sdk-version "$TARGET_SDK" \
   "$OUT/res.zip"
 

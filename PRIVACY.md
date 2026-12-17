@@ -13,14 +13,15 @@ KalkulatorQ tidak mengumpulkan data pribadi apa pun.
   dari internet.
 - Bila kamu mengizinkan notifikasi (diminta saat pertama kali aplikasi
   dibuka, bisa ditolak dan diatur di Pengaturan), pengingat minum air,
-  pengingat kesehatan harian, dan notifikasi timer dibuat lokal di
+  pengingat kesehatan harian, notifikasi hasil perhitungan, dan
+  notifikasi timer dibuat lokal di
   perangkatmu, termasuk menjadwalkan ulang pengingat setelah perangkat
   dinyalakan ulang.
 - Untuk notifikasi update, aplikasi memeriksa release terbaru di GitHub
   (api.github.com/repos/armpxz/KalkulatorQ) secara berkala memakai
   internet. Tidak ada data pribadi yang dikirim dalam pemeriksaan itu.
   Kamu bisa mematikannya di Pengaturan → Notifikasi.
-- Data kesehatan yang kamu masukkan ke Kalkulator BMI & Kesehatan
+- Data kesehatan yang kamu masukkan ke mode Kesehatan
   (berat, tinggi, umur, lingkar tubuh, tanggal haid terakhir, dan
   sebagainya) hanya dipakai untuk perhitungan di perangkatmu dan tidak
   dikirim ke mana pun. Hasil perhitungan kesehatan adalah perkiraan umum

@@ -213,106 +213,8 @@ canvas.graph{width:100%;height:auto;display:block;background:var(--bg);border:1p
 
 <!-- Lainnya -->
 <section class="panel" id="panel-other">
-
   <div class="card">
-    <h2 data-i18n="timerTitle"></h2>
-    <p class="sub" data-i18n="timerNote"></p>
-    <div class="row">
-      <div><label data-i18n="minutes"></label><input id="tmMin" type="number" inputmode="numeric" value="5"></div>
-      <div><label data-i18n="seconds"></label><input id="tmSec" type="number" inputmode="numeric" value="0"></div>
-    </div>
-    <div class="timerbig" id="tmDisplay">05:00</div>
-    <div class="btnrow">
-      <button class="btn" id="tmStart" data-i18n="timerStart"></button>
-      <button class="btn ghost" id="tmCancel" data-i18n="timerCancel"></button>
-    </div>
-  </div>
-  <div class="card">
-    <h2 data-i18n="ageTitle"></h2>
-    <label data-i18n="birthDate"></label><input id="ageBirth" type="date">
-    <label data-i18n="untilDate"></label><input id="ageUntil" type="date">
-    <button class="btn" id="ageCalc" data-i18n="calculate"></button>
-    <div class="result" id="ageResult"></div>
-  </div>
-  <div class="card">
-    <h2 data-i18n="fxTitle"></h2>
-    <p class="sub" data-i18n="fxNote"></p>
-    <label data-i18n="amount"></label><input id="fxAmt" type="number" inputmode="decimal">
-    <div class="row">
-      <div><label data-i18n="fromCurrency"></label><select id="fxFrom"></select></div>
-      <div><label data-i18n="toCurrency"></label><select id="fxTo"></select></div>
-    </div>
-    <label data-i18n="manualRate"></label><input id="fxRate" type="number" inputmode="decimal">
-    <button class="btn" id="fxCalc" data-i18n="calculate"></button>
-    <div class="result" id="fxResult"></div>
-  </div>
-</section>
-
-
-<!-- BMI -->
-<section class="panel" id="panel-bmi">
-  <div class="card">
-    <h2 data-i18n="bmiTitle"></h2>
-    <p class="sub" data-i18n="bmiNote"></p>
-    <div class="row">
-      <div><label data-i18n="weight"></label><input id="bmiW" type="number" inputmode="decimal"></div>
-      <div><label data-i18n="weightUnit"></label>
-        <select id="bmiWUnit"><option value="kg">kg</option><option value="lb">lb</option></select></div>
-    </div>
-    <div class="row">
-      <div><label data-i18n="height"></label><input id="bmiH" type="number" inputmode="decimal"></div>
-      <div><label data-i18n="heightUnit"></label>
-        <select id="bmiHUnit"><option value="cm">cm</option><option value="in">inci / inch</option></select></div>
-    </div>
-    <button class="btn" id="bmiCalc" data-i18n="calculate"></button>
-    <div class="bmibig" id="bmiBig"></div>
-    <div class="bmicat" id="bmiCat"></div>
-    <div class="bmiscale" id="bmiScale" style="display:none"><div class="bmimarker" id="bmiMarker"></div></div>
-    <div class="bmilabels" id="bmiLabels" style="display:none"></div>
-    <div class="result" id="bmiResult"></div>
-  </div>
-
-  <div class="card">
-    <h2 data-i18n="healthTitle"></h2>
-    <p class="sub" data-i18n="healthNote"></p>
-    <div class="row">
-      <div><label data-i18n="sex"></label>
-        <select id="hSex"><option value="male"></option><option value="female"></option></select></div>
-      <div><label data-i18n="ageYears"></label><input id="hAge" type="number" inputmode="numeric"></div>
-    </div>
-    <div class="row">
-      <div><label data-i18n="weight"></label><input id="hWeight" type="number" inputmode="decimal"></div>
-      <div><label data-i18n="height"></label><input id="hHeight" type="number" inputmode="decimal"></div>
-    </div>
-    <label data-i18n="activityLevel"></label>
-    <select id="hActivity">
-      <option value="1.2"></option><option value="1.375"></option><option value="1.55" selected></option>
-      <option value="1.725"></option><option value="1.9"></option>
-    </select>
-    <div class="row">
-      <div><label data-i18n="waistCm"></label><input id="hWaist" type="number" inputmode="decimal"></div>
-      <div><label data-i18n="neckCm"></label><input id="hNeck" type="number" inputmode="decimal"></div>
-    </div>
-    <div class="row">
-      <div><label data-i18n="hipCm"></label><input id="hHip" type="number" inputmode="decimal"></div>
-      <div><label data-i18n="restingHr"></label><input id="hRestHr" type="number" inputmode="numeric"></div>
-    </div>
-    <button class="btn" id="hCalc" data-i18n="calculate"></button>
-    <div class="result" id="hResult"></div>
-    <p class="sub" data-i18n="healthDisclaimer"></p>
-  </div>
-  <div class="card">
-    <h2 data-i18n="dueDateTitle"></h2>
-    <label data-i18n="lmpDate"></label><input id="hLmp" type="date">
-    <button class="btn" id="hDueCalc" data-i18n="calculate"></button>
-    <div class="result" id="hDueResult"></div>
-    <p class="sub" data-i18n="healthDisclaimer"></p>
-  </div>
-</section>
-
-<!-- Lanjutan -->
-<section class="panel" id="panel-adv">
-  <div class="card">
+    <h2 data-i18n="advTitle"></h2>
     <div class="seg wrap" id="advSeg">
       <button data-adv="graph" class="on"></button>
       <button data-adv="eq"></button>
@@ -417,7 +319,103 @@ canvas.graph{width:100%;height:auto;display:block;background:var(--bg);border:1p
       <div class="result matrixout" id="pgResult"></div>
     </div>
   </div>
+
+  <div class="card">
+    <h2 data-i18n="timerTitle"></h2>
+    <p class="sub" data-i18n="timerNote"></p>
+    <div class="row">
+      <div><label data-i18n="minutes"></label><input id="tmMin" type="number" inputmode="numeric" value="5"></div>
+      <div><label data-i18n="seconds"></label><input id="tmSec" type="number" inputmode="numeric" value="0"></div>
+    </div>
+    <div class="timerbig" id="tmDisplay">05:00</div>
+    <div class="btnrow">
+      <button class="btn" id="tmStart" data-i18n="timerStart"></button>
+      <button class="btn ghost" id="tmCancel" data-i18n="timerCancel"></button>
+    </div>
+  </div>
+  <div class="card">
+    <h2 data-i18n="ageTitle"></h2>
+    <label data-i18n="birthDate"></label><input id="ageBirth" type="date">
+    <label data-i18n="untilDate"></label><input id="ageUntil" type="date">
+    <button class="btn" id="ageCalc" data-i18n="calculate"></button>
+    <div class="result" id="ageResult"></div>
+  </div>
+  <div class="card">
+    <h2 data-i18n="fxTitle"></h2>
+    <p class="sub" data-i18n="fxNote"></p>
+    <label data-i18n="amount"></label><input id="fxAmt" type="number" inputmode="decimal">
+    <div class="row">
+      <div><label data-i18n="fromCurrency"></label><select id="fxFrom"></select></div>
+      <div><label data-i18n="toCurrency"></label><select id="fxTo"></select></div>
+    </div>
+    <label data-i18n="manualRate"></label><input id="fxRate" type="number" inputmode="decimal">
+    <button class="btn" id="fxCalc" data-i18n="calculate"></button>
+    <div class="result" id="fxResult"></div>
+  </div>
 </section>
+
+
+<!-- BMI -->
+<section class="panel" id="panel-bmi">
+  <div class="card">
+    <h2 data-i18n="bmiTitle"></h2>
+    <p class="sub" data-i18n="bmiNote"></p>
+    <div class="row">
+      <div><label data-i18n="weight"></label><input id="bmiW" type="number" inputmode="decimal"></div>
+      <div><label data-i18n="weightUnit"></label>
+        <select id="bmiWUnit"><option value="kg">kg</option><option value="lb">lb</option></select></div>
+    </div>
+    <div class="row">
+      <div><label data-i18n="height"></label><input id="bmiH" type="number" inputmode="decimal"></div>
+      <div><label data-i18n="heightUnit"></label>
+        <select id="bmiHUnit"><option value="cm">cm</option><option value="in">inci / inch</option></select></div>
+    </div>
+    <button class="btn" id="bmiCalc" data-i18n="calculate"></button>
+    <div class="bmibig" id="bmiBig"></div>
+    <div class="bmicat" id="bmiCat"></div>
+    <div class="bmiscale" id="bmiScale" style="display:none"><div class="bmimarker" id="bmiMarker"></div></div>
+    <div class="bmilabels" id="bmiLabels" style="display:none"></div>
+    <div class="result" id="bmiResult"></div>
+  </div>
+
+  <div class="card">
+    <h2 data-i18n="healthTitle"></h2>
+    <p class="sub" data-i18n="healthNote"></p>
+    <div class="row">
+      <div><label data-i18n="sex"></label>
+        <select id="hSex"><option value="male"></option><option value="female"></option></select></div>
+      <div><label data-i18n="ageYears"></label><input id="hAge" type="number" inputmode="numeric"></div>
+    </div>
+    <div class="row">
+      <div><label data-i18n="weight"></label><input id="hWeight" type="number" inputmode="decimal"></div>
+      <div><label data-i18n="height"></label><input id="hHeight" type="number" inputmode="decimal"></div>
+    </div>
+    <label data-i18n="activityLevel"></label>
+    <select id="hActivity">
+      <option value="1.2"></option><option value="1.375"></option><option value="1.55" selected></option>
+      <option value="1.725"></option><option value="1.9"></option>
+    </select>
+    <div class="row">
+      <div><label data-i18n="waistCm"></label><input id="hWaist" type="number" inputmode="decimal"></div>
+      <div><label data-i18n="neckCm"></label><input id="hNeck" type="number" inputmode="decimal"></div>
+    </div>
+    <div class="row">
+      <div><label data-i18n="hipCm"></label><input id="hHip" type="number" inputmode="decimal"></div>
+      <div><label data-i18n="restingHr"></label><input id="hRestHr" type="number" inputmode="numeric"></div>
+    </div>
+    <button class="btn" id="hCalc" data-i18n="calculate"></button>
+    <div class="result" id="hResult"></div>
+    <p class="sub" data-i18n="healthDisclaimer"></p>
+  </div>
+  <div class="card">
+    <h2 data-i18n="dueDateTitle"></h2>
+    <label data-i18n="lmpDate"></label><input id="hLmp" type="date">
+    <button class="btn" id="hDueCalc" data-i18n="calculate"></button>
+    <div class="result" id="hDueResult"></div>
+    <p class="sub" data-i18n="healthDisclaimer"></p>
+  </div>
+</section>
+
 
 <!-- Riwayat -->
 <section class="panel" id="panel-hist">
@@ -448,11 +446,14 @@ canvas.graph{width:100%;height:auto;display:block;background:var(--bg);border:1p
     <div class="toggle"><span data-i18n="notifMaster"></span><input type="checkbox" id="ntMaster"></div>
     <div class="toggle"><span data-i18n="notifWater"></span><input type="checkbox" id="ntWater"></div>
     <label data-i18n="notifWaterInterval"></label>
-    <select id="ntWaterHours">
-      <option value="1">1</option><option value="2">2</option>
-      <option value="3">3</option><option value="4">4</option>
+    <select id="ntWaterMinutes">
+      <option value="30">30</option><option value="60">60</option>
+      <option value="90">90</option><option value="120">120</option>
     </select>
     <div class="toggle"><span data-i18n="notifHealth"></span><input type="checkbox" id="ntHealth"></div>
+    <label data-i18n="notifHealthTime"></label>
+    <input id="ntHealthTime" type="time" value="08:00">
+    <div class="toggle"><span data-i18n="notifResult"></span><input type="checkbox" id="ntResult"></div>
     <div class="toggle"><span data-i18n="notifUpdate"></span><input type="checkbox" id="ntUpdate"></div>
     <div class="toggle"><span data-i18n="notifTimer"></span><input type="checkbox" id="ntTimer"></div>
     <div class="toggle"><span data-i18n="notifQuiet"></span><input type="checkbox" id="ntQuiet"></div>
@@ -461,7 +462,7 @@ canvas.graph{width:100%;height:auto;display:block;background:var(--bg);border:1p
     <h2 data-i18n="about"></h2>
     <p class="sub" id="aboutText"></p>
     <p class="sub" data-i18n="version"></p>
-    <div class="credit">build with 💕 by Aliffatur</div>
+    <div class="credit">build with 💕 by <a href="https://github.com/armpxz/KalkulatorQ" id="creditLink" style="color:var(--accent);font-weight:700">Aliffatur</a></div>
   </div>
   <div class="card">
     <h2 data-i18n="privacy"></h2>
@@ -488,59 +489,59 @@ window.addEventListener("error",function(e){if(!window.__kqReady)window.__kqShow
 /* ================= Bahasa ================= */
 var LANGS=[["id","Indonesia"],["en","English"],["ms","Melayu"],["es","Español"],["zh","中文"],["ja","日本語"]];
 var T={
-id:{tagline:"Kalkulator serbaguna lengkap",copy:"Salin",category:"Kategori",value:"Nilai",from:"Dari",to:"Ke",saveHistory:"Simpan ke Riwayat",price:"Harga",discountPct:"Diskon (%)",taxPct:"Pajak (%)",percent:"Persen (%)",ofValue:"Dari nilai",fromValue:"Nilai awal",toValue:"Nilai akhir",calculate:"Hitung",loanAmount:"Jumlah pinjaman",months:"Tenor (bulan)",rateYear:"Bunga per tahun (%)",rateType:"Jenis bunga",initialAmount:"Modal awal",monthlyDeposit:"Setoran per bulan",years:"Jangka waktu (tahun)",totalBill:"Total tagihan",people:"Jumlah orang",tipPct:"Tip (%)",bmiTitle:"BMI (Indeks Massa Tubuh)",weightKg:"Berat (kg)",heightCm:"Tinggi (cm)",ageTitle:"Umur & Selisih Tanggal",birthDate:"Tanggal lahir / awal",untilDate:"Sampai tanggal",fxTitle:"Kurs Mata Uang Manual",fxNote:"Masukkan kurs sendiri; aplikasi tidak mengambil kurs dari internet.",amount:"Jumlah",fromCurrency:"Dari mata uang",toCurrency:"Ke mata uang",manualRate:"Kurs: 1 mata uang asal = … mata uang tujuan",clearHistory:"Bersihkan Riwayat",theme:"Tema",themeNote:"Tema langsung diterapkan dan tersimpan.",language:"Bahasa",currency:"Mata uang",currencyNote:"Mata uang dipakai di mode Persen, Keuangan, dan kurs. Menggantinya hanya mengubah simbol dan format, nominal tidak dikonversi.",about:"Tentang",version:"KalkulatorQ versi 1.1.1",privacy:"Kebijakan Privasi",
+id:{tagline:"Kalkulator serbaguna lengkap",copy:"Salin",category:"Kategori",value:"Nilai",from:"Dari",to:"Ke",saveHistory:"Simpan ke Riwayat",price:"Harga",discountPct:"Diskon (%)",taxPct:"Pajak (%)",percent:"Persen (%)",ofValue:"Dari nilai",fromValue:"Nilai awal",toValue:"Nilai akhir",calculate:"Hitung",loanAmount:"Jumlah pinjaman",months:"Tenor (bulan)",rateYear:"Bunga per tahun (%)",rateType:"Jenis bunga",initialAmount:"Modal awal",monthlyDeposit:"Setoran per bulan",years:"Jangka waktu (tahun)",totalBill:"Total tagihan",people:"Jumlah orang",tipPct:"Tip (%)",bmiTitle:"BMI (Indeks Massa Tubuh)",weightKg:"Berat (kg)",heightCm:"Tinggi (cm)",ageTitle:"Umur & Selisih Tanggal",birthDate:"Tanggal lahir / awal",untilDate:"Sampai tanggal",fxTitle:"Kurs Mata Uang Manual",fxNote:"Masukkan kurs sendiri; aplikasi tidak mengambil kurs dari internet.",amount:"Jumlah",fromCurrency:"Dari mata uang",toCurrency:"Ke mata uang",manualRate:"Kurs: 1 mata uang asal = … mata uang tujuan",clearHistory:"Bersihkan Riwayat",theme:"Tema",themeNote:"Tema langsung diterapkan dan tersimpan.",language:"Bahasa",currency:"Mata uang",currencyNote:"Mata uang dipakai di mode Persen, Keuangan, dan kurs. Menggantinya hanya mengubah simbol dan format, nominal tidak dikonversi.",about:"Tentang",version:"KalkulatorQ versi 1.1.2",privacy:"Kebijakan Privasi",
 tabs:{calc:"Kalkulator",conv:"Konversi",pct:"Persen",fin:"Keuangan",other:"Lainnya",hist:"Riwayat",set:"Pengaturan"},
 pctSeg:{disc:"Diskon",of:"% dari angka",change:"Perubahan %"},finSeg:{loan:"Cicilan",save:"Tabungan",split:"Bagi tagihan"},eff:"Efektif (anuitas)",flat:"Flat",
 finalPrice:"Harga akhir",youSave:"Kamu hemat",taxAmount:"Pajak",resultIs:"Hasil",changeIs:"Perubahan",monthlyPay:"Cicilan per bulan",totalPay:"Total pembayaran",totalInterest:"Total bunga",futureValue:"Nilai akhir",totalDeposit:"Total setoran",interestEarned:"Bunga diperoleh",perPerson:"Per orang",totalWithTip:"Total + tip",
 bmiCats:["Kurus","Normal","Berlebih","Obesitas"],ageTpl:"Umur {y} tahun {m} bulan {d} hari (total {days} hari).",copied:"Hasil disalin",historyEmpty:"Belum ada riwayat perhitungan.",invalid:"Masukkan angka yang valid dulu ya.",error:"Error",
 themes:{light:"Terang",dark:"Gelap",anime:"Anime",sakura:"Sakura",cyberpunk:"Cyberpunk",ocean:"Samudra",forest:"Hutan",sunset:"Senja",galaxy:"Galaksi"},
 convCats:{length:"Panjang",weight:"Berat",temp:"Suhu",area:"Luas",volume:"Volume",speed:"Kecepatan",time:"Waktu",data:"Data",energy:"Energi",pressure:"Tekanan",angle:"Sudut"},
-aboutBody:"KalkulatorQ adalah kalkulator serbaguna: kalkulator standar dan saintifik, konversi satuan, persen, keuangan, BMI, umur, dan kurs manual. Semua bekerja offline di perangkatmu.",
+aboutBody:"KalkulatorQ adalah kalkulator serbaguna: kalkulator standar dan saintifik, konversi satuan, persen, keuangan, kesehatan (BMI, BMR, TDEE), alat lanjutan (grafik, persamaan, pecahan, matriks, statistik, programmer), timer, umur, dan kurs manual, lengkap dengan tema, bahasa, dan notifikasi pengingat. Semua perhitungan bekerja offline di perangkatmu.",
 privacyBody:"KalkulatorQ tidak mengumpulkan data pribadi apa pun. Riwayat perhitungan dan pengaturan (tema, bahasa, mata uang) hanya tersimpan lokal di perangkatmu dan tidak dikirim ke mana pun. Aplikasi tidak membutuhkan akun, tidak menampilkan iklan, tidak memakai analitik atau pelacakan, dan tidak membutuhkan internet untuk fungsi intinya. Kurs mata uang dimasukkan manual olehmu. Menghapus data aplikasi atau mencopot aplikasi akan menghapus riwayat dan pengaturan tersebut. Terakhir diperbarui: 17 Desember 2026."},
-en:{tagline:"Complete multipurpose calculator",copy:"Copy",category:"Category",value:"Value",from:"From",to:"To",saveHistory:"Save to History",price:"Price",discountPct:"Discount (%)",taxPct:"Tax (%)",percent:"Percent (%)",ofValue:"Of value",fromValue:"Starting value",toValue:"Ending value",calculate:"Calculate",loanAmount:"Loan amount",months:"Term (months)",rateYear:"Interest per year (%)",rateType:"Interest type",initialAmount:"Initial amount",monthlyDeposit:"Monthly deposit",years:"Period (years)",totalBill:"Total bill",people:"People",tipPct:"Tip (%)",bmiTitle:"BMI (Body Mass Index)",weightKg:"Weight (kg)",heightCm:"Height (cm)",ageTitle:"Age & Date Difference",birthDate:"Birth / start date",untilDate:"Until date",fxTitle:"Manual Currency Exchange",fxNote:"Enter your own rate; the app does not fetch rates from the internet.",amount:"Amount",fromCurrency:"From currency",toCurrency:"To currency",manualRate:"Rate: 1 source currency = … target currency",clearHistory:"Clear History",theme:"Theme",themeNote:"The theme applies instantly and is saved.",language:"Language",currency:"Currency",currencyNote:"Used in Percent, Finance, and exchange modes. Changing it only changes the symbol and format; amounts are not converted.",about:"About",version:"KalkulatorQ version 1.1.1",privacy:"Privacy Policy",
+en:{tagline:"Complete multipurpose calculator",copy:"Copy",category:"Category",value:"Value",from:"From",to:"To",saveHistory:"Save to History",price:"Price",discountPct:"Discount (%)",taxPct:"Tax (%)",percent:"Percent (%)",ofValue:"Of value",fromValue:"Starting value",toValue:"Ending value",calculate:"Calculate",loanAmount:"Loan amount",months:"Term (months)",rateYear:"Interest per year (%)",rateType:"Interest type",initialAmount:"Initial amount",monthlyDeposit:"Monthly deposit",years:"Period (years)",totalBill:"Total bill",people:"People",tipPct:"Tip (%)",bmiTitle:"BMI (Body Mass Index)",weightKg:"Weight (kg)",heightCm:"Height (cm)",ageTitle:"Age & Date Difference",birthDate:"Birth / start date",untilDate:"Until date",fxTitle:"Manual Currency Exchange",fxNote:"Enter your own rate; the app does not fetch rates from the internet.",amount:"Amount",fromCurrency:"From currency",toCurrency:"To currency",manualRate:"Rate: 1 source currency = … target currency",clearHistory:"Clear History",theme:"Theme",themeNote:"The theme applies instantly and is saved.",language:"Language",currency:"Currency",currencyNote:"Used in Percent, Finance, and exchange modes. Changing it only changes the symbol and format; amounts are not converted.",about:"About",version:"KalkulatorQ version 1.1.2",privacy:"Privacy Policy",
 tabs:{calc:"Calculator",conv:"Convert",pct:"Percent",fin:"Finance",other:"More",hist:"History",set:"Settings"},
 pctSeg:{disc:"Discount",of:"% of a number",change:"% change"},finSeg:{loan:"Installments",save:"Savings",split:"Split bill"},eff:"Effective (annuity)",flat:"Flat",
 finalPrice:"Final price",youSave:"You save",taxAmount:"Tax",resultIs:"Result",changeIs:"Change",monthlyPay:"Monthly payment",totalPay:"Total payment",totalInterest:"Total interest",futureValue:"Future value",totalDeposit:"Total deposits",interestEarned:"Interest earned",perPerson:"Per person",totalWithTip:"Total + tip",
 bmiCats:["Underweight","Normal","Overweight","Obese"],ageTpl:"Age {y} years {m} months {d} days ({days} days total).",copied:"Result copied",historyEmpty:"No calculation history yet.",invalid:"Please enter valid numbers first.",error:"Error",
 themes:{light:"Light",dark:"Dark",anime:"Anime",sakura:"Sakura",cyberpunk:"Cyberpunk",ocean:"Ocean",forest:"Forest",sunset:"Sunset",galaxy:"Galaxy"},
 convCats:{length:"Length",weight:"Weight",temp:"Temperature",area:"Area",volume:"Volume",speed:"Speed",time:"Time",data:"Data",energy:"Energy",pressure:"Pressure",angle:"Angle"},
-aboutBody:"KalkulatorQ is a multipurpose calculator: standard and scientific calculator, unit conversion, percent, finance, BMI, age, and manual currency exchange. Everything works offline on your device.",
+aboutBody:"KalkulatorQ is a multipurpose calculator: standard and scientific calculator, unit conversion, percent, finance, health (BMI, BMR, TDEE), advanced tools (graph, equations, fractions, matrix, statistics, programmer), timer, age, and manual currency exchange, with themes, languages, and reminder notifications. All calculations work offline on your device.",
 privacyBody:"KalkulatorQ does not collect any personal data. Calculation history and settings (theme, language, currency) are stored only locally on your device and are never sent anywhere. The app needs no account, shows no ads, uses no analytics or tracking, and needs no internet for its core functions. Currency rates are entered manually by you. Clearing the app data or uninstalling the app deletes that history and those settings. Last updated: 17 December 2026."},
-ms:{tagline:"Kalkulator serbaguna lengkap",copy:"Salin",category:"Kategori",value:"Nilai",from:"Dari",to:"Ke",saveHistory:"Simpan ke Sejarah",price:"Harga",discountPct:"Diskaun (%)",taxPct:"Cukai (%)",percent:"Peratus (%)",ofValue:"Daripada nilai",fromValue:"Nilai awal",toValue:"Nilai akhir",calculate:"Kira",loanAmount:"Jumlah pinjaman",months:"Tempoh (bulan)",rateYear:"Faedah setahun (%)",rateType:"Jenis faedah",initialAmount:"Modal awal",monthlyDeposit:"Deposit bulanan",years:"Tempoh (tahun)",totalBill:"Jumlah bil",people:"Bilangan orang",tipPct:"Tip (%)",bmiTitle:"BMI (Indeks Jisim Badan)",weightKg:"Berat (kg)",heightCm:"Tinggi (cm)",ageTitle:"Umur & Perbezaan Tarikh",birthDate:"Tarikh lahir / mula",untilDate:"Hingga tarikh",fxTitle:"Kadar Mata Wang Manual",fxNote:"Masukkan kadar sendiri; aplikasi tidak mengambil kadar dari internet.",amount:"Jumlah",fromCurrency:"Dari mata wang",toCurrency:"Ke mata wang",manualRate:"Kadar: 1 mata wang asal = … mata wang sasaran",clearHistory:"Kosongkan Sejarah",theme:"Tema",themeNote:"Tema digunakan serta-merta dan disimpan.",language:"Bahasa",currency:"Mata wang",currencyNote:"Digunakan dalam mod Peratus, Kewangan, dan kadar. Menukarnya hanya mengubah simbol dan format; jumlah tidak ditukar.",about:"Perihal",version:"KalkulatorQ versi 1.1.1",privacy:"Dasar Privasi",
+ms:{tagline:"Kalkulator serbaguna lengkap",copy:"Salin",category:"Kategori",value:"Nilai",from:"Dari",to:"Ke",saveHistory:"Simpan ke Sejarah",price:"Harga",discountPct:"Diskaun (%)",taxPct:"Cukai (%)",percent:"Peratus (%)",ofValue:"Daripada nilai",fromValue:"Nilai awal",toValue:"Nilai akhir",calculate:"Kira",loanAmount:"Jumlah pinjaman",months:"Tempoh (bulan)",rateYear:"Faedah setahun (%)",rateType:"Jenis faedah",initialAmount:"Modal awal",monthlyDeposit:"Deposit bulanan",years:"Tempoh (tahun)",totalBill:"Jumlah bil",people:"Bilangan orang",tipPct:"Tip (%)",bmiTitle:"BMI (Indeks Jisim Badan)",weightKg:"Berat (kg)",heightCm:"Tinggi (cm)",ageTitle:"Umur & Perbezaan Tarikh",birthDate:"Tarikh lahir / mula",untilDate:"Hingga tarikh",fxTitle:"Kadar Mata Wang Manual",fxNote:"Masukkan kadar sendiri; aplikasi tidak mengambil kadar dari internet.",amount:"Jumlah",fromCurrency:"Dari mata wang",toCurrency:"Ke mata wang",manualRate:"Kadar: 1 mata wang asal = … mata wang sasaran",clearHistory:"Kosongkan Sejarah",theme:"Tema",themeNote:"Tema digunakan serta-merta dan disimpan.",language:"Bahasa",currency:"Mata wang",currencyNote:"Digunakan dalam mod Peratus, Kewangan, dan kadar. Menukarnya hanya mengubah simbol dan format; jumlah tidak ditukar.",about:"Perihal",version:"KalkulatorQ versi 1.1.2",privacy:"Dasar Privasi",
 tabs:{calc:"Kalkulator",conv:"Tukar unit",pct:"Peratus",fin:"Kewangan",other:"Lain-lain",hist:"Sejarah",set:"Tetapan"},
 pctSeg:{disc:"Diskaun",of:"% daripada nombor",change:"Perubahan %"},finSeg:{loan:"Ansuran",save:"Simpanan",split:"Kongsi bil"},eff:"Efektif (anuiti)",flat:"Rata (flat)",
 finalPrice:"Harga akhir",youSave:"Anda jimat",taxAmount:"Cukai",resultIs:"Hasil",changeIs:"Perubahan",monthlyPay:"Ansuran sebulan",totalPay:"Jumlah bayaran",totalInterest:"Jumlah faedah",futureValue:"Nilai akhir",totalDeposit:"Jumlah deposit",interestEarned:"Faedah diperoleh",perPerson:"Seorang",totalWithTip:"Jumlah + tip",
 bmiCats:["Kurang berat","Normal","Berlebihan","Obes"],ageTpl:"Umur {y} tahun {m} bulan {d} hari (jumlah {days} hari).",copied:"Hasil disalin",historyEmpty:"Belum ada sejarah pengiraan.",invalid:"Masukkan nombor yang sah dahulu.",error:"Ralat",
 themes:{light:"Cerah",dark:"Gelap",anime:"Anime",sakura:"Sakura",cyberpunk:"Cyberpunk",ocean:"Lautan",forest:"Hutan",sunset:"Senja",galaxy:"Galaksi"},
 convCats:{length:"Panjang",weight:"Berat",temp:"Suhu",area:"Luas",volume:"Isipadu",speed:"Kelajuan",time:"Masa",data:"Data",energy:"Tenaga",pressure:"Tekanan",angle:"Sudut"},
-aboutBody:"KalkulatorQ ialah kalkulator serbaguna: kalkulator standard dan saintifik, penukaran unit, peratus, kewangan, BMI, umur, dan kadar mata wang manual. Semuanya berfungsi luar talian pada peranti anda.",
+aboutBody:"KalkulatorQ ialah kalkulator serbaguna: kalkulator standard dan saintifik, penukaran unit, peratus, kewangan, kesihatan (BMI, BMR, TDEE), alat lanjutan (graf, persamaan, pecahan, matriks, statistik, pengatur cara), pemasa, umur, dan kadar mata wang manual, lengkap dengan tema, bahasa, dan pemberitahuan peringatan. Semua pengiraan berfungsi luar talian pada peranti anda.",
 privacyBody:"KalkulatorQ tidak mengumpul sebarang data peribadi. Sejarah pengiraan dan tetapan (tema, bahasa, mata wang) hanya disimpan setempat pada peranti anda dan tidak dihantar ke mana-mana. Aplikasi tidak memerlukan akaun, tidak memaparkan iklan, tidak menggunakan analitik atau penjejakan, dan tidak memerlukan internet untuk fungsi terasnya. Kadar mata wang dimasukkan sendiri oleh anda. Memadam data aplikasi atau menyahpasang aplikasi akan memadam sejarah dan tetapan tersebut. Kemas kini terakhir: 17 Disember 2026."},
-es:{tagline:"Calculadora polivalente completa",copy:"Copiar",category:"Categoría",value:"Valor",from:"De",to:"A",saveHistory:"Guardar en historial",price:"Precio",discountPct:"Descuento (%)",taxPct:"Impuesto (%)",percent:"Porcentaje (%)",ofValue:"Del valor",fromValue:"Valor inicial",toValue:"Valor final",calculate:"Calcular",loanAmount:"Monto del préstamo",months:"Plazo (meses)",rateYear:"Interés anual (%)",rateType:"Tipo de interés",initialAmount:"Monto inicial",monthlyDeposit:"Depósito mensual",years:"Periodo (años)",totalBill:"Total de la cuenta",people:"Personas",tipPct:"Propina (%)",bmiTitle:"IMC (Índice de Masa Corporal)",weightKg:"Peso (kg)",heightCm:"Altura (cm)",ageTitle:"Edad y diferencia de fechas",birthDate:"Fecha de nacimiento / inicio",untilDate:"Hasta la fecha",fxTitle:"Cambio de moneda manual",fxNote:"Introduce tu propio tipo; la app no obtiene tipos de internet.",amount:"Cantidad",fromCurrency:"De la moneda",toCurrency:"A la moneda",manualRate:"Tipo: 1 moneda origen = … moneda destino",clearHistory:"Borrar historial",theme:"Tema",themeNote:"El tema se aplica al instante y se guarda.",language:"Idioma",currency:"Moneda",currencyNote:"Se usa en Porcentaje, Finanzas y cambio. Cambiarla solo cambia el símbolo y el formato; los montos no se convierten.",about:"Acerca de",version:"KalkulatorQ versión 1.1.1",privacy:"Política de privacidad",
+es:{tagline:"Calculadora polivalente completa",copy:"Copiar",category:"Categoría",value:"Valor",from:"De",to:"A",saveHistory:"Guardar en historial",price:"Precio",discountPct:"Descuento (%)",taxPct:"Impuesto (%)",percent:"Porcentaje (%)",ofValue:"Del valor",fromValue:"Valor inicial",toValue:"Valor final",calculate:"Calcular",loanAmount:"Monto del préstamo",months:"Plazo (meses)",rateYear:"Interés anual (%)",rateType:"Tipo de interés",initialAmount:"Monto inicial",monthlyDeposit:"Depósito mensual",years:"Periodo (años)",totalBill:"Total de la cuenta",people:"Personas",tipPct:"Propina (%)",bmiTitle:"IMC (Índice de Masa Corporal)",weightKg:"Peso (kg)",heightCm:"Altura (cm)",ageTitle:"Edad y diferencia de fechas",birthDate:"Fecha de nacimiento / inicio",untilDate:"Hasta la fecha",fxTitle:"Cambio de moneda manual",fxNote:"Introduce tu propio tipo; la app no obtiene tipos de internet.",amount:"Cantidad",fromCurrency:"De la moneda",toCurrency:"A la moneda",manualRate:"Tipo: 1 moneda origen = … moneda destino",clearHistory:"Borrar historial",theme:"Tema",themeNote:"El tema se aplica al instante y se guarda.",language:"Idioma",currency:"Moneda",currencyNote:"Se usa en Porcentaje, Finanzas y cambio. Cambiarla solo cambia el símbolo y el formato; los montos no se convierten.",about:"Acerca de",version:"KalkulatorQ versión 1.1.2",privacy:"Política de privacidad",
 tabs:{calc:"Calculadora",conv:"Convertir",pct:"Porcentaje",fin:"Finanzas",other:"Más",hist:"Historial",set:"Ajustes"},
 pctSeg:{disc:"Descuento",of:"% de un número",change:"Cambio %"},finSeg:{loan:"Cuotas",save:"Ahorro",split:"Dividir cuenta"},eff:"Efectivo (anualidad)",flat:"Fijo (flat)",
 finalPrice:"Precio final",youSave:"Ahorras",taxAmount:"Impuesto",resultIs:"Resultado",changeIs:"Cambio",monthlyPay:"Cuota mensual",totalPay:"Pago total",totalInterest:"Interés total",futureValue:"Valor futuro",totalDeposit:"Depósitos totales",interestEarned:"Interés ganado",perPerson:"Por persona",totalWithTip:"Total + propina",
 bmiCats:["Bajo peso","Normal","Sobrepeso","Obesidad"],ageTpl:"Edad {y} años {m} meses {d} días ({days} días en total).",copied:"Resultado copiado",historyEmpty:"Aún no hay historial de cálculos.",invalid:"Introduce primero números válidos.",error:"Error",
 themes:{light:"Claro",dark:"Oscuro",anime:"Anime",sakura:"Sakura",cyberpunk:"Cyberpunk",ocean:"Océano",forest:"Bosque",sunset:"Atardecer",galaxy:"Galaxia"},
 convCats:{length:"Longitud",weight:"Peso",temp:"Temperatura",area:"Área",volume:"Volumen",speed:"Velocidad",time:"Tiempo",data:"Datos",energy:"Energía",pressure:"Presión",angle:"Ángulo"},
-aboutBody:"KalkulatorQ es una calculadora polivalente: calculadora estándar y científica, conversión de unidades, porcentaje, finanzas, IMC, edad y cambio de moneda manual. Todo funciona sin conexión en tu dispositivo.",
+aboutBody:"KalkulatorQ es una calculadora polivalente: calculadora estándar y científica, conversión de unidades, porcentaje, finanzas, salud (IMC, BMR, TDEE), herramientas avanzadas (gráfica, ecuaciones, fracciones, matriz, estadística, programador), temporizador, edad y cambio de moneda manual, con temas, idiomas y notificaciones de recordatorio. Todos los cálculos funcionan sin conexión en tu dispositivo.",
 privacyBody:"KalkulatorQ no recopila ningún dato personal. El historial de cálculos y los ajustes (tema, idioma, moneda) se guardan solo localmente en tu dispositivo y nunca se envían a ningún sitio. La app no necesita cuenta, no muestra anuncios, no usa analíticas ni rastreo, y no necesita internet para sus funciones principales. Los tipos de cambio los introduces tú manualmente. Borrar los datos de la app o desinstalarla elimina ese historial y esos ajustes. Última actualización: 17 de diciembre de 2026."},
-zh:{tagline:"完整多功能计算器",copy:"复制",category:"类别",value:"数值",from:"从",to:"到",saveHistory:"保存到历史",price:"价格",discountPct:"折扣 (%)",taxPct:"税 (%)",percent:"百分比 (%)",ofValue:"的数值",fromValue:"起始值",toValue:"结束值",calculate:"计算",loanAmount:"贷款金额",months:"期限（月）",rateYear:"年利率 (%)",rateType:"利率类型",initialAmount:"初始金额",monthlyDeposit:"每月存入",years:"期限（年）",totalBill:"账单总额",people:"人数",tipPct:"小费 (%)",bmiTitle:"BMI（身体质量指数）",weightKg:"体重 (kg)",heightCm:"身高 (cm)",ageTitle:"年龄与日期差",birthDate:"出生/开始日期",untilDate:"截至日期",fxTitle:"手动汇率换算",fxNote:"请输入自己的汇率；应用不会从互联网获取汇率。",amount:"金额",fromCurrency:"从货币",toCurrency:"到货币",manualRate:"汇率：1 单位原货币 = … 目标货币",clearHistory:"清空历史",theme:"主题",themeNote:"主题立即应用并保存。",language:"语言",currency:"货币",currencyNote:"用于百分比、金融和汇率模式。更换只改变符号和格式，不转换金额。",about:"关于",version:"KalkulatorQ 版本 1.1.1",privacy:"隐私政策",
+zh:{tagline:"完整多功能计算器",copy:"复制",category:"类别",value:"数值",from:"从",to:"到",saveHistory:"保存到历史",price:"价格",discountPct:"折扣 (%)",taxPct:"税 (%)",percent:"百分比 (%)",ofValue:"的数值",fromValue:"起始值",toValue:"结束值",calculate:"计算",loanAmount:"贷款金额",months:"期限（月）",rateYear:"年利率 (%)",rateType:"利率类型",initialAmount:"初始金额",monthlyDeposit:"每月存入",years:"期限（年）",totalBill:"账单总额",people:"人数",tipPct:"小费 (%)",bmiTitle:"BMI（身体质量指数）",weightKg:"体重 (kg)",heightCm:"身高 (cm)",ageTitle:"年龄与日期差",birthDate:"出生/开始日期",untilDate:"截至日期",fxTitle:"手动汇率换算",fxNote:"请输入自己的汇率；应用不会从互联网获取汇率。",amount:"金额",fromCurrency:"从货币",toCurrency:"到货币",manualRate:"汇率：1 单位原货币 = … 目标货币",clearHistory:"清空历史",theme:"主题",themeNote:"主题立即应用并保存。",language:"语言",currency:"货币",currencyNote:"用于百分比、金融和汇率模式。更换只改变符号和格式，不转换金额。",about:"关于",version:"KalkulatorQ 版本 1.1.2",privacy:"隐私政策",
 tabs:{calc:"计算器",conv:"换算",pct:"百分比",fin:"金融",other:"更多",hist:"历史",set:"设置"},
 pctSeg:{disc:"折扣",of:"数字的 %",change:"变化 %"},finSeg:{loan:"分期",save:"储蓄",split:"分账"},eff:"等额本息",flat:"固定利率",
 finalPrice:"最终价格",youSave:"你节省了",taxAmount:"税",resultIs:"结果",changeIs:"变化",monthlyPay:"每月还款",totalPay:"总还款",totalInterest:"总利息",futureValue:"未来价值",totalDeposit:"总存入",interestEarned:"获得利息",perPerson:"每人",totalWithTip:"总计 + 小费",
 bmiCats:["偏瘦","正常","超重","肥胖"],ageTpl:"年龄 {y} 岁 {m} 个月 {d} 天（共 {days} 天）。",copied:"结果已复制",historyEmpty:"尚无计算历史。",invalid:"请先输入有效数字。",error:"错误",
 themes:{light:"浅色",dark:"深色",anime:"动漫",sakura:"樱花",cyberpunk:"赛博朋克",ocean:"海洋",forest:"森林",sunset:"日落",galaxy:"星系"},
 convCats:{length:"长度",weight:"重量",temp:"温度",area:"面积",volume:"体积",speed:"速度",time:"时间",data:"数据",energy:"能量",pressure:"压力",angle:"角度"},
-aboutBody:"KalkulatorQ 是一款多功能计算器：标准与科学计算、单位换算、百分比、金融、BMI、年龄和手动汇率。所有功能均可在设备上离线使用。",
+aboutBody:"KalkulatorQ 是一款多功能计算器：标准与科学计算、单位换算、百分比、金融、健康（BMI、BMR、TDEE）、高级工具（绘图、方程、分数、矩阵、统计、程序员）、计时器、年龄和手动汇率，带主题、语言和提醒通知。所有计算均可在设备上离线使用。",
 privacyBody:"KalkulatorQ 不收集任何个人数据。计算历史和设置（主题、语言、货币）仅保存在你的设备本地，绝不发送到任何地方。应用无需账户、无广告、无分析或追踪，核心功能无需互联网。汇率由你手动输入。清除应用数据或卸载应用将删除这些历史和设置。最后更新：2026 年 12 月 17 日。"},
-ja:{tagline:"完全な多機能電卓",copy:"コピー",category:"カテゴリ",value:"値",from:"変換元",to:"変換先",saveHistory:"履歴に保存",price:"価格",discountPct:"割引 (%)",taxPct:"税 (%)",percent:"パーセント (%)",ofValue:"対象の値",fromValue:"開始値",toValue:"終了値",calculate:"計算",loanAmount:"借入金額",months:"期間（月）",rateYear:"年利率 (%)",rateType:"金利タイプ",initialAmount:"初期金額",monthlyDeposit:"毎月の積立",years:"期間（年）",totalBill:"合計金額",people:"人数",tipPct:"チップ (%)",bmiTitle:"BMI（体格指数）",weightKg:"体重 (kg)",heightCm:"身長 (cm)",ageTitle:"年齢と日付の差",birthDate:"生年月日 / 開始日",untilDate:"終了日",fxTitle:"手動為替換算",fxNote:"レートは自分で入力してください。アプリはインターネットから取得しません。",amount:"金額",fromCurrency:"変換元通貨",toCurrency:"変換先通貨",manualRate:"レート：原通貨 1 = … 対象通貨",clearHistory:"履歴を消去",theme:"テーマ",themeNote:"テーマはすぐに適用され保存されます。",language:"言語",currency:"通貨",currencyNote:"パーセント、金融、為替モードで使われます。変更しても記号と形式だけが変わり、金額は換算されません。",about:"概要",version:"KalkulatorQ バージョン 1.1.1",privacy:"プライバシーポリシー",
+ja:{tagline:"完全な多機能電卓",copy:"コピー",category:"カテゴリ",value:"値",from:"変換元",to:"変換先",saveHistory:"履歴に保存",price:"価格",discountPct:"割引 (%)",taxPct:"税 (%)",percent:"パーセント (%)",ofValue:"対象の値",fromValue:"開始値",toValue:"終了値",calculate:"計算",loanAmount:"借入金額",months:"期間（月）",rateYear:"年利率 (%)",rateType:"金利タイプ",initialAmount:"初期金額",monthlyDeposit:"毎月の積立",years:"期間（年）",totalBill:"合計金額",people:"人数",tipPct:"チップ (%)",bmiTitle:"BMI（体格指数）",weightKg:"体重 (kg)",heightCm:"身長 (cm)",ageTitle:"年齢と日付の差",birthDate:"生年月日 / 開始日",untilDate:"終了日",fxTitle:"手動為替換算",fxNote:"レートは自分で入力してください。アプリはインターネットから取得しません。",amount:"金額",fromCurrency:"変換元通貨",toCurrency:"変換先通貨",manualRate:"レート：原通貨 1 = … 対象通貨",clearHistory:"履歴を消去",theme:"テーマ",themeNote:"テーマはすぐに適用され保存されます。",language:"言語",currency:"通貨",currencyNote:"パーセント、金融、為替モードで使われます。変更しても記号と形式だけが変わり、金額は換算されません。",about:"概要",version:"KalkulatorQ バージョン 1.1.2",privacy:"プライバシーポリシー",
 tabs:{calc:"電卓",conv:"単位変換",pct:"パーセント",fin:"金融",other:"その他",hist:"履歴",set:"設定"},
 pctSeg:{disc:"割引",of:"数の %",change:"変化 %"},finSeg:{loan:"分割払い",save:"貯蓄",split:"割り勘"},eff:"元利均等",flat:"固定金利",
 finalPrice:"最終価格",youSave:"節約額",taxAmount:"税",resultIs:"結果",changeIs:"変化",monthlyPay:"毎月の返済",totalPay:"総返済額",totalInterest:"利息合計",futureValue:"将来価値",totalDeposit:"積立合計",interestEarned:"得た利息",perPerson:"1人あたり",totalWithTip:"合計 + チップ",
 bmiCats:["低体重","標準","過体重","肥満"],ageTpl:"年齢 {y} 歳 {m} か月 {d} 日（合計 {days} 日）。",copied:"結果をコピーしました",historyEmpty:"計算履歴はまだありません。",invalid:"まず有効な数値を入力してください。",error:"エラー",
 themes:{light:"ライト",dark:"ダーク",anime:"アニメ",sakura:"さくら",cyberpunk:"サイバーパンク",ocean:"海",forest:"森",sunset:"夕焼け",galaxy:"銀河"},
 convCats:{length:"長さ",weight:"重さ",temp:"温度",area:"面積",volume:"体積",speed:"速度",time:"時間",data:"データ",energy:"エネルギー",pressure:"圧力",angle:"角度"},
-aboutBody:"KalkulatorQ は多機能電卓です：標準・関数電卓、単位変換、パーセント、金融、BMI、年齢、手動為替。すべてデバイス上でオフライン動作します。",
+aboutBody:"KalkulatorQ は多機能電卓です：標準・関数電卓、単位変換、パーセント、金融、健康（BMI、BMR、TDEE）、高度なツール（グラフ、方程式、分数、行列、統計、プログラマー）、タイマー、年齢、手動為替。テーマ、言語、リマインダー通知付き。すべての計算はデバイス上でオフライン動作します。",
 privacyBody:"KalkulatorQ は個人データを一切収集しません。計算履歴と設定（テーマ、言語、通貨）はデバイス内にのみ保存され、どこにも送信されません。アカウント不要、広告なし、解析や追跡なし、主要機能にインターネットは不要です。為替レートは手動入力です。アプリデータを消去するかアンインストールすると履歴と設定は削除されます。最終更新：2026年12月17日。"}
 };
 /* ================= Keadaan & penyimpanan ================= */
@@ -549,10 +550,15 @@ var THEMES=[["light","linear-gradient(140deg,#0e7a5f,#25d69a)"],["dark","linear-
 function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 var settings=Object.assign({theme:"light",lang:"id",currency:"IDR",sci:false,deg:true,
-  notifAsked:false,notif:{master:true,water:true,health:true,update:true,timer:true,quiet:true,waterHours:2}},
+  notifAsked:false,notif:{master:true,water:true,health:true,result:true,update:true,timer:true,quiet:true,waterMinutes:60,healthTime:"08:00"}},
   load("kalkulatorq.settings",{}));
-settings.notif=Object.assign({master:true,water:true,health:true,update:true,timer:true,quiet:true,waterHours:2},
+settings.notif=Object.assign({master:true,water:true,health:true,result:true,update:true,timer:true,quiet:true,waterMinutes:60,healthTime:"08:00"},
   settings.notif||{});
+/* Migrasi v1.1.2: interval air per jam -> menit pilihan Space 30/60/90/120 */
+if(settings.notif.waterHours&&[30,60,90,120].indexOf(settings.notif.waterMinutes)<0)
+  settings.notif.waterMinutes=Math.max(30,Math.min(120,settings.notif.waterHours*60));
+if([30,60,90,120].indexOf(settings.notif.waterMinutes)<0)settings.notif.waterMinutes=60;
+if(!/^\d{2}:\d{2}$/.test(settings.notif.healthTime||""))settings.notif.healthTime="08:00";
 var histData=load("kalkulatorq.history",[]);
 var mem=load("kalkulatorq.memory",0), ans=load("kalkulatorq.ans",0);
 function t(){return T[settings.lang]||T.id}
@@ -576,6 +582,12 @@ function addHistory(q,a){
   histData.unshift({q:q,a:String(a),ts:Date.now()});
   if(histData.length>200)histData=histData.slice(0,200);
   save("kalkulatorq.history",histData);renderHistory();
+  /* Notifikasi hasil seperti Space, hanya bila dinyalakan pengguna */
+  try{
+    var n=settings.notif;
+    if(n&&n.master&&n.result&&window.AndroidBridge&&AndroidBridge.notifyResult)
+      AndroidBridge.notifyResult(t().resultTitle||"KalkulatorQ",q+" = "+String(a));
+  }catch(e){}
 }
 
 /* ================= Parser ekspresi ================= */
@@ -910,7 +922,7 @@ $("fxCalc").onclick=function(){
 
 /* ================= Bahasa tambahan: BMI & Lanjutan ================= */
 var ADV_T={
-id:{tabs:{bmi:"BMI",adv:"Lanjutan"},advSeg:{graph:"Grafik",eq:"Persamaan",frac:"Pecahan",matrix:"Matriks",stats:"Statistik",prog:"Programmer"},
+id:{tabs:{bmi:"BMI",adv:"Lanjutan"},advTitle:"Alat Lanjutan",advSeg:{graph:"Grafik",eq:"Persamaan",frac:"Pecahan",matrix:"Matriks",stats:"Statistik",prog:"Programmer"},
 bmiNote:"Indeks Massa Tubuh dari berat dan tinggi badanmu.",weight:"Berat badan",weightUnit:"Satuan berat",height:"Tinggi badan",heightUnit:"Satuan tinggi",
 idealRange:"Rentang berat ideal untuk tinggi ini",yourBmi:"BMI kamu",
 functionFx:"Fungsi f(x), contoh: x^2, sin(x), 2x+1",plotGraph:"Gambar grafik",graphOf:"Grafik f(x) = ",
@@ -921,7 +933,7 @@ numerator:"Pembilang",denominator:"Penyebut",operation:"Operasi",simplified:"Ben
 matrixA:"Matriks A",matrixB:"Matriks B",determinant:"Determinan A",inverse:"Invers A",noInverse:"Matriks A tidak punya invers (determinan 0).",
 statsInput:"Daftar angka (pisahkan dengan koma, spasi, atau baris baru)",count:"Banyak data",sum:"Jumlah",mean:"Rata-rata",median:"Median",mode:"Modus",noMode:"tidak ada",minimum:"Minimum",maximum:"Maksimum",range:"Rentang",stdDev:"Simpangan baku",variance:"Varians",
 progBase:"Basis bilangan masukan",convertBase:"Konversi basis A"},
-en:{tabs:{bmi:"BMI",adv:"Advanced"},advSeg:{graph:"Graph",eq:"Equations",frac:"Fractions",matrix:"Matrix",stats:"Statistics",prog:"Programmer"},
+en:{tabs:{bmi:"BMI",adv:"Advanced"},advTitle:"Advanced Tools",advSeg:{graph:"Graph",eq:"Equations",frac:"Fractions",matrix:"Matrix",stats:"Statistics",prog:"Programmer"},
 bmiNote:"Body Mass Index from your weight and height.",weight:"Weight",weightUnit:"Weight unit",height:"Height",heightUnit:"Height unit",
 idealRange:"Ideal weight range for this height",yourBmi:"Your BMI",
 functionFx:"Function f(x), e.g. x^2, sin(x), 2x+1",plotGraph:"Plot graph",graphOf:"Graph of f(x) = ",
@@ -932,7 +944,7 @@ numerator:"Numerator",denominator:"Denominator",operation:"Operation",simplified
 matrixA:"Matrix A",matrixB:"Matrix B",determinant:"Determinant of A",inverse:"Inverse of A",noInverse:"Matrix A has no inverse (determinant 0).",
 statsInput:"List of numbers (separate with commas, spaces, or new lines)",count:"Count",sum:"Sum",mean:"Mean",median:"Median",mode:"Mode",noMode:"none",minimum:"Minimum",maximum:"Maximum",range:"Range",stdDev:"Standard deviation",variance:"Variance",
 progBase:"Input number base",convertBase:"Convert base of A"},
-ms:{tabs:{bmi:"BMI",adv:"Lanjutan"},advSeg:{graph:"Graf",eq:"Persamaan",frac:"Pecahan",matrix:"Matriks",stats:"Statistik",prog:"Pengatur cara"},
+ms:{tabs:{bmi:"BMI",adv:"Lanjutan"},advTitle:"Alat Lanjutan",advSeg:{graph:"Graf",eq:"Persamaan",frac:"Pecahan",matrix:"Matriks",stats:"Statistik",prog:"Pengatur cara"},
 bmiNote:"Indeks Jisim Badan daripada berat dan tinggi anda.",weight:"Berat badan",weightUnit:"Unit berat",height:"Tinggi badan",heightUnit:"Unit tinggi",
 idealRange:"Julat berat ideal untuk tinggi ini",yourBmi:"BMI anda",
 functionFx:"Fungsi f(x), contoh: x^2, sin(x), 2x+1",plotGraph:"Lukis graf",graphOf:"Graf f(x) = ",
@@ -943,7 +955,7 @@ numerator:"Pengangka",denominator:"Penyebut",operation:"Operasi",simplified:"Ben
 matrixA:"Matriks A",matrixB:"Matriks B",determinant:"Penentu A",inverse:"Songsangan A",noInverse:"Matriks A tiada songsangan (penentu 0).",
 statsInput:"Senarai nombor (asingkan dengan koma, ruang, atau baris baharu)",count:"Bilangan data",sum:"Jumlah",mean:"Min",median:"Median",mode:"Mod",noMode:"tiada",minimum:"Minimum",maximum:"Maksimum",range:"Julat",stdDev:"Sisihan piawai",variance:"Varians",
 progBase:"Asas nombor masukan",convertBase:"Tukar asas A"},
-es:{tabs:{bmi:"IMC",adv:"Avanzado"},advSeg:{graph:"Gráfica",eq:"Ecuaciones",frac:"Fracciones",matrix:"Matriz",stats:"Estadística",prog:"Programador"},
+es:{tabs:{bmi:"IMC",adv:"Avanzado"},advTitle:"Herramientas avanzadas",advSeg:{graph:"Gráfica",eq:"Ecuaciones",frac:"Fracciones",matrix:"Matriz",stats:"Estadística",prog:"Programador"},
 bmiNote:"Índice de Masa Corporal a partir de tu peso y altura.",weight:"Peso",weightUnit:"Unidad de peso",height:"Altura",heightUnit:"Unidad de altura",
 idealRange:"Rango de peso ideal para esta altura",yourBmi:"Tu IMC",
 functionFx:"Función f(x), ej.: x^2, sin(x), 2x+1",plotGraph:"Dibujar gráfica",graphOf:"Gráfica de f(x) = ",
@@ -954,7 +966,7 @@ numerator:"Numerador",denominator:"Denominador",operation:"Operación",simplifie
 matrixA:"Matriz A",matrixB:"Matriz B",determinant:"Determinante de A",inverse:"Inversa de A",noInverse:"La matriz A no tiene inversa (determinante 0).",
 statsInput:"Lista de números (sepáralos con comas, espacios o saltos de línea)",count:"Cantidad",sum:"Suma",mean:"Media",median:"Mediana",mode:"Moda",noMode:"ninguna",minimum:"Mínimo",maximum:"Máximo",range:"Rango",stdDev:"Desviación estándar",variance:"Varianza",
 progBase:"Base numérica de entrada",convertBase:"Convertir base de A"},
-zh:{tabs:{bmi:"BMI",adv:"高级"},advSeg:{graph:"绘图",eq:"方程",frac:"分数",matrix:"矩阵",stats:"统计",prog:"程序员"},
+zh:{tabs:{bmi:"BMI",adv:"高级"},advTitle:"高级工具",advSeg:{graph:"绘图",eq:"方程",frac:"分数",matrix:"矩阵",stats:"统计",prog:"程序员"},
 bmiNote:"根据体重和身高计算身体质量指数。",weight:"体重",weightUnit:"体重单位",height:"身高",heightUnit:"身高单位",
 idealRange:"此身高的理想体重范围",yourBmi:"你的 BMI",
 functionFx:"函数 f(x)，例如 x^2、sin(x)、2x+1",plotGraph:"绘制图形",graphOf:"f(x) = 的图形 ",
@@ -965,7 +977,7 @@ numerator:"分子",denominator:"分母",operation:"运算",simplified:"最简形
 matrixA:"矩阵 A",matrixB:"矩阵 B",determinant:"A 的行列式",inverse:"A 的逆矩阵",noInverse:"矩阵 A 没有逆矩阵（行列式为 0）。",
 statsInput:"数字列表（用逗号、空格或换行分隔）",count:"数据个数",sum:"总和",mean:"平均数",median:"中位数",mode:"众数",noMode:"无",minimum:"最小值",maximum:"最大值",range:"极差",stdDev:"标准差",variance:"方差",
 progBase:"输入进制",convertBase:"转换 A 的进制"},
-ja:{tabs:{bmi:"BMI",adv:"高度"},advSeg:{graph:"グラフ",eq:"方程式",frac:"分数",matrix:"行列",stats:"統計",prog:"プログラマー"},
+ja:{tabs:{bmi:"BMI",adv:"高度"},advTitle:"高度なツール",advSeg:{graph:"グラフ",eq:"方程式",frac:"分数",matrix:"行列",stats:"統計",prog:"プログラマー"},
 bmiNote:"体重と身長から体格指数を計算します。",weight:"体重",weightUnit:"体重の単位",height:"身長",heightUnit:"身長の単位",
 idealRange:"この身長の理想体重範囲",yourBmi:"あなたの BMI",
 functionFx:"関数 f(x)、例：x^2、sin(x)、2x+1",plotGraph:"グラフを描く",graphOf:"f(x) = のグラフ ",
@@ -1014,7 +1026,7 @@ $("bmiCalc").onclick=function(){
 
 /* ================= Bahasa tambahan: Kesehatan ================= */
 var HEALTH_T={
-id:{tabs:{bmi:"BMI & Kesehatan"},healthTitle:"Kalkulator Kesehatan",
+id:{tabs:{bmi:"Kesehatan"},healthTitle:"Kalkulator Kesehatan",
 healthNote:"BMR, TDEE, kalori harian, berat ideal, lemak tubuh, air minum, dan zona detak jantung. Berat dalam kg, tinggi dan lingkar dalam cm.",
 sex:"Jenis kelamin",male:"Laki-laki",female:"Perempuan",ageYears:"Umur (tahun)",activityLevel:"Tingkat aktivitas",
 act1:"Sedentari (jarang olahraga)",act2:"Ringan (1–3 hari/minggu)",act3:"Sedang (3–5 hari/minggu)",act4:"Aktif (6–7 hari/minggu)",act5:"Sangat aktif (olahraga berat/pekerjaan fisik)",
@@ -1024,7 +1036,7 @@ idealWeight:"Berat badan ideal (Devine)",bodyFat:"Perkiraan lemak tubuh",waterNe
 maxHr:"Detak jantung maksimum",hrZones:"Zona detak jantung latihan",zone:"Zona",
 dueDateTitle:"Tanggal Perkiraan Lahir",lmpDate:"Hari pertama haid terakhir (HPHT)",dueDate:"Perkiraan tanggal lahir",gestAge:"Usia kehamilan saat ini",weeks:"minggu",days:"hari",
 healthDisclaimer:"Catatan: hasil ini hanya perkiraan umum dan bukan nasihat medis. Konsultasikan ke tenaga kesehatan untuk keputusan kesehatan."},
-en:{tabs:{bmi:"BMI & Health"},healthTitle:"Health Calculator",
+en:{tabs:{bmi:"Health"},healthTitle:"Health Calculator",
 healthNote:"BMR, TDEE, daily calories, ideal weight, body fat, water intake, and heart-rate zones. Weight in kg, height and circumferences in cm.",
 sex:"Sex",male:"Male",female:"Female",ageYears:"Age (years)",activityLevel:"Activity level",
 act1:"Sedentary (little exercise)",act2:"Light (1–3 days/week)",act3:"Moderate (3–5 days/week)",act4:"Active (6–7 days/week)",act5:"Very active (hard exercise/physical job)",
@@ -1034,7 +1046,7 @@ idealWeight:"Ideal body weight (Devine)",bodyFat:"Estimated body fat",waterNeed:
 maxHr:"Maximum heart rate",hrZones:"Exercise heart-rate zones",zone:"Zone",
 dueDateTitle:"Estimated Due Date",lmpDate:"First day of last period (LMP)",dueDate:"Estimated due date",gestAge:"Current gestational age",weeks:"weeks",days:"days",
 healthDisclaimer:"Note: these results are general estimates, not medical advice. Consult a health professional for health decisions."},
-ms:{tabs:{bmi:"BMI & Kesihatan"},healthTitle:"Kalkulator Kesihatan",
+ms:{tabs:{bmi:"Kesihatan"},healthTitle:"Kalkulator Kesihatan",
 healthNote:"BMR, TDEE, kalori harian, berat ideal, lemak badan, air minuman, dan zon kadar jantung. Berat dalam kg, tinggi dan lilitan dalam cm.",
 sex:"Jantina",male:"Lelaki",female:"Perempuan",ageYears:"Umur (tahun)",activityLevel:"Tahap aktiviti",
 act1:"Sedentari (jarang bersenam)",act2:"Ringan (1–3 hari/minggu)",act3:"Sederhana (3–5 hari/minggu)",act4:"Aktif (6–7 hari/minggu)",act5:"Sangat aktif (senaman berat/kerja fizikal)",
@@ -1044,7 +1056,7 @@ idealWeight:"Berat badan ideal (Devine)",bodyFat:"Anggaran lemak badan",waterNee
 maxHr:"Kadar jantung maksimum",hrZones:"Zon kadar jantung senaman",zone:"Zon",
 dueDateTitle:"Tarikh Jangkaan Bersalin",lmpDate:"Hari pertama haid terakhir (HPHT)",dueDate:"Tarikh jangkaan bersalin",gestAge:"Usia kehamilan semasa",weeks:"minggu",days:"hari",
 healthDisclaimer:"Nota: keputusan ini hanya anggaran umum dan bukan nasihat perubatan. Rujuk profesional kesihatan untuk keputusan kesihatan."},
-es:{tabs:{bmi:"IMC y salud"},healthTitle:"Calculadora de salud",
+es:{tabs:{bmi:"Salud"},healthTitle:"Calculadora de salud",
 healthNote:"BMR, TDEE, calorías diarias, peso ideal, grasa corporal, agua y zonas de frecuencia cardíaca. Peso en kg, altura y contornos en cm.",
 sex:"Sexo",male:"Masculino",female:"Femenino",ageYears:"Edad (años)",activityLevel:"Nivel de actividad",
 act1:"Sedentario (poco ejercicio)",act2:"Ligero (1–3 días/semana)",act3:"Moderado (3–5 días/semana)",act4:"Activo (6–7 días/semana)",act5:"Muy activo (ejercicio intenso/trabajo físico)",
@@ -1054,7 +1066,7 @@ idealWeight:"Peso corporal ideal (Devine)",bodyFat:"Grasa corporal estimada",wat
 maxHr:"Frecuencia cardíaca máxima",hrZones:"Zonas de frecuencia cardíaca",zone:"Zona",
 dueDateTitle:"Fecha probable de parto",lmpDate:"Primer día de la última regla (FUR)",dueDate:"Fecha probable de parto",gestAge:"Edad gestacional actual",weeks:"semanas",days:"días",
 healthDisclaimer:"Nota: estos resultados son estimaciones generales, no consejo médico. Consulta a un profesional de salud para decisiones de salud."},
-zh:{tabs:{bmi:"BMI 与健康"},healthTitle:"健康计算器",
+zh:{tabs:{bmi:"健康"},healthTitle:"健康计算器",
 healthNote:"BMR、TDEE、每日热量、理想体重、体脂、饮水量和心率区间。体重单位 kg，身高和围度单位 cm。",
 sex:"性别",male:"男",female:"女",ageYears:"年龄（岁）",activityLevel:"活动水平",
 act1:"久坐（很少运动）",act2:"轻度（每周 1–3 天）",act3:"中度（每周 3–5 天）",act4:"活跃（每周 6–7 天）",act5:"非常活跃（高强度运动/体力工作）",
@@ -1064,7 +1076,7 @@ idealWeight:"理想体重（Devine）",bodyFat:"估计体脂率",waterNeed:"每�
 maxHr:"最大心率",hrZones:"运动心率区间",zone:"区间",
 dueDateTitle:"预产期",lmpDate:"末次月经第一天",dueDate:"预产期",gestAge:"当前孕周",weeks:"周",days:"天",
 healthDisclaimer:"注意：这些结果只是一般估计，不是医疗建议。健康决定请咨询医疗专业人员。"},
-ja:{tabs:{bmi:"BMIと健康"},healthTitle:"健康計算機",
+ja:{tabs:{bmi:"健康"},healthTitle:"健康計算機",
 healthNote:"BMR、TDEE、1日のカロリー、理想体重、体脂肪、水分、運動心拍ゾーン。体重は kg、身長と周囲径は cm。",
 sex:"性別",male:"男性",female:"女性",ageYears:"年齢（歳）",activityLevel:"活動レベル",
 act1:"座りがち（運動少なめ）",act2:"軽い（週1–3日）",act3:"中程度（週3–5日）",act4:"活発（週6–7日）",act5:"とても活発（激しい運動・肉体労働）",
@@ -1390,7 +1402,7 @@ $("histClear").onclick=function(){histData=[];save("kalkulatorq.history",histDat
 /* ================= Bahasa tambahan: Notifikasi & Timer ================= */
 var NOTIF_T={
 id:{notifTitle:"Notifikasi",notifNote:"Pengingat dibuat lokal di perangkatmu. Pemeriksaan update memakai internet ke GitHub; tidak ada akun, iklan, atau pelacakan.",
-notifMaster:"Semua notifikasi",notifWater:"Pengingat minum air",notifWaterInterval:"Interval pengingat air (jam)",
+notifMaster:"Semua notifikasi",notifWater:"Pengingat minum air",notifWaterInterval:"Interval pengingat air (menit)",notifHealthTime:"Jam pengingat kesehatan harian",notifResult:"Notifikasi hasil perhitungan",resultTitle:"Hasil perhitungan",chResult:"Hasil perhitungan",
 notifHealth:"Pengingat kesehatan harian",notifUpdate:"Notifikasi update versi baru",notifTimer:"Notifikasi timer selesai",
 notifQuiet:"Jam tenang 22.00–07.00 (pengingat berkala)",notifAllow:"Izinkan notifikasi",
 permGranted:"Izin notifikasi: diberikan ✓",permDenied:"Izin notifikasi: belum diberikan. Ketuk tombol di bawah atau aktifkan di pengaturan Android.",
@@ -1406,7 +1418,7 @@ updateTitle:"Update KalkulatorQ tersedia",updateBody:"Versi {v} sudah terbit. Ke
 timerBody:"Waktu hitung mundurmu sudah habis.",
 privacyExtra:"Bila kamu mengizinkan notifikasi, pengingat minum air, kesehatan, dan timer dibuat lokal di perangkatmu. Untuk notifikasi update, aplikasi memeriksa release terbaru di GitHub secara berkala; tidak ada data pribadi yang dikirim."},
 en:{notifTitle:"Notifications",notifNote:"Reminders are created locally on your device. Update checks use the internet to reach GitHub; no account, ads, or tracking.",
-notifMaster:"All notifications",notifWater:"Drink-water reminders",notifWaterInterval:"Water reminder interval (hours)",
+notifMaster:"All notifications",notifWater:"Drink-water reminders",notifWaterInterval:"Water reminder interval (minutes)",notifHealthTime:"Daily health reminder time",notifResult:"Calculation result notifications",resultTitle:"Calculation result",chResult:"Calculation results",
 notifHealth:"Daily health reminder",notifUpdate:"New-version update notifications",notifTimer:"Timer-finished notifications",
 notifQuiet:"Quiet hours 22:00–07:00 (periodic reminders)",notifAllow:"Allow notifications",
 permGranted:"Notification permission: granted ✓",permDenied:"Notification permission: not granted yet. Tap the button below or enable it in Android settings.",
@@ -1422,7 +1434,7 @@ updateTitle:"KalkulatorQ update available",updateBody:"Version {v} is out. Tap t
 timerBody:"Your countdown has finished.",
 privacyExtra:"If you allow notifications, water, health, and timer reminders are created locally on your device. For update notifications, the app periodically checks the latest release on GitHub; no personal data is sent."},
 ms:{notifTitle:"Pemberitahuan",notifNote:"Peringatan dibuat setempat pada peranti anda. Semakan kemas kini menggunakan internet ke GitHub; tiada akaun, iklan, atau penjejakan.",
-notifMaster:"Semua pemberitahuan",notifWater:"Peringatan minum air",notifWaterInterval:"Selang peringatan air (jam)",
+notifMaster:"Semua pemberitahuan",notifWater:"Peringatan minum air",notifWaterInterval:"Selang peringatan air (minit)",notifHealthTime:"Masa peringatan kesihatan harian",notifResult:"Pemberitahuan hasil pengiraan",resultTitle:"Hasil pengiraan",chResult:"Hasil pengiraan",
 notifHealth:"Peringatan kesihatan harian",notifUpdate:"Pemberitahuan kemas kini versi baharu",notifTimer:"Pemberitahuan pemasa selesai",
 notifQuiet:"Jam senyap 22:00–07:00 (peringatan berkala)",notifAllow:"Benarkan pemberitahuan",
 permGranted:"Kebenaran pemberitahuan: diberikan ✓",permDenied:"Kebenaran pemberitahuan: belum diberikan. Ketik butang di bawah atau aktifkan dalam tetapan Android.",
@@ -1438,7 +1450,7 @@ updateTitle:"Kemas kini KalkulatorQ tersedia",updateBody:"Versi {v} telah diterb
 timerBody:"Kira detik anda telah tamat.",
 privacyExtra:"Jika anda membenarkan pemberitahuan, peringatan air, kesihatan, dan pemasa dibuat setempat pada peranti anda. Untuk pemberitahuan kemas kini, aplikasi menyemak release terkini di GitHub secara berkala; tiada data peribadi dihantar."},
 es:{notifTitle:"Notificaciones",notifNote:"Los recordatorios se crean localmente en tu dispositivo. La comprobación de actualizaciones usa internet hacia GitHub; sin cuenta, anuncios ni rastreo.",
-notifMaster:"Todas las notificaciones",notifWater:"Recordatorios de beber agua",notifWaterInterval:"Intervalo del recordatorio de agua (horas)",
+notifMaster:"Todas las notificaciones",notifWater:"Recordatorios de beber agua",notifWaterInterval:"Intervalo del recordatorio de agua (minutos)",notifHealthTime:"Hora del recordatorio diario de salud",notifResult:"Notificaciones de resultados",resultTitle:"Resultado del cálculo",chResult:"Resultados de cálculo",
 notifHealth:"Recordatorio diario de salud",notifUpdate:"Notificaciones de nuevas versiones",notifTimer:"Notificaciones de temporizador",
 notifQuiet:"Horas de silencio 22:00–07:00 (recordatorios periódicos)",notifAllow:"Permitir notificaciones",
 permGranted:"Permiso de notificaciones: concedido ✓",permDenied:"Permiso de notificaciones: aún no concedido. Toca el botón o actívalo en los ajustes de Android.",
@@ -1454,7 +1466,7 @@ updateTitle:"Actualización de KalkulatorQ disponible",updateBody:"La versión {
 timerBody:"Tu cuenta atrás ha terminado.",
 privacyExtra:"Si permites las notificaciones, los recordatorios de agua, salud y temporizador se crean localmente en tu dispositivo. Para avisar de actualizaciones, la app comprueba periódicamente la última versión en GitHub; no se envía ningún dato personal."},
 zh:{notifTitle:"通知",notifNote:"提醒在你的设备本地创建。更新检查会通过互联网访问 GitHub；无账户、无广告、无追踪。",
-notifMaster:"所有通知",notifWater:"喝水提醒",notifWaterInterval:"喝水提醒间隔（小时）",
+notifMaster:"所有通知",notifWater:"喝水提醒",notifWaterInterval:"喝水提醒间隔（分钟）",notifHealthTime:"每日健康提醒时间",notifResult:"计算结果通知",resultTitle:"计算结果",chResult:"计算结果",
 notifHealth:"每日健康提醒",notifUpdate:"新版本更新通知",notifTimer:"计时器完成通知",
 notifQuiet:"安静时段 22:00–07:00（定期提醒）",notifAllow:"允许通知",
 permGranted:"通知权限：已授予 ✓",permDenied:"通知权限：尚未授予。点击下方按钮或在 Android 设置中开启。",
@@ -1470,7 +1482,7 @@ updateTitle:"KalkulatorQ 有新版本",updateBody:"版本 {v} 已发布。点击
 timerBody:"你的倒计时已结束。",
 privacyExtra:"如果你允许通知，喝水、健康和计时器提醒均在你的设备本地创建。为通知更新，应用会定期检查 GitHub 上的最新版本；不会发送任何个人数据。"},
 ja:{notifTitle:"通知",notifNote:"リマインダーはデバイス上でローカルに作成されます。更新チェックは GitHub へのインターネット接続を使います。アカウント・広告・追跡はありません。",
-notifMaster:"すべての通知",notifWater:"水分補給リマインダー",notifWaterInterval:"水分リマインダーの間隔（時間）",
+notifMaster:"すべての通知",notifWater:"水分補給リマインダー",notifWaterInterval:"水分リマインダーの間隔（分）",notifHealthTime:"毎日の健康リマインダーの時刻",notifResult:"計算結果の通知",resultTitle:"計算結果",chResult:"計算結果",
 notifHealth:"毎日の健康リマインダー",notifUpdate:"新バージョンの通知",notifTimer:"タイマー完了の通知",
 notifQuiet:"サイレント時間 22:00–07:00（定期リマインダー）",notifAllow:"通知を許可",
 permGranted:"通知の許可：許可済み ✓",permDenied:"通知の許可：まだ許可されていません。下のボタンをタップするか、Android 設定で有効にしてください。",
@@ -1493,14 +1505,15 @@ function bridge(){return window.AndroidBridge||null}
 function notifTexts(){
   var L=t(),keys=["chWater","chHealth","chUpdate","chTimer","waterTitle","waterBody",
     "healthTitle","healthBody","updateTitle","updateBody","timerDone","timerBody"];
-  var out={};keys.forEach(function(k){out[k]=L[k]||""});
+  var out={};keys.forEach(function(k){out[k]=L[k]||""});out.chResult=L.chResult||"";out.resultTitle=L.resultTitle||"";
   out.timerTitle=L.timerDone;return out;
 }
 function syncNotifications(){
   var b=bridge();if(!b||!b.syncNotifications)return;
   var n=settings.notif;
   try{b.syncNotifications(JSON.stringify({master:n.master,water:n.water,health:n.health,
-    update:n.update,timer:n.timer,quiet:n.quiet,waterHours:Number(n.waterHours)||2,
+    result:n.result,update:n.update,timer:n.timer,quiet:n.quiet,
+    waterMinutes:Number(n.waterMinutes)||60,healthTime:n.healthTime||"08:00",
     texts:notifTexts()}))}catch(e){}
 }
 function permStatus(){
@@ -1511,22 +1524,32 @@ function permStatus(){
 function renderNotifSettings(){
   var n=settings.notif;
   $("ntMaster").checked=!!n.master;$("ntWater").checked=!!n.water;
-  $("ntHealth").checked=!!n.health;$("ntUpdate").checked=!!n.update;
+  $("ntHealth").checked=!!n.health;$("ntResult").checked=!!n.result;
+  $("ntUpdate").checked=!!n.update;
   $("ntTimer").checked=!!n.timer;$("ntQuiet").checked=!!n.quiet;
-  $("ntWaterHours").value=String(n.waterHours||2);
+  $("ntWaterMinutes").value=String(n.waterMinutes||60);
+  $("ntHealthTime").value=n.healthTime||"08:00";
   var st=permStatus();
   $("notifPermStatus").textContent=st==="granted"?t().permGranted:
     st==="denied"?t().permDenied:t().permNotAsked;
   $("notifPermBtn").style.display=st==="granted"?"none":"block";
 }
-[["ntMaster","master"],["ntWater","water"],["ntHealth","health"],
+[["ntMaster","master"],["ntWater","water"],["ntHealth","health"],["ntResult","result"],
  ["ntUpdate","update"],["ntTimer","timer"],["ntQuiet","quiet"]].forEach(function(pair){
   $(pair[0]).onchange=function(){
     settings.notif[pair[1]]=this.checked;saveSettings();syncNotifications();
   };
 });
-$("ntWaterHours").onchange=function(){
-  settings.notif.waterHours=Number(this.value)||2;saveSettings();syncNotifications();
+$("ntWaterMinutes").onchange=function(){
+  settings.notif.waterMinutes=Number(this.value)||60;saveSettings();syncNotifications();
+};
+$("ntHealthTime").onchange=function(){
+  settings.notif.healthTime=this.value||"08:00";saveSettings();syncNotifications();
+};
+var creditLink=$("creditLink");
+if(creditLink)creditLink.onclick=function(e){
+  var b=bridge();
+  if(b&&b.openUrl){e.preventDefault();b.openUrl("https://github.com/armpxz/KalkulatorQ");}
 };
 $("notifPermBtn").onclick=function(){
   settings.notifAsked=true;saveSettings();
@@ -1588,8 +1611,10 @@ $("tmCancel").onclick=function(){
 /* ================= Pengaturan & bahasa ================= */
 function saveSettings(){save("kalkulatorq.settings",settings)}
 function applyTheme(){document.documentElement.setAttribute("data-theme",settings.theme)}
-var TABIDS=["calc","conv","pct","fin","bmi","adv","other","hist","set"];
+var TABIDS=["calc","conv","pct","fin","bmi","other","hist","set"];
 function showTab(id){
+  if(id==="adv")id="other"; /* tautan lama mode Lanjutan kini di Lainnya */
+  if(TABIDS.indexOf(id)<0)id="calc";
   document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-tab")===id)});
   TABIDS.forEach(function(x){$("panel-"+x).classList.toggle("on",x===id)});
   window.scrollTo(0,0);

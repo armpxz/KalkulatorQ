@@ -116,6 +116,26 @@ public class MainActivity extends Activity {
         }
 
         @JavascriptInterface
+        public void notifyResult(String title, String body) {
+            try {
+                NotificationHelper.resultFired(MainActivity.this, title, body);
+            } catch (Exception ignored) {
+            }
+        }
+
+        @JavascriptInterface
+        public void openUrl(String url) {
+            try {
+                if (url == null || !url.startsWith("https://github.com/armpxz/KalkulatorQ"))
+                    return;
+                Intent view = new Intent(Intent.ACTION_VIEW, android.net.Uri.parse(url));
+                view.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
+                startActivity(view);
+            } catch (Exception ignored) {
+            }
+        }
+
+        @JavascriptInterface
         public void cancelTimer() {
             try {
                 NotificationHelper.cancelTimer(MainActivity.this);

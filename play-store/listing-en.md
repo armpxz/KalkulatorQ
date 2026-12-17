@@ -38,8 +38,8 @@ build with 💕 by Aliffatur
 ## Category
 Tools
 
-## Release notes v1.1.1
-New Advanced mode (function graph, equations, fractions, matrices,
-statistics, programmer), complete BMI & Health calculator, timer,
-water/health/update reminder notifications with first-launch permission,
-adaptive icon, and splash screen.
+## Release notes v1.1.2
+Matched to the Space version: 6 modes (Calculator, Convert, Percent,
+Finance, Health, More with advanced tools and timer), water reminder
+intervals of 30/60/90/120 minutes, an adjustable daily health reminder
+time, and calculation result notifications. The v1.1.1 crash fix is kept.

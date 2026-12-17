@@ -9,9 +9,13 @@ public class TimerReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
         try {
-            NotificationHelper.timerFired(context,
-                    intent != null ? intent.getStringExtra("title") : null,
-                    intent != null ? intent.getStringExtra("body") : null);
+            if (intent != null && "health".equals(intent.getStringExtra("kind"))) {
+                NotificationHelper.healthFired(context);
+            } else {
+                NotificationHelper.timerFired(context,
+                        intent != null ? intent.getStringExtra("title") : null,
+                        intent != null ? intent.getStringExtra("body") : null);
+            }
         } catch (Exception ignored) {
         }
     }
