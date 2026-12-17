@@ -1,0 +1,1664 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>KalkulatorQ</title>
+<style>
+:root{--bg:#eef4f1;--bg2:#dcebe3;--card:#ffffff;--text:#12211b;--muted:#5b6f66;--accent:#0e7a5f;--accent2:#25d69a;--key:#ffffff;--keytext:#12211b;--op:#e2f0e9;--eq:#0e7a5f;--eqtext:#ffffff;--border:#d5e2db;--danger:#d64545}
+[data-theme="dark"]{--bg:#0d1512;--bg2:#122019;--card:#182420;--text:#e8f2ec;--muted:#93a89d;--accent:#25d69a;--accent2:#0e7a5f;--key:#1e2e27;--keytext:#e8f2ec;--op:#243a30;--eq:#25d69a;--eqtext:#06231a;--border:#2a3d34}
+[data-theme="anime"]{--bg:#ffeef7;--bg2:#e3f0ff;--card:#fffafd;--text:#3a2440;--muted:#8a6d94;--accent:#ec4899;--accent2:#38bdf8;--key:#ffffff;--keytext:#3a2440;--op:#ffe0f0;--eq:#ec4899;--eqtext:#ffffff;--border:#f6cfe2}
+[data-theme="sakura"]{--bg:#fff3f5;--bg2:#ffe3e9;--card:#fffcfc;--text:#43252c;--muted:#97707a;--accent:#e11d63;--accent2:#fb9eb8;--key:#ffffff;--keytext:#43252c;--op:#ffe9ee;--eq:#e11d63;--eqtext:#ffffff;--border:#f5d3da}
+[data-theme="cyberpunk"]{--bg:#0a0a18;--bg2:#160b2e;--card:#14142b;--text:#e6faff;--muted:#8f9bbd;--accent:#00e5ff;--accent2:#ff2e9a;--key:#1b1b38;--keytext:#e6faff;--op:#241447;--eq:#ff2e9a;--eqtext:#ffffff;--border:#2e2e5c}
+[data-theme="ocean"]{--bg:#e6f4fb;--bg2:#cdeaf8;--card:#fbfeff;--text:#0c2b3d;--muted:#55788c;--accent:#0284c7;--accent2:#22d3ee;--key:#ffffff;--keytext:#0c2b3d;--op:#dff2fb;--eq:#0284c7;--eqtext:#ffffff;--border:#c4e2f0}
+[data-theme="forest"]{--bg:#eef5e9;--bg2:#dbeccf;--card:#fcfff9;--text:#1d3316;--muted:#63755a;--accent:#3f7d20;--accent2:#84cc16;--key:#ffffff;--keytext:#1d3316;--op:#e6f2da;--eq:#3f7d20;--eqtext:#ffffff;--border:#d2e3c2}
+[data-theme="sunset"]{--bg:#fff4e8;--bg2:#ffe0d1;--card:#fffdf9;--text:#40251a;--muted:#96705f;--accent:#ea580c;--accent2:#f59e0b;--key:#ffffff;--keytext:#40251a;--op:#ffead9;--eq:#ea580c;--eqtext:#ffffff;--border:#f3d7c3}
+[data-theme="galaxy"]{--bg:#0b1026;--bg2:#1b1040;--card:#161c3a;--text:#eef0ff;--muted:#9aa3cf;--accent:#8b5cf6;--accent2:#38bdf8;--key:#1e2650;--keytext:#eef0ff;--op:#2a2160;--eq:#8b5cf6;--eqtext:#ffffff;--border:#2e3570}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:linear-gradient(160deg,var(--bg),var(--bg2));color:var(--text);min-height:100vh}
+.wrap{max-width:560px;margin:0 auto;padding:14px 14px 28px}
+header{display:flex;align-items:center;gap:10px;padding:6px 2px 12px}
+.logo{width:42px;height:42px;border-radius:12px;background:linear-gradient(140deg,var(--accent),var(--accent2));display:flex;align-items:center;justify-content:center;font-size:22px;color:#fff;font-weight:800;flex:none}
+header h1{font-size:22px;margin:0}
+header p{margin:1px 0 0;color:var(--muted);font-size:12.5px}
+#initError{display:none;background:#fdecec;color:#8c1d1d;border:1px solid #f3b8b8;border-radius:14px;padding:14px;margin-bottom:12px;font-size:14px;line-height:1.55;word-break:break-word}
+.tabs{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none}
+.tabs::-webkit-scrollbar{display:none}
+.tab{flex:none;border:1px solid var(--border);background:var(--card);color:var(--muted);border-radius:999px;padding:8px 14px;font-size:13.5px;font-weight:600;cursor:pointer}
+.tab.on{background:var(--accent);border-color:var(--accent);color:#fff}
+.panel{display:none}
+.panel.on{display:block}
+.card{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:16px;margin-bottom:14px}
+.display{background:var(--card);border:1px solid var(--border);border-radius:18px;padding:18px 16px 12px;margin-bottom:12px;text-align:right;min-height:104px}
+#expr{font-size:30px;font-weight:700;word-break:break-all;line-height:1.25;min-height:38px}
+#preview{color:var(--muted);font-size:17px;min-height:22px;word-break:break-all}
+.memrow{display:flex;gap:6px;margin-bottom:8px}
+.memrow button{flex:1;padding:8px 0;border:none;background:transparent;color:var(--muted);font-size:13px;font-weight:700;cursor:pointer;border-radius:10px}
+.memrow button:active{background:var(--op)}
+.keys{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.keys.sci{grid-template-columns:repeat(5,1fr);margin-bottom:9px}
+.key{border:1px solid var(--border);background:var(--key);color:var(--keytext);border-radius:16px;padding:16px 0;font-size:20px;font-weight:600;cursor:pointer}
+.keys.sci .key{padding:11px 0;font-size:15px;border-radius:13px}
+.key.op{background:var(--op);color:var(--accent);font-weight:800}
+.key.eq{background:var(--eq);color:var(--eqtext);border-color:var(--eq);font-weight:800}
+.key.danger{color:var(--danger);font-weight:800}
+.key:active{transform:scale(.96)}
+label{display:block;font-size:13px;color:var(--muted);font-weight:600;margin:12px 0 5px}
+label:first-child{margin-top:0}
+input,select{width:100%;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text);font-size:16px}
+.row{display:flex;gap:10px}
+.row>div{flex:1}
+.btn{width:100%;margin-top:16px;padding:14px;border:none;border-radius:14px;background:var(--accent);color:#fff;font-size:16px;font-weight:700;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:1.5px solid var(--accent)}
+.btn.dangerbtn{background:transparent;color:var(--danger);border:1.5px solid var(--danger)}
+.result{margin-top:14px;background:var(--op);border-radius:14px;padding:14px;font-size:15px;line-height:1.65;word-break:break-word}
+.result b{font-size:19px}
+.result:empty{display:none}
+.swap{flex:none;align-self:flex-end;margin-bottom:2px;width:44px;height:46px;border-radius:12px;border:1px solid var(--border);background:var(--op);color:var(--accent);font-size:19px;cursor:pointer}
+.unitlist{margin-top:12px;font-size:14.5px;line-height:2}
+.unitlist div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--border)}
+.unitlist div:last-child{border-bottom:none}
+.hitem{display:flex;align-items:center;gap:10px;padding:12px 2px;border-bottom:1px solid var(--border);cursor:pointer}
+.hitem:last-child{border-bottom:none}
+.hitem .ht{flex:1;min-width:0}
+.hitem .hq{color:var(--muted);font-size:13.5px;word-break:break-all}
+.hitem .ha{font-weight:700;font-size:16px;word-break:break-all}
+.hdel{border:none;background:transparent;color:var(--danger);font-size:17px;cursor:pointer;padding:6px}
+.empty{color:var(--muted);text-align:center;padding:26px 10px;font-size:14.5px}
+.themegrid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.themeopt{border:2px solid var(--border);border-radius:14px;padding:10px;cursor:pointer;background:var(--card);text-align:center;font-size:12.5px;font-weight:700;color:var(--text)}
+.themeopt.on{border-color:var(--accent)}
+.swatch{height:38px;border-radius:9px;margin-bottom:7px}
+h2{font-size:16px;margin:0 0 4px}
+.sub{color:var(--muted);font-size:13px;margin:0 0 6px;line-height:1.55}
+.privacy{font-size:13.5px;line-height:1.7;color:var(--text)}
+.credit{text-align:center;color:var(--muted);font-size:13.5px;padding:8px 0 2px}
+.seg{display:flex;background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:3px;gap:3px;margin-bottom:6px}
+.seg button{flex:1;border:none;background:transparent;color:var(--muted);padding:9px 2px;border-radius:9px;font-size:13px;font-weight:700;cursor:pointer}
+.seg button.on{background:var(--accent);color:#fff}
+.seg.wrap{flex-wrap:wrap}
+.seg.wrap button{flex:1 1 30%}
+textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:12px;background:var(--bg);color:var(--text);font-size:16px;font-family:inherit}
+canvas.graph{width:100%;height:auto;display:block;background:var(--bg);border:1px solid var(--border);border-radius:14px;margin-top:12px}
+.matgrid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.matgrid input{text-align:center}
+.matlabel{font-weight:800;color:var(--accent);margin:10px 0 4px}
+.btnrow{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+.btnrow .btn{flex:1 1 40%;margin-top:0;padding:12px 6px;font-size:14.5px}
+.matrixout{font-family:ui-monospace,monospace;white-space:pre}
+.bmiscale{position:relative;height:16px;border-radius:999px;margin:18px 0 6px;background:linear-gradient(90deg,#38bdf8 0 18%,#22c55e 18% 46%,#f59e0b 46% 66%,#ef4444 66% 100%)}
+.bmimarker{position:absolute;top:-6px;width:6px;height:28px;border-radius:3px;background:var(--text);border:2px solid var(--card);transform:translateX(-50%);transition:left .3s}
+.bmilabels{display:flex;justify-content:space-between;color:var(--muted);font-size:11.5px}
+.bmibig{font-size:34px;font-weight:800;text-align:center;margin:6px 0 0}
+.bmicat{text-align:center;font-weight:700;color:var(--accent);font-size:17px}
+.toggle{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:1px solid var(--border);font-size:15px;font-weight:600}
+.toggle:last-of-type{border-bottom:none}
+.toggle input{width:24px;height:24px;accent-color:var(--accent);flex:none}
+.overlay{display:none;position:fixed;inset:0;background:rgba(0,0,0,.55);z-index:50;align-items:center;justify-content:center;padding:20px}
+.overlay.on{display:flex}
+.dialog{background:var(--card);color:var(--text);border-radius:20px;padding:22px;max-width:420px;width:100%}
+.dialog h2{font-size:19px;margin-bottom:8px}
+.dialog p{color:var(--muted);line-height:1.6;font-size:14.5px}
+.timerbig{font-size:42px;font-weight:800;text-align:center;margin:10px 0}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="logo">Q</div>
+  <div><h1>KalkulatorQ</h1><p data-i18n="tagline">Kalkulator serbaguna lengkap</p></div>
+</header>
+<nav class="tabs" id="tabs"></nav>
+<div id="initError" role="alert"></div>
+
+<!-- Kalkulator -->
+<section class="panel on" id="panel-calc">
+  <div class="display"><div id="expr">0</div><div id="preview"></div></div>
+  <div class="memrow">
+    <button data-mem="mc">MC</button><button data-mem="mr">MR</button>
+    <button data-mem="mplus">M+</button><button data-mem="mminus">M−</button>
+    <button id="btnAns">Ans</button><button id="btnCopy" data-i18n="copy"></button>
+    <button id="btnSci">fx</button>
+  </div>
+  <div class="keys sci" id="sciKeys" style="display:none"></div>
+  <div class="keys" id="mainKeys"></div>
+</section>
+
+<!-- Konversi -->
+<section class="panel" id="panel-conv">
+  <div class="card">
+    <label data-i18n="category"></label>
+    <select id="convCat"></select>
+    <label data-i18n="value"></label>
+    <input id="convVal" type="number" inputmode="decimal" value="1">
+    <div class="row">
+      <div><label data-i18n="from"></label><select id="convFrom"></select></div>
+      <button class="swap" id="convSwap">⇄</button>
+      <div><label data-i18n="to"></label><select id="convTo"></select></div>
+    </div>
+    <div class="result" id="convResult"></div>
+    <div class="unitlist" id="convList"></div>
+    <button class="btn ghost" id="convSave" data-i18n="saveHistory"></button>
+  </div>
+</section>
+
+<!-- Persen -->
+<section class="panel" id="panel-pct">
+  <div class="card">
+    <div class="seg" id="pctSeg">
+      <button data-pct="disc" class="on"></button>
+      <button data-pct="of"></button>
+      <button data-pct="change"></button>
+    </div>
+    <div id="pct-disc">
+      <label data-i18n="price"></label><input id="dPrice" type="number" inputmode="decimal">
+      <div class="row">
+        <div><label data-i18n="discountPct"></label><input id="dDisc" type="number" inputmode="decimal"></div>
+        <div><label data-i18n="taxPct"></label><input id="dTax" type="number" inputmode="decimal"></div>
+      </div>
+    </div>
+    <div id="pct-of" style="display:none">
+      <div class="row">
+        <div><label data-i18n="percent"></label><input id="oPct" type="number" inputmode="decimal"></div>
+        <div><label data-i18n="ofValue"></label><input id="oVal" type="number" inputmode="decimal"></div>
+      </div>
+    </div>
+    <div id="pct-change" style="display:none">
+      <div class="row">
+        <div><label data-i18n="fromValue"></label><input id="cFrom" type="number" inputmode="decimal"></div>
+        <div><label data-i18n="toValue"></label><input id="cTo" type="number" inputmode="decimal"></div>
+      </div>
+    </div>
+    <button class="btn" id="pctCalc" data-i18n="calculate"></button>
+    <div class="result" id="pctResult"></div>
+  </div>
+</section>
+
+<!-- Keuangan -->
+<section class="panel" id="panel-fin">
+  <div class="card">
+    <div class="seg" id="finSeg">
+      <button data-fin="loan" class="on"></button>
+      <button data-fin="save"></button>
+      <button data-fin="split"></button>
+    </div>
+    <div id="fin-loan">
+      <label data-i18n="loanAmount"></label><input id="lAmt" type="number" inputmode="decimal">
+      <div class="row">
+        <div><label data-i18n="months"></label><input id="lMonths" type="number" inputmode="numeric"></div>
+        <div><label data-i18n="rateYear"></label><input id="lRate" type="number" inputmode="decimal"></div>
+      </div>
+      <label data-i18n="rateType"></label>
+      <select id="lType"><option value="eff"></option><option value="flat"></option></select>
+    </div>
+    <div id="fin-save" style="display:none">
+      <label data-i18n="initialAmount"></label><input id="sAmt" type="number" inputmode="decimal">
+      <label data-i18n="monthlyDeposit"></label><input id="sMonthly" type="number" inputmode="decimal">
+      <div class="row">
+        <div><label data-i18n="years"></label><input id="sYears" type="number" inputmode="decimal"></div>
+        <div><label data-i18n="rateYear"></label><input id="sRate" type="number" inputmode="decimal"></div>
+      </div>
+    </div>
+    <div id="fin-split" style="display:none">
+      <label data-i18n="totalBill"></label><input id="bTotal" type="number" inputmode="decimal">
+      <div class="row">
+        <div><label data-i18n="people"></label><input id="bPeople" type="number" inputmode="numeric"></div>
+        <div><label data-i18n="tipPct"></label><input id="bTip" type="number" inputmode="decimal"></div>
+      </div>
+    </div>
+    <button class="btn" id="finCalc" data-i18n="calculate"></button>
+    <div class="result" id="finResult"></div>
+  </div>
+</section>
+
+<!-- Lainnya -->
+<section class="panel" id="panel-other">
+
+  <div class="card">
+    <h2 data-i18n="timerTitle"></h2>
+    <p class="sub" data-i18n="timerNote"></p>
+    <div class="row">
+      <div><label data-i18n="minutes"></label><input id="tmMin" type="number" inputmode="numeric" value="5"></div>
+      <div><label data-i18n="seconds"></label><input id="tmSec" type="number" inputmode="numeric" value="0"></div>
+    </div>
+    <div class="timerbig" id="tmDisplay">05:00</div>
+    <div class="btnrow">
+      <button class="btn" id="tmStart" data-i18n="timerStart"></button>
+      <button class="btn ghost" id="tmCancel" data-i18n="timerCancel"></button>
+    </div>
+  </div>
+  <div class="card">
+    <h2 data-i18n="ageTitle"></h2>
+    <label data-i18n="birthDate"></label><input id="ageBirth" type="date">
+    <label data-i18n="untilDate"></label><input id="ageUntil" type="date">
+    <button class="btn" id="ageCalc" data-i18n="calculate"></button>
+    <div class="result" id="ageResult"></div>
+  </div>
+  <div class="card">
+    <h2 data-i18n="fxTitle"></h2>
+    <p class="sub" data-i18n="fxNote"></p>
+    <label data-i18n="amount"></label><input id="fxAmt" type="number" inputmode="decimal">
+    <div class="row">
+      <div><label data-i18n="fromCurrency"></label><select id="fxFrom"></select></div>
+      <div><label data-i18n="toCurrency"></label><select id="fxTo"></select></div>
+    </div>
+    <label data-i18n="manualRate"></label><input id="fxRate" type="number" inputmode="decimal">
+    <button class="btn" id="fxCalc" data-i18n="calculate"></button>
+    <div class="result" id="fxResult"></div>
+  </div>
+</section>
+
+
+<!-- BMI -->
+<section class="panel" id="panel-bmi">
+  <div class="card">
+    <h2 data-i18n="bmiTitle"></h2>
+    <p class="sub" data-i18n="bmiNote"></p>
+    <div class="row">
+      <div><label data-i18n="weight"></label><input id="bmiW" type="number" inputmode="decimal"></div>
+      <div><label data-i18n="weightUnit"></label>
+        <select id="bmiWUnit"><option value="kg">kg</option><option value="lb">lb</option></select></div>
+    </div>
+    <div class="row">
+      <div><label data-i18n="height"></label><input id="bmiH" type="number" inputmode="decimal"></div>
+      <div><label data-i18n="heightUnit"></label>
+        <select id="bmiHUnit"><option value="cm">cm</option><option value="in">inci / inch</option></select></div>
+    </div>
+    <button class="btn" id="bmiCalc" data-i18n="calculate"></button>
+    <div class="bmibig" id="bmiBig"></div>
+    <div class="bmicat" id="bmiCat"></div>
+    <div class="bmiscale" id="bmiScale" style="display:none"><div class="bmimarker" id="bmiMarker"></div></div>
+    <div class="bmilabels" id="bmiLabels" style="display:none"></div>
+    <div class="result" id="bmiResult"></div>
+  </div>
+
+  <div class="card">
+    <h2 data-i18n="healthTitle"></h2>
+    <p class="sub" data-i18n="healthNote"></p>
+    <div class="row">
+      <div><label data-i18n="sex"></label>
+        <select id="hSex"><option value="male"></option><option value="female"></option></select></div>
+      <div><label data-i18n="ageYears"></label><input id="hAge" type="number" inputmode="numeric"></div>
+    </div>
+    <div class="row">
+      <div><label data-i18n="weight"></label><input id="hWeight" type="number" inputmode="decimal"></div>
+      <div><label data-i18n="height"></label><input id="hHeight" type="number" inputmode="decimal"></div>
+    </div>
+    <label data-i18n="activityLevel"></label>
+    <select id="hActivity">
+      <option value="1.2"></option><option value="1.375"></option><option value="1.55" selected></option>
+      <option value="1.725"></option><option value="1.9"></option>
+    </select>
+    <div class="row">
+      <div><label data-i18n="waistCm"></label><input id="hWaist" type="number" inputmode="decimal"></div>
+      <div><label data-i18n="neckCm"></label><input id="hNeck" type="number" inputmode="decimal"></div>
+    </div>
+    <div class="row">
+      <div><label data-i18n="hipCm"></label><input id="hHip" type="number" inputmode="decimal"></div>
+      <div><label data-i18n="restingHr"></label><input id="hRestHr" type="number" inputmode="numeric"></div>
+    </div>
+    <button class="btn" id="hCalc" data-i18n="calculate"></button>
+    <div class="result" id="hResult"></div>
+    <p class="sub" data-i18n="healthDisclaimer"></p>
+  </div>
+  <div class="card">
+    <h2 data-i18n="dueDateTitle"></h2>
+    <label data-i18n="lmpDate"></label><input id="hLmp" type="date">
+    <button class="btn" id="hDueCalc" data-i18n="calculate"></button>
+    <div class="result" id="hDueResult"></div>
+    <p class="sub" data-i18n="healthDisclaimer"></p>
+  </div>
+</section>
+
+<!-- Lanjutan -->
+<section class="panel" id="panel-adv">
+  <div class="card">
+    <div class="seg wrap" id="advSeg">
+      <button data-adv="graph" class="on"></button>
+      <button data-adv="eq"></button>
+      <button data-adv="frac"></button>
+      <button data-adv="matrix"></button>
+      <button data-adv="stats"></button>
+      <button data-adv="prog"></button>
+    </div>
+
+    <div id="adv-graph">
+      <label data-i18n="functionFx"></label>
+      <input id="gFx" type="text" value="x^2" autocomplete="off">
+      <div class="row">
+        <div><label>x min</label><input id="gMin" type="number" inputmode="decimal" value="-10"></div>
+        <div><label>x max</label><input id="gMax" type="number" inputmode="decimal" value="10"></div>
+      </div>
+      <button class="btn" id="gPlot" data-i18n="plotGraph"></button>
+      <canvas class="graph" id="graphCanvas" width="640" height="420"></canvas>
+      <div class="result" id="gResult"></div>
+    </div>
+
+    <div id="adv-eq" style="display:none">
+      <h2 data-i18n="quadTitle"></h2>
+      <p class="sub">ax² + bx + c = 0</p>
+      <div class="row">
+        <div><label>a</label><input id="qA" type="number" inputmode="decimal" value="1"></div>
+        <div><label>b</label><input id="qB" type="number" inputmode="decimal" value="-5"></div>
+        <div><label>c</label><input id="qC" type="number" inputmode="decimal" value="6"></div>
+      </div>
+      <button class="btn" id="qCalc" data-i18n="solve"></button>
+      <div class="result" id="qResult"></div>
+      <h2 style="margin-top:20px" data-i18n="linearTitle"></h2>
+      <p class="sub">ax + b = 0</p>
+      <div class="row">
+        <div><label>a</label><input id="linA" type="number" inputmode="decimal" value="2"></div>
+        <div><label>b</label><input id="linB" type="number" inputmode="decimal" value="-8"></div>
+      </div>
+      <button class="btn" id="linCalc" data-i18n="solve"></button>
+      <div class="result" id="linResult"></div>
+    </div>
+
+    <div id="adv-frac" style="display:none">
+      <div class="row">
+        <div><label data-i18n="numerator"></label><input id="frA" type="number" inputmode="numeric" value="1"></div>
+        <div><label data-i18n="denominator"></label><input id="frB" type="number" inputmode="numeric" value="2"></div>
+      </div>
+      <label data-i18n="operation"></label>
+      <select id="frOp"><option value="+">+</option><option value="-">−</option><option value="*">×</option><option value="/">÷</option></select>
+      <div class="row">
+        <div><label data-i18n="numerator"></label><input id="frC" type="number" inputmode="numeric" value="1"></div>
+        <div><label data-i18n="denominator"></label><input id="frD" type="number" inputmode="numeric" value="3"></div>
+      </div>
+      <button class="btn" id="frCalc" data-i18n="calculate"></button>
+      <div class="result" id="frResult"></div>
+    </div>
+
+    <div id="adv-matrix" style="display:none">
+      <div class="matlabel" data-i18n="matrixA"></div>
+      <div class="matgrid">
+        <input id="mA11" type="number" inputmode="decimal" value="1"><input id="mA12" type="number" inputmode="decimal" value="2">
+        <input id="mA21" type="number" inputmode="decimal" value="3"><input id="mA22" type="number" inputmode="decimal" value="4">
+      </div>
+      <div class="matlabel" data-i18n="matrixB"></div>
+      <div class="matgrid">
+        <input id="mB11" type="number" inputmode="decimal" value="5"><input id="mB12" type="number" inputmode="decimal" value="6">
+        <input id="mB21" type="number" inputmode="decimal" value="7"><input id="mB22" type="number" inputmode="decimal" value="8">
+      </div>
+      <div class="btnrow">
+        <button class="btn" id="mDet" data-i18n="determinant"></button>
+        <button class="btn" id="mInv" data-i18n="inverse"></button>
+        <button class="btn" id="mAdd">A + B</button>
+        <button class="btn" id="mMul">A × B</button>
+      </div>
+      <div class="result matrixout" id="mResult"></div>
+    </div>
+
+    <div id="adv-stats" style="display:none">
+      <label data-i18n="statsInput"></label>
+      <textarea id="stData" rows="3" placeholder="4, 8, 15, 16, 23, 42"></textarea>
+      <button class="btn" id="stCalc" data-i18n="calculate"></button>
+      <div class="result" id="stResult"></div>
+    </div>
+
+    <div id="adv-prog" style="display:none">
+      <label data-i18n="progBase"></label>
+      <select id="pgBase">
+        <option value="2">BIN (2)</option><option value="8">OCT (8)</option>
+        <option value="10" selected>DEC (10)</option><option value="16">HEX (16)</option>
+      </select>
+      <div class="row">
+        <div><label>A</label><input id="pgA" type="text" value="12" autocomplete="off"></div>
+        <div><label>B</label><input id="pgB" type="text" value="10" autocomplete="off"></div>
+      </div>
+      <label data-i18n="operation"></label>
+      <select id="pgOp">
+        <option value="convert"></option><option value="and">A AND B</option>
+        <option value="or">A OR B</option><option value="xor">A XOR B</option>
+        <option value="not">NOT A</option><option value="shl">A &lt;&lt; B</option>
+        <option value="shr">A &gt;&gt; B</option>
+      </select>
+      <button class="btn" id="pgCalc" data-i18n="calculate"></button>
+      <div class="result matrixout" id="pgResult"></div>
+    </div>
+  </div>
+</section>
+
+<!-- Riwayat -->
+<section class="panel" id="panel-hist">
+  <div class="card">
+    <div id="histList"></div>
+    <button class="btn dangerbtn" id="histClear" data-i18n="clearHistory"></button>
+  </div>
+</section>
+
+<!-- Pengaturan -->
+<section class="panel" id="panel-set">
+  <div class="card">
+    <h2 data-i18n="theme"></h2><p class="sub" data-i18n="themeNote"></p>
+    <div class="themegrid" id="themeGrid"></div>
+  </div>
+  <div class="card">
+    <h2 data-i18n="language"></h2>
+    <label data-i18n="language"></label><select id="setLang"></select>
+    <label data-i18n="currency"></label><select id="setCurrency"></select>
+    <p class="sub" data-i18n="currencyNote"></p>
+  </div>
+
+  <div class="card">
+    <h2 data-i18n="notifTitle"></h2>
+    <p class="sub" data-i18n="notifNote"></p>
+    <p class="sub" id="notifPermStatus"></p>
+    <button class="btn ghost" id="notifPermBtn" data-i18n="notifAllow"></button>
+    <div class="toggle"><span data-i18n="notifMaster"></span><input type="checkbox" id="ntMaster"></div>
+    <div class="toggle"><span data-i18n="notifWater"></span><input type="checkbox" id="ntWater"></div>
+    <label data-i18n="notifWaterInterval"></label>
+    <select id="ntWaterHours">
+      <option value="1">1</option><option value="2">2</option>
+      <option value="3">3</option><option value="4">4</option>
+    </select>
+    <div class="toggle"><span data-i18n="notifHealth"></span><input type="checkbox" id="ntHealth"></div>
+    <div class="toggle"><span data-i18n="notifUpdate"></span><input type="checkbox" id="ntUpdate"></div>
+    <div class="toggle"><span data-i18n="notifTimer"></span><input type="checkbox" id="ntTimer"></div>
+    <div class="toggle"><span data-i18n="notifQuiet"></span><input type="checkbox" id="ntQuiet"></div>
+  </div>
+  <div class="card">
+    <h2 data-i18n="about"></h2>
+    <p class="sub" id="aboutText"></p>
+    <p class="sub" data-i18n="version"></p>
+    <div class="credit">build with 💕 by Aliffatur</div>
+  </div>
+  <div class="card">
+    <h2 data-i18n="privacy"></h2>
+    <div class="privacy" id="privacyText"></div>
+  </div>
+</section>
+</div>
+
+<div class="overlay" id="permOverlay" role="dialog" aria-modal="true">
+  <div class="dialog">
+    <h2 data-i18n="permTitle"></h2>
+    <p data-i18n="permBody"></p>
+    <button class="btn" id="permAllow" data-i18n="permAllowBtn"></button>
+    <button class="btn ghost" id="permSkip" data-i18n="permSkipBtn"></button>
+  </div>
+</div>
+<script>
+window.__kqShowError=function(msg){var b=document.getElementById("initError");if(b){b.style.display="block";b.textContent="KalkulatorQ gagal dimuat: "+msg+" — coba tutup dan buka lagi aplikasi.";}};
+window.addEventListener("error",function(e){if(!window.__kqReady)window.__kqShowError(e.message||"error tidak dikenal");});
+</script>
+<script>
+"use strict";
+(function(){
+/* ================= Bahasa ================= */
+var LANGS=[["id","Indonesia"],["en","English"],["ms","Melayu"],["es","Español"],["zh","中文"],["ja","日本語"]];
+var T={
+id:{tagline:"Kalkulator serbaguna lengkap",copy:"Salin",category:"Kategori",value:"Nilai",from:"Dari",to:"Ke",saveHistory:"Simpan ke Riwayat",price:"Harga",discountPct:"Diskon (%)",taxPct:"Pajak (%)",percent:"Persen (%)",ofValue:"Dari nilai",fromValue:"Nilai awal",toValue:"Nilai akhir",calculate:"Hitung",loanAmount:"Jumlah pinjaman",months:"Tenor (bulan)",rateYear:"Bunga per tahun (%)",rateType:"Jenis bunga",initialAmount:"Modal awal",monthlyDeposit:"Setoran per bulan",years:"Jangka waktu (tahun)",totalBill:"Total tagihan",people:"Jumlah orang",tipPct:"Tip (%)",bmiTitle:"BMI (Indeks Massa Tubuh)",weightKg:"Berat (kg)",heightCm:"Tinggi (cm)",ageTitle:"Umur & Selisih Tanggal",birthDate:"Tanggal lahir / awal",untilDate:"Sampai tanggal",fxTitle:"Kurs Mata Uang Manual",fxNote:"Masukkan kurs sendiri; aplikasi tidak mengambil kurs dari internet.",amount:"Jumlah",fromCurrency:"Dari mata uang",toCurrency:"Ke mata uang",manualRate:"Kurs: 1 mata uang asal = … mata uang tujuan",clearHistory:"Bersihkan Riwayat",theme:"Tema",themeNote:"Tema langsung diterapkan dan tersimpan.",language:"Bahasa",currency:"Mata uang",currencyNote:"Mata uang dipakai di mode Persen, Keuangan, dan kurs. Menggantinya hanya mengubah simbol dan format, nominal tidak dikonversi.",about:"Tentang",version:"KalkulatorQ versi 1.1.0",privacy:"Kebijakan Privasi",
+tabs:{calc:"Kalkulator",conv:"Konversi",pct:"Persen",fin:"Keuangan",other:"Lainnya",hist:"Riwayat",set:"Pengaturan"},
+pctSeg:{disc:"Diskon",of:"% dari angka",change:"Perubahan %"},finSeg:{loan:"Cicilan",save:"Tabungan",split:"Bagi tagihan"},eff:"Efektif (anuitas)",flat:"Flat",
+finalPrice:"Harga akhir",youSave:"Kamu hemat",taxAmount:"Pajak",resultIs:"Hasil",changeIs:"Perubahan",monthlyPay:"Cicilan per bulan",totalPay:"Total pembayaran",totalInterest:"Total bunga",futureValue:"Nilai akhir",totalDeposit:"Total setoran",interestEarned:"Bunga diperoleh",perPerson:"Per orang",totalWithTip:"Total + tip",
+bmiCats:["Kurus","Normal","Berlebih","Obesitas"],ageTpl:"Umur {y} tahun {m} bulan {d} hari (total {days} hari).",copied:"Hasil disalin",historyEmpty:"Belum ada riwayat perhitungan.",invalid:"Masukkan angka yang valid dulu ya.",error:"Error",
+themes:{light:"Terang",dark:"Gelap",anime:"Anime",sakura:"Sakura",cyberpunk:"Cyberpunk",ocean:"Samudra",forest:"Hutan",sunset:"Senja",galaxy:"Galaksi"},
+convCats:{length:"Panjang",weight:"Berat",temp:"Suhu",area:"Luas",volume:"Volume",speed:"Kecepatan",time:"Waktu",data:"Data",energy:"Energi",pressure:"Tekanan",angle:"Sudut"},
+aboutBody:"KalkulatorQ adalah kalkulator serbaguna: kalkulator standar dan saintifik, konversi satuan, persen, keuangan, BMI, umur, dan kurs manual. Semua bekerja offline di perangkatmu.",
+privacyBody:"KalkulatorQ tidak mengumpulkan data pribadi apa pun. Riwayat perhitungan dan pengaturan (tema, bahasa, mata uang) hanya tersimpan lokal di perangkatmu dan tidak dikirim ke mana pun. Aplikasi tidak membutuhkan akun, tidak menampilkan iklan, tidak memakai analitik atau pelacakan, dan tidak membutuhkan internet untuk fungsi intinya. Kurs mata uang dimasukkan manual olehmu. Menghapus data aplikasi atau mencopot aplikasi akan menghapus riwayat dan pengaturan tersebut. Terakhir diperbarui: 17 Desember 2026."},
+en:{tagline:"Complete multipurpose calculator",copy:"Copy",category:"Category",value:"Value",from:"From",to:"To",saveHistory:"Save to History",price:"Price",discountPct:"Discount (%)",taxPct:"Tax (%)",percent:"Percent (%)",ofValue:"Of value",fromValue:"Starting value",toValue:"Ending value",calculate:"Calculate",loanAmount:"Loan amount",months:"Term (months)",rateYear:"Interest per year (%)",rateType:"Interest type",initialAmount:"Initial amount",monthlyDeposit:"Monthly deposit",years:"Period (years)",totalBill:"Total bill",people:"People",tipPct:"Tip (%)",bmiTitle:"BMI (Body Mass Index)",weightKg:"Weight (kg)",heightCm:"Height (cm)",ageTitle:"Age & Date Difference",birthDate:"Birth / start date",untilDate:"Until date",fxTitle:"Manual Currency Exchange",fxNote:"Enter your own rate; the app does not fetch rates from the internet.",amount:"Amount",fromCurrency:"From currency",toCurrency:"To currency",manualRate:"Rate: 1 source currency = … target currency",clearHistory:"Clear History",theme:"Theme",themeNote:"The theme applies instantly and is saved.",language:"Language",currency:"Currency",currencyNote:"Used in Percent, Finance, and exchange modes. Changing it only changes the symbol and format; amounts are not converted.",about:"About",version:"KalkulatorQ version 1.1.0",privacy:"Privacy Policy",
+tabs:{calc:"Calculator",conv:"Convert",pct:"Percent",fin:"Finance",other:"More",hist:"History",set:"Settings"},
+pctSeg:{disc:"Discount",of:"% of a number",change:"% change"},finSeg:{loan:"Installments",save:"Savings",split:"Split bill"},eff:"Effective (annuity)",flat:"Flat",
+finalPrice:"Final price",youSave:"You save",taxAmount:"Tax",resultIs:"Result",changeIs:"Change",monthlyPay:"Monthly payment",totalPay:"Total payment",totalInterest:"Total interest",futureValue:"Future value",totalDeposit:"Total deposits",interestEarned:"Interest earned",perPerson:"Per person",totalWithTip:"Total + tip",
+bmiCats:["Underweight","Normal","Overweight","Obese"],ageTpl:"Age {y} years {m} months {d} days ({days} days total).",copied:"Result copied",historyEmpty:"No calculation history yet.",invalid:"Please enter valid numbers first.",error:"Error",
+themes:{light:"Light",dark:"Dark",anime:"Anime",sakura:"Sakura",cyberpunk:"Cyberpunk",ocean:"Ocean",forest:"Forest",sunset:"Sunset",galaxy:"Galaxy"},
+convCats:{length:"Length",weight:"Weight",temp:"Temperature",area:"Area",volume:"Volume",speed:"Speed",time:"Time",data:"Data",energy:"Energy",pressure:"Pressure",angle:"Angle"},
+aboutBody:"KalkulatorQ is a multipurpose calculator: standard and scientific calculator, unit conversion, percent, finance, BMI, age, and manual currency exchange. Everything works offline on your device.",
+privacyBody:"KalkulatorQ does not collect any personal data. Calculation history and settings (theme, language, currency) are stored only locally on your device and are never sent anywhere. The app needs no account, shows no ads, uses no analytics or tracking, and needs no internet for its core functions. Currency rates are entered manually by you. Clearing the app data or uninstalling the app deletes that history and those settings. Last updated: 17 December 2026."},
+ms:{tagline:"Kalkulator serbaguna lengkap",copy:"Salin",category:"Kategori",value:"Nilai",from:"Dari",to:"Ke",saveHistory:"Simpan ke Sejarah",price:"Harga",discountPct:"Diskaun (%)",taxPct:"Cukai (%)",percent:"Peratus (%)",ofValue:"Daripada nilai",fromValue:"Nilai awal",toValue:"Nilai akhir",calculate:"Kira",loanAmount:"Jumlah pinjaman",months:"Tempoh (bulan)",rateYear:"Faedah setahun (%)",rateType:"Jenis faedah",initialAmount:"Modal awal",monthlyDeposit:"Deposit bulanan",years:"Tempoh (tahun)",totalBill:"Jumlah bil",people:"Bilangan orang",tipPct:"Tip (%)",bmiTitle:"BMI (Indeks Jisim Badan)",weightKg:"Berat (kg)",heightCm:"Tinggi (cm)",ageTitle:"Umur & Perbezaan Tarikh",birthDate:"Tarikh lahir / mula",untilDate:"Hingga tarikh",fxTitle:"Kadar Mata Wang Manual",fxNote:"Masukkan kadar sendiri; aplikasi tidak mengambil kadar dari internet.",amount:"Jumlah",fromCurrency:"Dari mata wang",toCurrency:"Ke mata wang",manualRate:"Kadar: 1 mata wang asal = … mata wang sasaran",clearHistory:"Kosongkan Sejarah",theme:"Tema",themeNote:"Tema digunakan serta-merta dan disimpan.",language:"Bahasa",currency:"Mata wang",currencyNote:"Digunakan dalam mod Peratus, Kewangan, dan kadar. Menukarnya hanya mengubah simbol dan format; jumlah tidak ditukar.",about:"Perihal",version:"KalkulatorQ versi 1.1.0",privacy:"Dasar Privasi",
+tabs:{calc:"Kalkulator",conv:"Tukar unit",pct:"Peratus",fin:"Kewangan",other:"Lain-lain",hist:"Sejarah",set:"Tetapan"},
+pctSeg:{disc:"Diskaun",of:"% daripada nombor",change:"Perubahan %"},finSeg:{loan:"Ansuran",save:"Simpanan",split:"Kongsi bil"},eff:"Efektif (anuiti)",flat:"Rata (flat)",
+finalPrice:"Harga akhir",youSave:"Anda jimat",taxAmount:"Cukai",resultIs:"Hasil",changeIs:"Perubahan",monthlyPay:"Ansuran sebulan",totalPay:"Jumlah bayaran",totalInterest:"Jumlah faedah",futureValue:"Nilai akhir",totalDeposit:"Jumlah deposit",interestEarned:"Faedah diperoleh",perPerson:"Seorang",totalWithTip:"Jumlah + tip",
+bmiCats:["Kurang berat","Normal","Berlebihan","Obes"],ageTpl:"Umur {y} tahun {m} bulan {d} hari (jumlah {days} hari).",copied:"Hasil disalin",historyEmpty:"Belum ada sejarah pengiraan.",invalid:"Masukkan nombor yang sah dahulu.",error:"Ralat",
+themes:{light:"Cerah",dark:"Gelap",anime:"Anime",sakura:"Sakura",cyberpunk:"Cyberpunk",ocean:"Lautan",forest:"Hutan",sunset:"Senja",galaxy:"Galaksi"},
+convCats:{length:"Panjang",weight:"Berat",temp:"Suhu",area:"Luas",volume:"Isipadu",speed:"Kelajuan",time:"Masa",data:"Data",energy:"Tenaga",pressure:"Tekanan",angle:"Sudut"},
+aboutBody:"KalkulatorQ ialah kalkulator serbaguna: kalkulator standard dan saintifik, penukaran unit, peratus, kewangan, BMI, umur, dan kadar mata wang manual. Semuanya berfungsi luar talian pada peranti anda.",
+privacyBody:"KalkulatorQ tidak mengumpul sebarang data peribadi. Sejarah pengiraan dan tetapan (tema, bahasa, mata wang) hanya disimpan setempat pada peranti anda dan tidak dihantar ke mana-mana. Aplikasi tidak memerlukan akaun, tidak memaparkan iklan, tidak menggunakan analitik atau penjejakan, dan tidak memerlukan internet untuk fungsi terasnya. Kadar mata wang dimasukkan sendiri oleh anda. Memadam data aplikasi atau menyahpasang aplikasi akan memadam sejarah dan tetapan tersebut. Kemas kini terakhir: 17 Disember 2026."},
+es:{tagline:"Calculadora polivalente completa",copy:"Copiar",category:"Categoría",value:"Valor",from:"De",to:"A",saveHistory:"Guardar en historial",price:"Precio",discountPct:"Descuento (%)",taxPct:"Impuesto (%)",percent:"Porcentaje (%)",ofValue:"Del valor",fromValue:"Valor inicial",toValue:"Valor final",calculate:"Calcular",loanAmount:"Monto del préstamo",months:"Plazo (meses)",rateYear:"Interés anual (%)",rateType:"Tipo de interés",initialAmount:"Monto inicial",monthlyDeposit:"Depósito mensual",years:"Periodo (años)",totalBill:"Total de la cuenta",people:"Personas",tipPct:"Propina (%)",bmiTitle:"IMC (Índice de Masa Corporal)",weightKg:"Peso (kg)",heightCm:"Altura (cm)",ageTitle:"Edad y diferencia de fechas",birthDate:"Fecha de nacimiento / inicio",untilDate:"Hasta la fecha",fxTitle:"Cambio de moneda manual",fxNote:"Introduce tu propio tipo; la app no obtiene tipos de internet.",amount:"Cantidad",fromCurrency:"De la moneda",toCurrency:"A la moneda",manualRate:"Tipo: 1 moneda origen = … moneda destino",clearHistory:"Borrar historial",theme:"Tema",themeNote:"El tema se aplica al instante y se guarda.",language:"Idioma",currency:"Moneda",currencyNote:"Se usa en Porcentaje, Finanzas y cambio. Cambiarla solo cambia el símbolo y el formato; los montos no se convierten.",about:"Acerca de",version:"KalkulatorQ versión 1.1.0",privacy:"Política de privacidad",
+tabs:{calc:"Calculadora",conv:"Convertir",pct:"Porcentaje",fin:"Finanzas",other:"Más",hist:"Historial",set:"Ajustes"},
+pctSeg:{disc:"Descuento",of:"% de un número",change:"Cambio %"},finSeg:{loan:"Cuotas",save:"Ahorro",split:"Dividir cuenta"},eff:"Efectivo (anualidad)",flat:"Fijo (flat)",
+finalPrice:"Precio final",youSave:"Ahorras",taxAmount:"Impuesto",resultIs:"Resultado",changeIs:"Cambio",monthlyPay:"Cuota mensual",totalPay:"Pago total",totalInterest:"Interés total",futureValue:"Valor futuro",totalDeposit:"Depósitos totales",interestEarned:"Interés ganado",perPerson:"Por persona",totalWithTip:"Total + propina",
+bmiCats:["Bajo peso","Normal","Sobrepeso","Obesidad"],ageTpl:"Edad {y} años {m} meses {d} días ({days} días en total).",copied:"Resultado copiado",historyEmpty:"Aún no hay historial de cálculos.",invalid:"Introduce primero números válidos.",error:"Error",
+themes:{light:"Claro",dark:"Oscuro",anime:"Anime",sakura:"Sakura",cyberpunk:"Cyberpunk",ocean:"Océano",forest:"Bosque",sunset:"Atardecer",galaxy:"Galaxia"},
+convCats:{length:"Longitud",weight:"Peso",temp:"Temperatura",area:"Área",volume:"Volumen",speed:"Velocidad",time:"Tiempo",data:"Datos",energy:"Energía",pressure:"Presión",angle:"Ángulo"},
+aboutBody:"KalkulatorQ es una calculadora polivalente: calculadora estándar y científica, conversión de unidades, porcentaje, finanzas, IMC, edad y cambio de moneda manual. Todo funciona sin conexión en tu dispositivo.",
+privacyBody:"KalkulatorQ no recopila ningún dato personal. El historial de cálculos y los ajustes (tema, idioma, moneda) se guardan solo localmente en tu dispositivo y nunca se envían a ningún sitio. La app no necesita cuenta, no muestra anuncios, no usa analíticas ni rastreo, y no necesita internet para sus funciones principales. Los tipos de cambio los introduces tú manualmente. Borrar los datos de la app o desinstalarla elimina ese historial y esos ajustes. Última actualización: 17 de diciembre de 2026."},
+zh:{tagline:"完整多功能计算器",copy:"复制",category:"类别",value:"数值",from:"从",to:"到",saveHistory:"保存到历史",price:"价格",discountPct:"折扣 (%)",taxPct:"税 (%)",percent:"百分比 (%)",ofValue:"的数值",fromValue:"起始值",toValue:"结束值",calculate:"计算",loanAmount:"贷款金额",months:"期限（月）",rateYear:"年利率 (%)",rateType:"利率类型",initialAmount:"初始金额",monthlyDeposit:"每月存入",years:"期限（年）",totalBill:"账单总额",people:"人数",tipPct:"小费 (%)",bmiTitle:"BMI（身体质量指数）",weightKg:"体重 (kg)",heightCm:"身高 (cm)",ageTitle:"年龄与日期差",birthDate:"出生/开始日期",untilDate:"截至日期",fxTitle:"手动汇率换算",fxNote:"请输入自己的汇率；应用不会从互联网获取汇率。",amount:"金额",fromCurrency:"从货币",toCurrency:"到货币",manualRate:"汇率：1 单位原货币 = … 目标货币",clearHistory:"清空历史",theme:"主题",themeNote:"主题立即应用并保存。",language:"语言",currency:"货币",currencyNote:"用于百分比、金融和汇率模式。更换只改变符号和格式，不转换金额。",about:"关于",version:"KalkulatorQ 版本 1.1.0",privacy:"隐私政策",
+tabs:{calc:"计算器",conv:"换算",pct:"百分比",fin:"金融",other:"更多",hist:"历史",set:"设置"},
+pctSeg:{disc:"折扣",of:"数字的 %",change:"变化 %"},finSeg:{loan:"分期",save:"储蓄",split:"分账"},eff:"等额本息",flat:"固定利率",
+finalPrice:"最终价格",youSave:"你节省了",taxAmount:"税",resultIs:"结果",changeIs:"变化",monthlyPay:"每月还款",totalPay:"总还款",totalInterest:"总利息",futureValue:"未来价值",totalDeposit:"总存入",interestEarned:"获得利息",perPerson:"每人",totalWithTip:"总计 + 小费",
+bmiCats:["偏瘦","正常","超重","肥胖"],ageTpl:"年龄 {y} 岁 {m} 个月 {d} 天（共 {days} 天）。",copied:"结果已复制",historyEmpty:"尚无计算历史。",invalid:"请先输入有效数字。",error:"错误",
+themes:{light:"浅色",dark:"深色",anime:"动漫",sakura:"樱花",cyberpunk:"赛博朋克",ocean:"海洋",forest:"森林",sunset:"日落",galaxy:"星系"},
+convCats:{length:"长度",weight:"重量",temp:"温度",area:"面积",volume:"体积",speed:"速度",time:"时间",data:"数据",energy:"能量",pressure:"压力",angle:"角度"},
+aboutBody:"KalkulatorQ 是一款多功能计算器：标准与科学计算、单位换算、百分比、金融、BMI、年龄和手动汇率。所有功能均可在设备上离线使用。",
+privacyBody:"KalkulatorQ 不收集任何个人数据。计算历史和设置（主题、语言、货币）仅保存在你的设备本地，绝不发送到任何地方。应用无需账户、无广告、无分析或追踪，核心功能无需互联网。汇率由你手动输入。清除应用数据或卸载应用将删除这些历史和设置。最后更新：2026 年 12 月 17 日。"},
+ja:{tagline:"完全な多機能電卓",copy:"コピー",category:"カテゴリ",value:"値",from:"変換元",to:"変換先",saveHistory:"履歴に保存",price:"価格",discountPct:"割引 (%)",taxPct:"税 (%)",percent:"パーセント (%)",ofValue:"対象の値",fromValue:"開始値",toValue:"終了値",calculate:"計算",loanAmount:"借入金額",months:"期間（月）",rateYear:"年利率 (%)",rateType:"金利タイプ",initialAmount:"初期金額",monthlyDeposit:"毎月の積立",years:"期間（年）",totalBill:"合計金額",people:"人数",tipPct:"チップ (%)",bmiTitle:"BMI（体格指数）",weightKg:"体重 (kg)",heightCm:"身長 (cm)",ageTitle:"年齢と日付の差",birthDate:"生年月日 / 開始日",untilDate:"終了日",fxTitle:"手動為替換算",fxNote:"レートは自分で入力してください。アプリはインターネットから取得しません。",amount:"金額",fromCurrency:"変換元通貨",toCurrency:"変換先通貨",manualRate:"レート：原通貨 1 = … 対象通貨",clearHistory:"履歴を消去",theme:"テーマ",themeNote:"テーマはすぐに適用され保存されます。",language:"言語",currency:"通貨",currencyNote:"パーセント、金融、為替モードで使われます。変更しても記号と形式だけが変わり、金額は換算されません。",about:"概要",version:"KalkulatorQ バージョン 1.1.0",privacy:"プライバシーポリシー",
+tabs:{calc:"電卓",conv:"単位変換",pct:"パーセント",fin:"金融",other:"その他",hist:"履歴",set:"設定"},
+pctSeg:{disc:"割引",of:"数の %",change:"変化 %"},finSeg:{loan:"分割払い",save:"貯蓄",split:"割り勘"},eff:"元利均等",flat:"固定金利",
+finalPrice:"最終価格",youSave:"節約額",taxAmount:"税",resultIs:"結果",changeIs:"変化",monthlyPay:"毎月の返済",totalPay:"総返済額",totalInterest:"利息合計",futureValue:"将来価値",totalDeposit:"積立合計",interestEarned:"得た利息",perPerson:"1人あたり",totalWithTip:"合計 + チップ",
+bmiCats:["低体重","標準","過体重","肥満"],ageTpl:"年齢 {y} 歳 {m} か月 {d} 日（合計 {days} 日）。",copied:"結果をコピーしました",historyEmpty:"計算履歴はまだありません。",invalid:"まず有効な数値を入力してください。",error:"エラー",
+themes:{light:"ライト",dark:"ダーク",anime:"アニメ",sakura:"さくら",cyberpunk:"サイバーパンク",ocean:"海",forest:"森",sunset:"夕焼け",galaxy:"銀河"},
+convCats:{length:"長さ",weight:"重さ",temp:"温度",area:"面積",volume:"体積",speed:"速度",time:"時間",data:"データ",energy:"エネルギー",pressure:"圧力",angle:"角度"},
+aboutBody:"KalkulatorQ は多機能電卓です：標準・関数電卓、単位変換、パーセント、金融、BMI、年齢、手動為替。すべてデバイス上でオフライン動作します。",
+privacyBody:"KalkulatorQ は個人データを一切収集しません。計算履歴と設定（テーマ、言語、通貨）はデバイス内にのみ保存され、どこにも送信されません。アカウント不要、広告なし、解析や追跡なし、主要機能にインターネットは不要です。為替レートは手動入力です。アプリデータを消去するかアンインストールすると履歴と設定は削除されます。最終更新：2026年12月17日。"}
+};
+/* ================= Keadaan & penyimpanan ================= */
+var CURR=[["IDR","Rp"],["USD","$"],["EUR","€"],["GBP","£"],["JPY","¥"],["SGD","S$"],["MYR","RM"],["CNY","¥"],["AUD","A$"]];
+var THEMES=[["light","linear-gradient(140deg,#0e7a5f,#25d69a)"],["dark","linear-gradient(140deg,#0d1512,#25d69a)"],["anime","linear-gradient(140deg,#ec4899,#38bdf8)"],["sakura","linear-gradient(140deg,#e11d63,#fb9eb8)"],["cyberpunk","linear-gradient(140deg,#00e5ff,#ff2e9a)"],["ocean","linear-gradient(140deg,#0284c7,#22d3ee)"],["forest","linear-gradient(140deg,#3f7d20,#84cc16)"],["sunset","linear-gradient(140deg,#ea580c,#f59e0b)"],["galaxy","linear-gradient(140deg,#8b5cf6,#38bdf8)"]];
+function load(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var settings=Object.assign({theme:"light",lang:"id",currency:"IDR",sci:false,deg:true,
+  notifAsked:false,notif:{master:true,water:true,health:true,update:true,timer:true,quiet:true,waterHours:2}},
+  load("kalkulatorq.settings",{}));
+settings.notif=Object.assign({master:true,water:true,health:true,update:true,timer:true,quiet:true,waterHours:2},
+  settings.notif||{});
+var histData=load("kalkulatorq.history",[]);
+var mem=load("kalkulatorq.memory",0), ans=load("kalkulatorq.ans",0);
+function t(){return T[settings.lang]||T.id}
+function $(id){return document.getElementById(id)}
+var LOCALES={id:"id-ID",en:"en-US",ms:"ms-MY",es:"es-ES",zh:"zh-CN",ja:"ja-JP"};
+function fmtNum(n){
+  if(!isFinite(n))return String(n);
+  if(n!==0&&(Math.abs(n)>=1e15||Math.abs(n)<1e-9))return n.toExponential(6).replace(/\.?0+e/,"e");
+  var r=Math.round(n*1e10)/1e10;
+  return r.toLocaleString(LOCALES[settings.lang]||"id-ID",{maximumFractionDigits:10});
+}
+function fmtMoney(n){
+  try{return new Intl.NumberFormat(LOCALES[settings.lang]||"id-ID",{style:"currency",currency:settings.currency,maximumFractionDigits:(settings.currency==="IDR"||settings.currency==="JPY")?0:2}).format(n)}
+  catch(e){return settings.currency+" "+fmtNum(n)}
+}
+function num(id){var v=parseFloat(($(id).value||"").replace(",","."));return isNaN(v)?null:v}
+function toast(msg){
+  if(window.AndroidBridge&&AndroidBridge.toast)AndroidBridge.toast(msg);
+}
+function addHistory(q,a){
+  histData.unshift({q:q,a:String(a),ts:Date.now()});
+  if(histData.length>200)histData=histData.slice(0,200);
+  save("kalkulatorq.history",histData);renderHistory();
+}
+
+/* ================= Parser ekspresi ================= */
+function gamma(z){
+  var p=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+  if(z<0.5)return Math.PI/(Math.sin(Math.PI*z)*gamma(1-z));
+  z-=1;var x=p[0];for(var i=1;i<9;i++)x+=p[i]/(z+i);
+  var tt=z+7.5;return Math.sqrt(2*Math.PI)*Math.pow(tt,z+0.5)*Math.exp(-tt)*x;
+}
+function evaluate(src,varX){
+  var s=src.replace(/×/g,"*").replace(/÷/g,"/").replace(/−/g,"-").replace(/π/g,"pi").replace(/√/g,"sqrt").replace(/,/g,".");
+  var toks=[],i=0;
+  while(i<s.length){
+    var c=s[i];
+    if(c===" "){i++;continue}
+    if(/[0-9.]/.test(c)){var j=i;while(j<s.length&&/[0-9.]/.test(s[j]))j++;toks.push({k:"n",v:parseFloat(s.slice(i,j))});i=j;continue}
+    if(/[a-zA-Z]/.test(c)){var j2=i;while(j2<s.length&&/[a-zA-Z]/.test(s[j2]))j2++;toks.push({k:"id",v:s.slice(i,j2).toLowerCase()});i=j2;continue}
+    if("+-*/^%!()".indexOf(c)>=0){toks.push({k:c});i++;continue}
+    throw new Error("bad char "+c);
+  }
+  var pos=0;
+  function peek(){return toks[pos]} function next(){return toks[pos++]}
+  function parseExpr(){
+    var v=parseTerm();
+    while(peek()&&(peek().k==="+"||peek().k==="-")){var op=next().k;var r=parseTerm();v=op==="+"?v+r:v-r}
+    return v;
+  }
+  function parseTerm(){
+    var v=parsePower();
+    for(;;){
+      var p=peek();if(!p)break;
+      if(p.k==="*"||p.k==="/"){next();var r=parsePower();v=p.k==="*"?v*r:v/r}
+      else if(p.k==="id"&&p.v==="mod"){next();v=v%parsePower()}
+      else if(p.k==="n"||p.k==="("||p.k==="id"){v=v*parsePower()} /* perkalian implisit */
+      else break;
+    }
+    return v;
+  }
+  function parsePower(){
+    var v=parseUnary();
+    if(peek()&&peek().k==="^"){next();v=Math.pow(v,parsePower())}
+    return v;
+  }
+  function parseUnary(){
+    if(peek()&&peek().k==="-"){next();return -parseUnary()}
+    if(peek()&&peek().k==="+"){next();return parseUnary()}
+    return parsePostfix();
+  }
+  function parsePostfix(){
+    var v=parsePrimary();
+    for(;;){
+      if(peek()&&peek().k==="%"){next();v=v/100}
+      else if(peek()&&peek().k==="!"){next();v=gamma(v+1)}
+      else break;
+    }
+    return v;
+  }
+  function applyFn(name,x){
+    var d=settings.deg?Math.PI/180:1;
+    switch(name){
+      case "sin":return Math.sin(x*d);case "cos":return Math.cos(x*d);case "tan":return Math.tan(x*d);
+      case "asin":return Math.asin(x)/d;case "acos":return Math.acos(x)/d;case "atan":return Math.atan(x)/d;
+      case "ln":return Math.log(x);case "log":return Math.log10(x);case "sqrt":return Math.sqrt(x);
+      case "abs":return Math.abs(x);case "exp":return Math.exp(x);
+    }
+    throw new Error("fn "+name);
+  }
+  function parsePrimary(){
+    var tk=next();if(!tk)throw new Error("eof");
+    if(tk.k==="n")return tk.v;
+    if(tk.k==="("){var v=parseExpr();if(!next()||toks[pos-1].k!==")")throw new Error(")");return v}
+    if(tk.k==="id"){
+      if(tk.v==="pi")return Math.PI;
+      if(tk.v==="e")return Math.E;
+      if(tk.v==="ans")return ans;
+      if(tk.v==="x"&&typeof varX==="number")return varX;
+      if(peek()&&peek().k==="("){next();var a=parseExpr();if(!next()||toks[pos-1].k!==")")throw new Error(")");return applyFn(tk.v,a)}
+      throw new Error("id "+tk.v);
+    }
+    throw new Error("tok "+tk.k);
+  }
+  var out=parseExpr();
+  if(pos<toks.length)throw new Error("trailing");
+  if(typeof out!=="number"||isNaN(out))throw new Error("nan");
+  return out;
+}
+
+/* ================= Kalkulator ================= */
+var expr="", justEq=false;
+function renderCalc(){
+  $("expr").textContent=expr||"0";
+  var pv="";
+  if(expr&&!justEq){try{var v=evaluate(expr);if(isFinite(v))pv="= "+fmtNum(v)}catch(e){}}
+  $("preview").textContent=pv;
+}
+function press(k){
+  if(k==="C"){expr="";justEq=false}
+  else if(k==="⌫"){expr=justEq?"":expr.slice(0,-1);justEq=false}
+  else if(k==="="){
+    if(!expr)return;
+    try{
+      var v=evaluate(expr);
+      addHistory(expr.replace(/\*/g,"×"),fmtNum(v));
+      ans=v;save("kalkulatorq.ans",ans);
+      expr=String(Math.round(v*1e12)/1e12);justEq=true;
+      $("preview").textContent="";
+      $("expr").textContent=fmtNum(v);
+      return;
+    }catch(e){$("preview").textContent=t().error;return}
+  }
+  else if(k==="±"){
+    try{var cur=evaluate(expr||"0");expr=String(-cur)}catch(e){expr=expr.startsWith("-")?expr.slice(1):"-"+expr}
+    justEq=false;
+  }
+  else{
+    if(justEq&&/[0-9.(πe]/.test(k)&&k!=="Ans")expr="";
+    justEq=false;
+    expr+=k;
+  }
+  renderCalc();
+}
+function buildKeys(){
+  var main=[["C","danger"],["⌫","op"],["%","op"],["÷","op"],
+    ["7"],["8"],["9"],["×","op"],["4"],["5"],["6"],["−","op"],
+    ["1"],["2"],["3"],["+","op"],["±"],["0"],["."],["=","eq"]];
+  $("mainKeys").innerHTML=main.map(function(k){
+    return '<button class="key '+(k[1]||"")+'" data-k="'+k[0]+'" aria-label="'+k[0]+'">'+k[0]+"</button>"}).join("");
+  var sci=[["sin(","sin"],["cos(","cos"],["tan(","tan"],["ln(","ln"],["log(","log"],
+    ["asin(","sin⁻¹"],["acos(","cos⁻¹"],["atan(","tan⁻¹"],["√(","√"],["^","xʸ"],
+    ["π","π"],["e","e"],["(","("],[")",")"],["!","x!"],
+    ["DEG","DEG"],["x²","x²"],["1/x","1/x"],["abs(","|x|"],["mod","mod"]];
+  $("sciKeys").innerHTML=sci.map(function(k){
+    var label=k[0]==="DEG"?(settings.deg?"DEG":"RAD"):k[1];
+    return '<button class="key op" data-k="'+k[0]+'" aria-label="'+label+'">'+label+"</button>"}).join("");
+  document.querySelectorAll(".key").forEach(function(b){
+    b.onclick=function(){
+      var k=b.getAttribute("data-k");
+      if(k==="DEG"){settings.deg=!settings.deg;saveSettings();buildKeys();renderCalc();return}
+      if(k==="x²"){press("^2");return}
+      if(k==="1/x"){if(expr){expr="1/("+expr+")";justEq=false;renderCalc()}return}
+      press(k);
+    };
+  });
+  $("sciKeys").style.display=settings.sci?"grid":"none";
+}
+document.querySelectorAll("[data-mem]").forEach(function(b){
+  b.onclick=function(){
+    var m=b.getAttribute("data-mem"),cur=0;
+    try{cur=evaluate(expr||"0")}catch(e){}
+    if(m==="mc")mem=0;else if(m==="mr"){expr=String(mem);justEq=false;renderCalc()}
+    else if(m==="mplus")mem+=cur;else if(m==="mminus")mem-=cur;
+    save("kalkulatorq.memory",mem);
+  };
+});
+$("btnAns").onclick=function(){press("Ans")};
+$("btnSci").onclick=function(){settings.sci=!settings.sci;saveSettings();buildKeys()};
+$("btnCopy").onclick=function(){
+  var txt=$("expr").textContent;
+  if(window.AndroidBridge&&AndroidBridge.copyText)AndroidBridge.copyText(txt);
+  else if(navigator.clipboard)navigator.clipboard.writeText(txt);
+  toast(t().copied);
+};
+document.addEventListener("keydown",function(e){
+  if(!$("panel-calc").classList.contains("on"))return;
+  if(/^[0-9.+\-*/^%()!]$/.test(e.key))press(e.key==="*"?"×":e.key==="/"?"÷":e.key==="-"?"−":e.key);
+  else if(e.key==="Enter"||e.key==="=")press("=");
+  else if(e.key==="Backspace")press("⌫");
+  else if(e.key==="Escape")press("C");
+});
+/* ================= Konversi satuan ================= */
+var CONV={
+length:[["mm",0.001],["cm",0.01],["m",1],["km",1000],["in",0.0254],["ft",0.3048],["yd",0.9144],["mi",1609.344],["nmi",1852]],
+weight:[["mg",1e-6],["g",0.001],["kg",1],["t",1000],["oz",0.028349523125],["lb",0.45359237]],
+temp:[["°C",1],["°F",1],["K",1]],
+area:[["cm²",1e-4],["m²",1],["ha",1e4],["km²",1e6],["ft²",0.09290304],["acre",4046.8564224]],
+volume:[["mL",0.001],["L",1],["m³",1000],["gal",3.785411784],["cup",0.2365882365],["tbsp",0.0147867648],["tsp",0.00492892159]],
+speed:[["m/s",1],["km/h",0.2777777778],["mph",0.44704],["knot",0.5144444444],["ft/s",0.3048]],
+time:[["ms",0.001],["s",1],["min",60],["h",3600],["day",86400],["week",604800],["year",31557600]],
+data:[["bit",0.125],["B",1],["KB",1000],["MB",1e6],["GB",1e9],["TB",1e12],["KiB",1024],["MiB",1048576],["GiB",1073741824]],
+energy:[["J",1],["kJ",1000],["cal",4.184],["kcal",4184],["Wh",3600],["kWh",3.6e6],["BTU",1055.05585]],
+pressure:[["Pa",1],["kPa",1000],["bar",1e5],["atm",101325],["psi",6894.757],["mmHg",133.322]],
+angle:[["°",1],["rad",57.2957795131],["grad",0.9],["′",1/60],["″",1/3600],["turn",360]]
+};
+function convValue(cat,val,from,to){
+  if(cat==="temp"){
+    var c=from==="°C"?val:from==="°F"?(val-32)*5/9:val-273.15;
+    return to==="°C"?c:to==="°F"?c*9/5+32:c+273.15;
+  }
+  var units=CONV[cat],f=1,tt=1;
+  units.forEach(function(u){if(u[0]===from)f=u[1];if(u[0]===to)tt=u[1]});
+  return val*f/tt;
+}
+function fillConvUnits(keep){
+  var cat=$("convCat").value,units=CONV[cat];
+  var f=keep?$("convFrom").value:null,to=keep?$("convTo").value:null;
+  var opts=units.map(function(u){return '<option value="'+u[0]+'">'+u[0]+"</option>"}).join("");
+  $("convFrom").innerHTML=opts;$("convTo").innerHTML=opts;
+  $("convFrom").value=units.some(function(u){return u[0]===f})?f:units[0][0];
+  $("convTo").value=units.some(function(u){return u[0]===to})?to:(units[1]?units[1][0]:units[0][0]);
+  renderConv();
+}
+function renderConv(){
+  var cat=$("convCat").value,val=num("convVal");
+  if(val===null){$("convResult").innerHTML="";$("convList").innerHTML="";return}
+  var from=$("convFrom").value,to=$("convTo").value;
+  var res=convValue(cat,val,from,to);
+  $("convResult").innerHTML=fmtNum(val)+" "+from+" = <b>"+fmtNum(res)+" "+to+"</b>";
+  $("convList").innerHTML=CONV[cat].map(function(u){
+    return "<div><span>"+u[0]+"</span><span>"+fmtNum(convValue(cat,val,from,u[0]))+"</span></div>"}).join("");
+}
+$("convCat").onchange=function(){fillConvUnits(false)};
+["convVal","convFrom","convTo"].forEach(function(id){$(id).addEventListener("input",renderConv);$(id).addEventListener("change",renderConv)});
+$("convSwap").onclick=function(){
+  var f=$("convFrom").value;$("convFrom").value=$("convTo").value;$("convTo").value=f;renderConv();
+};
+$("convSave").onclick=function(){
+  var val=num("convVal");if(val===null){toast(t().invalid);return}
+  var from=$("convFrom").value,to=$("convTo").value;
+  addHistory(fmtNum(val)+" "+from+" → "+to,fmtNum(convValue($("convCat").value,val,from,to))+" "+to);
+  toast(t().saveHistory+" ✓");
+};
+
+/* ================= Persen ================= */
+var pctMode="disc";
+$("pctSeg").querySelectorAll("button").forEach(function(b){
+  b.onclick=function(){
+    pctMode=b.getAttribute("data-pct");
+    $("pctSeg").querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});
+    ["disc","of","change"].forEach(function(m){$("pct-"+m).style.display=m===pctMode?"block":"none"});
+    $("pctResult").innerHTML="";
+  };
+});
+$("pctCalc").onclick=function(){
+  var L=t(),html="",q="";
+  if(pctMode==="disc"){
+    var p=num("dPrice"),d=num("dDisc")||0,tax=num("dTax")||0;
+    if(p===null){toast(L.invalid);return}
+    var after=p*(1-d/100),taxAmt=after*tax/100,fin=after+taxAmt;
+    q=fmtMoney(p)+" − "+fmtNum(d)+"% + "+fmtNum(tax)+"%";
+    html=L.finalPrice+": <b>"+fmtMoney(fin)+"</b><br>"+L.youSave+": "+fmtMoney(p-after)+"<br>"+L.taxAmount+": "+fmtMoney(taxAmt);
+    addHistory(q,fmtMoney(fin));
+  }else if(pctMode==="of"){
+    var pc=num("oPct"),v=num("oVal");
+    if(pc===null||v===null){toast(L.invalid);return}
+    var r=pc/100*v;q=fmtNum(pc)+"% × "+fmtMoney(v);
+    html=L.resultIs+": <b>"+fmtMoney(r)+"</b>";addHistory(q,fmtMoney(r));
+  }else{
+    var a=num("cFrom"),b2=num("cTo");
+    if(a===null||b2===null||a===0){toast(L.invalid);return}
+    var ch=(b2-a)/Math.abs(a)*100;
+    q=fmtMoney(a)+" → "+fmtMoney(b2);
+    html=L.changeIs+": <b>"+(ch>0?"+":"")+fmtNum(ch)+"%</b><br>"+L.resultIs+": "+fmtMoney(b2-a);
+    addHistory(q,(ch>0?"+":"")+fmtNum(ch)+"%");
+  }
+  $("pctResult").innerHTML=html;
+};
+
+/* ================= Keuangan ================= */
+var finMode="loan";
+$("finSeg").querySelectorAll("button").forEach(function(b){
+  b.onclick=function(){
+    finMode=b.getAttribute("data-fin");
+    $("finSeg").querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});
+    ["loan","save","split"].forEach(function(m){$("fin-"+m).style.display=m===finMode?"block":"none"});
+    $("finResult").innerHTML="";
+  };
+});
+$("finCalc").onclick=function(){
+  var L=t(),html="";
+  if(finMode==="loan"){
+    var P=num("lAmt"),n=num("lMonths"),rate=num("lRate")||0;
+    if(P===null||!n||n<=0){toast(L.invalid);return}
+    var pay,total;
+    if($("lType").value==="flat"){
+      var interest=P*rate/100*(n/12);total=P+interest;pay=total/n;
+    }else{
+      var r=rate/1200;
+      pay=r===0?P/n:P*r/(1-Math.pow(1+r,-n));total=pay*n;
+    }
+    html=L.monthlyPay+": <b>"+fmtMoney(pay)+"</b><br>"+L.totalPay+": "+fmtMoney(total)+"<br>"+L.totalInterest+": "+fmtMoney(total-P);
+    addHistory(L.finSeg.loan+" "+fmtMoney(P)+" / "+fmtNum(n),fmtMoney(pay));
+  }else if(finMode==="save"){
+    var P0=num("sAmt")||0,pm=num("sMonthly")||0,y=num("sYears"),sr=num("sRate")||0;
+    if(y===null||y<0){toast(L.invalid);return}
+    var months=Math.round(y*12),mr=sr/1200;
+    var fv=P0*Math.pow(1+mr,months)+(mr===0?pm*months:pm*((Math.pow(1+mr,months)-1)/mr));
+    var dep=P0+pm*months;
+    html=L.futureValue+": <b>"+fmtMoney(fv)+"</b><br>"+L.totalDeposit+": "+fmtMoney(dep)+"<br>"+L.interestEarned+": "+fmtMoney(fv-dep);
+    addHistory(L.finSeg.save+" "+fmtMoney(P0)+" + "+fmtMoney(pm),fmtMoney(fv));
+  }else{
+    var tot=num("bTotal"),ppl=num("bPeople"),tip=num("bTip")||0;
+    if(tot===null||!ppl||ppl<=0){toast(L.invalid);return}
+    var withTip=tot*(1+tip/100);
+    html=L.perPerson+": <b>"+fmtMoney(withTip/ppl)+"</b><br>"+L.totalWithTip+": "+fmtMoney(withTip);
+    addHistory(L.finSeg.split+" "+fmtMoney(tot)+" / "+fmtNum(ppl),fmtMoney(withTip/ppl));
+  }
+  $("finResult").innerHTML=html;
+};
+
+/* ================= Lainnya ================= */
+$("bmiCalc").onclick=function(){
+  var w=num("bmiW"),h=num("bmiH");
+  if(!w||!h){toast(t().invalid);return}
+  var bmi=w/Math.pow(h/100,2);
+  var cat=bmi<18.5?0:bmi<25?1:bmi<30?2:3;
+  $("bmiResult").innerHTML="BMI: <b>"+fmtNum(Math.round(bmi*10)/10)+"</b> — "+t().bmiCats[cat];
+  addHistory("BMI "+fmtNum(w)+" kg / "+fmtNum(h)+" cm",fmtNum(Math.round(bmi*10)/10)+" ("+t().bmiCats[cat]+")");
+};
+$("ageCalc").onclick=function(){
+  var b=$("ageBirth").value,u=$("ageUntil").value;
+  if(!b){toast(t().invalid);return}
+  var start=new Date(b+"T00:00:00"),end=u?new Date(u+"T00:00:00"):new Date();
+  if(end<start){var tmp=start;start=end;end=tmp}
+  var y=end.getFullYear()-start.getFullYear(),m=end.getMonth()-start.getMonth(),d=end.getDate()-start.getDate();
+  if(d<0){m--;d+=new Date(end.getFullYear(),end.getMonth(),0).getDate()}
+  if(m<0){y--;m+=12}
+  var days=Math.round((end-start)/86400000);
+  var txt=t().ageTpl.replace("{y}",y).replace("{m}",m).replace("{d}",d).replace("{days}",fmtNum(days));
+  $("ageResult").innerHTML="<b>"+txt+"</b>";
+  addHistory(b+" → "+(u||new Date().toISOString().slice(0,10)),txt);
+};
+$("fxCalc").onclick=function(){
+  var amt=num("fxAmt"),rate=num("fxRate");
+  if(amt===null||rate===null){toast(t().invalid);return}
+  var from=$("fxFrom").value,to=$("fxTo").value,res=amt*rate;
+  var sym=function(c){var f=CURR.filter(function(x){return x[0]===c})[0];return f?f[1]:""};
+  var out=sym(to)+" "+fmtNum(res)+" "+to;
+  $("fxResult").innerHTML=fmtNum(amt)+" "+from+" = <b>"+out+"</b>";
+  addHistory(fmtNum(amt)+" "+from+" → "+to,out);
+};
+
+
+/* ================= Bahasa tambahan: BMI & Lanjutan ================= */
+var ADV_T={
+id:{tabs:{bmi:"BMI",adv:"Lanjutan"},advSeg:{graph:"Grafik",eq:"Persamaan",frac:"Pecahan",matrix:"Matriks",stats:"Statistik",prog:"Programmer"},
+bmiNote:"Indeks Massa Tubuh dari berat dan tinggi badanmu.",weight:"Berat badan",weightUnit:"Satuan berat",height:"Tinggi badan",heightUnit:"Satuan tinggi",
+idealRange:"Rentang berat ideal untuk tinggi ini",yourBmi:"BMI kamu",
+functionFx:"Fungsi f(x), contoh: x^2, sin(x), 2x+1",plotGraph:"Gambar grafik",graphOf:"Grafik f(x) = ",
+quadTitle:"Persamaan kuadrat",linearTitle:"Persamaan linear",solve:"Selesaikan",discriminant:"Diskriminan (D)",
+noRealRoots:"Tidak ada akar real (D < 0); akar kompleks:",oneRoot:"Satu akar kembar",roots:"Akar-akarnya",notQuadratic:"a = 0, ini bukan persamaan kuadrat. Pakai persamaan linear di bawah.",
+noSolution:"Tidak ada penyelesaian (a = 0, b ≠ 0).",infiniteSolutions:"Tak hingga penyelesaian (a = 0, b = 0).",
+numerator:"Pembilang",denominator:"Penyebut",operation:"Operasi",simplified:"Bentuk sederhana",mixed:"Pecahan campuran",decimal:"Desimal",
+matrixA:"Matriks A",matrixB:"Matriks B",determinant:"Determinan A",inverse:"Invers A",noInverse:"Matriks A tidak punya invers (determinan 0).",
+statsInput:"Daftar angka (pisahkan dengan koma, spasi, atau baris baru)",count:"Banyak data",sum:"Jumlah",mean:"Rata-rata",median:"Median",mode:"Modus",noMode:"tidak ada",minimum:"Minimum",maximum:"Maksimum",range:"Rentang",stdDev:"Simpangan baku",variance:"Varians",
+progBase:"Basis bilangan masukan",convertBase:"Konversi basis A"},
+en:{tabs:{bmi:"BMI",adv:"Advanced"},advSeg:{graph:"Graph",eq:"Equations",frac:"Fractions",matrix:"Matrix",stats:"Statistics",prog:"Programmer"},
+bmiNote:"Body Mass Index from your weight and height.",weight:"Weight",weightUnit:"Weight unit",height:"Height",heightUnit:"Height unit",
+idealRange:"Ideal weight range for this height",yourBmi:"Your BMI",
+functionFx:"Function f(x), e.g. x^2, sin(x), 2x+1",plotGraph:"Plot graph",graphOf:"Graph of f(x) = ",
+quadTitle:"Quadratic equation",linearTitle:"Linear equation",solve:"Solve",discriminant:"Discriminant (D)",
+noRealRoots:"No real roots (D < 0); complex roots:",oneRoot:"One repeated root",roots:"Roots",notQuadratic:"a = 0, this is not a quadratic equation. Use the linear equation below.",
+noSolution:"No solution (a = 0, b ≠ 0).",infiniteSolutions:"Infinitely many solutions (a = 0, b = 0).",
+numerator:"Numerator",denominator:"Denominator",operation:"Operation",simplified:"Simplified",mixed:"Mixed number",decimal:"Decimal",
+matrixA:"Matrix A",matrixB:"Matrix B",determinant:"Determinant of A",inverse:"Inverse of A",noInverse:"Matrix A has no inverse (determinant 0).",
+statsInput:"List of numbers (separate with commas, spaces, or new lines)",count:"Count",sum:"Sum",mean:"Mean",median:"Median",mode:"Mode",noMode:"none",minimum:"Minimum",maximum:"Maximum",range:"Range",stdDev:"Standard deviation",variance:"Variance",
+progBase:"Input number base",convertBase:"Convert base of A"},
+ms:{tabs:{bmi:"BMI",adv:"Lanjutan"},advSeg:{graph:"Graf",eq:"Persamaan",frac:"Pecahan",matrix:"Matriks",stats:"Statistik",prog:"Pengatur cara"},
+bmiNote:"Indeks Jisim Badan daripada berat dan tinggi anda.",weight:"Berat badan",weightUnit:"Unit berat",height:"Tinggi badan",heightUnit:"Unit tinggi",
+idealRange:"Julat berat ideal untuk tinggi ini",yourBmi:"BMI anda",
+functionFx:"Fungsi f(x), contoh: x^2, sin(x), 2x+1",plotGraph:"Lukis graf",graphOf:"Graf f(x) = ",
+quadTitle:"Persamaan kuadratik",linearTitle:"Persamaan linear",solve:"Selesaikan",discriminant:"Diskriminan (D)",
+noRealRoots:"Tiada punca nyata (D < 0); punca kompleks:",oneRoot:"Satu punca berulang",roots:"Punca-puncanya",notQuadratic:"a = 0, ini bukan persamaan kuadratik. Gunakan persamaan linear di bawah.",
+noSolution:"Tiada penyelesaian (a = 0, b ≠ 0).",infiniteSolutions:"Penyelesaian tak terhingga (a = 0, b = 0).",
+numerator:"Pengangka",denominator:"Penyebut",operation:"Operasi",simplified:"Bentuk termudah",mixed:"Nombor bercampur",decimal:"Perpuluhan",
+matrixA:"Matriks A",matrixB:"Matriks B",determinant:"Penentu A",inverse:"Songsangan A",noInverse:"Matriks A tiada songsangan (penentu 0).",
+statsInput:"Senarai nombor (asingkan dengan koma, ruang, atau baris baharu)",count:"Bilangan data",sum:"Jumlah",mean:"Min",median:"Median",mode:"Mod",noMode:"tiada",minimum:"Minimum",maximum:"Maksimum",range:"Julat",stdDev:"Sisihan piawai",variance:"Varians",
+progBase:"Asas nombor masukan",convertBase:"Tukar asas A"},
+es:{tabs:{bmi:"IMC",adv:"Avanzado"},advSeg:{graph:"Gráfica",eq:"Ecuaciones",frac:"Fracciones",matrix:"Matriz",stats:"Estadística",prog:"Programador"},
+bmiNote:"Índice de Masa Corporal a partir de tu peso y altura.",weight:"Peso",weightUnit:"Unidad de peso",height:"Altura",heightUnit:"Unidad de altura",
+idealRange:"Rango de peso ideal para esta altura",yourBmi:"Tu IMC",
+functionFx:"Función f(x), ej.: x^2, sin(x), 2x+1",plotGraph:"Dibujar gráfica",graphOf:"Gráfica de f(x) = ",
+quadTitle:"Ecuación cuadrática",linearTitle:"Ecuación lineal",solve:"Resolver",discriminant:"Discriminante (D)",
+noRealRoots:"Sin raíces reales (D < 0); raíces complejas:",oneRoot:"Una raíz doble",roots:"Raíces",notQuadratic:"a = 0, no es una ecuación cuadrática. Usa la ecuación lineal de abajo.",
+noSolution:"Sin solución (a = 0, b ≠ 0).",infiniteSolutions:"Infinitas soluciones (a = 0, b = 0).",
+numerator:"Numerador",denominator:"Denominador",operation:"Operación",simplified:"Simplificada",mixed:"Número mixto",decimal:"Decimal",
+matrixA:"Matriz A",matrixB:"Matriz B",determinant:"Determinante de A",inverse:"Inversa de A",noInverse:"La matriz A no tiene inversa (determinante 0).",
+statsInput:"Lista de números (sepáralos con comas, espacios o saltos de línea)",count:"Cantidad",sum:"Suma",mean:"Media",median:"Mediana",mode:"Moda",noMode:"ninguna",minimum:"Mínimo",maximum:"Máximo",range:"Rango",stdDev:"Desviación estándar",variance:"Varianza",
+progBase:"Base numérica de entrada",convertBase:"Convertir base de A"},
+zh:{tabs:{bmi:"BMI",adv:"高级"},advSeg:{graph:"绘图",eq:"方程",frac:"分数",matrix:"矩阵",stats:"统计",prog:"程序员"},
+bmiNote:"根据体重和身高计算身体质量指数。",weight:"体重",weightUnit:"体重单位",height:"身高",heightUnit:"身高单位",
+idealRange:"此身高的理想体重范围",yourBmi:"你的 BMI",
+functionFx:"函数 f(x)，例如 x^2、sin(x)、2x+1",plotGraph:"绘制图形",graphOf:"f(x) = 的图形 ",
+quadTitle:"二次方程",linearTitle:"一次方程",solve:"求解",discriminant:"判别式 (D)",
+noRealRoots:"无实数根 (D < 0)；复数根：",oneRoot:"一个重根",roots:"根",notQuadratic:"a = 0，这不是二次方程。请使用下面的一次方程。",
+noSolution:"无解 (a = 0, b ≠ 0)。",infiniteSolutions:"无穷多解 (a = 0, b = 0)。",
+numerator:"分子",denominator:"分母",operation:"运算",simplified:"最简形式",mixed:"带分数",decimal:"小数",
+matrixA:"矩阵 A",matrixB:"矩阵 B",determinant:"A 的行列式",inverse:"A 的逆矩阵",noInverse:"矩阵 A 没有逆矩阵（行列式为 0）。",
+statsInput:"数字列表（用逗号、空格或换行分隔）",count:"数据个数",sum:"总和",mean:"平均数",median:"中位数",mode:"众数",noMode:"无",minimum:"最小值",maximum:"最大值",range:"极差",stdDev:"标准差",variance:"方差",
+progBase:"输入进制",convertBase:"转换 A 的进制"},
+ja:{tabs:{bmi:"BMI",adv:"高度"},advSeg:{graph:"グラフ",eq:"方程式",frac:"分数",matrix:"行列",stats:"統計",prog:"プログラマー"},
+bmiNote:"体重と身長から体格指数を計算します。",weight:"体重",weightUnit:"体重の単位",height:"身長",heightUnit:"身長の単位",
+idealRange:"この身長の理想体重範囲",yourBmi:"あなたの BMI",
+functionFx:"関数 f(x)、例：x^2、sin(x)、2x+1",plotGraph:"グラフを描く",graphOf:"f(x) = のグラフ ",
+quadTitle:"二次方程式",linearTitle:"一次方程式",solve:"解く",discriminant:"判別式 (D)",
+noRealRoots:"実数解なし (D < 0)；複素数解：",oneRoot:"重解が1つ",roots:"解",notQuadratic:"a = 0、二次方程式ではありません。下の一次方程式を使ってください。",
+noSolution:"解なし (a = 0, b ≠ 0)。",infiniteSolutions:"解は無数にあります (a = 0, b = 0)。",
+numerator:"分子",denominator:"分母",operation:"演算",simplified:"約分した形",mixed:"帯分数",decimal:"小数",
+matrixA:"行列 A",matrixB:"行列 B",determinant:"A の行列式",inverse:"A の逆行列",noInverse:"行列 A に逆行列はありません（行列式 0）。",
+statsInput:"数値のリスト（カンマ、空白、改行で区切る）",count:"データ数",sum:"合計",mean:"平均",median:"中央値",mode:"最頻値",noMode:"なし",minimum:"最小値",maximum:"最大値",range:"範囲",stdDev:"標準偏差",variance:"分散",
+progBase:"入力の基数",convertBase:"A の基数を変換"}
+};
+Object.keys(ADV_T).forEach(function(lg){
+  if(!T[lg])return;
+  Object.keys(ADV_T[lg]).forEach(function(k){
+    if(k==="tabs"||k==="advSeg")Object.assign(T[lg][k]||(T[lg][k]={}),ADV_T[lg][k]);
+    else T[lg][k]=ADV_T[lg][k];
+  });
+});
+
+/* ================= BMI (tab tersendiri) ================= */
+function bmiValue(weight,height,wUnit,hUnit){
+  var kg=wUnit==="lb"?weight*0.45359237:weight;
+  var m=hUnit==="in"?height*0.0254:height/100;
+  if(!(kg>0)||!(m>0))return null;
+  return {bmi:kg/(m*m),kg:kg,m:m,idealMin:18.5*m*m,idealMax:24.9*m*m};
+}
+function bmiCategory(bmi){return bmi<18.5?0:bmi<25?1:bmi<30?2:3}
+$("bmiCalc").onclick=function(){
+  var w=num("bmiW"),h=num("bmiH");
+  var r=(w===null||h===null)?null:bmiValue(w,h,$("bmiWUnit").value,$("bmiHUnit").value);
+  if(!r){toast(t().invalid);return}
+  var shown=Math.round(r.bmi*10)/10,cat=t().bmiCats[bmiCategory(r.bmi)];
+  $("bmiBig").textContent=fmtNum(shown);
+  $("bmiCat").textContent=cat;
+  var scale=$("bmiScale"),labels=$("bmiLabels");
+  scale.style.display="block";labels.style.display="flex";
+  var pct=Math.max(0,Math.min(100,(r.bmi-14)/(40-14)*100));
+  $("bmiMarker").style.left=pct+"%";
+  labels.innerHTML="<span>14</span><span>18.5</span><span>25</span><span>30</span><span>40</span>";
+  var ideal=fmtNum(Math.round(r.idealMin*10)/10)+" – "+fmtNum(Math.round(r.idealMax*10)/10)+" kg";
+  $("bmiResult").innerHTML=t().yourBmi+": <b>"+fmtNum(shown)+" ("+cat+")</b><br>"+t().idealRange+": "+ideal;
+  addHistory("BMI "+fmtNum(w)+" "+$("bmiWUnit").value+" / "+fmtNum(h)+" "+$("bmiHUnit").value,
+    fmtNum(shown)+" ("+cat+")");
+};
+
+
+/* ================= Bahasa tambahan: Kesehatan ================= */
+var HEALTH_T={
+id:{tabs:{bmi:"BMI & Kesehatan"},healthTitle:"Kalkulator Kesehatan",
+healthNote:"BMR, TDEE, kalori harian, berat ideal, lemak tubuh, air minum, dan zona detak jantung. Berat dalam kg, tinggi dan lingkar dalam cm.",
+sex:"Jenis kelamin",male:"Laki-laki",female:"Perempuan",ageYears:"Umur (tahun)",activityLevel:"Tingkat aktivitas",
+act1:"Sedentari (jarang olahraga)",act2:"Ringan (1–3 hari/minggu)",act3:"Sedang (3–5 hari/minggu)",act4:"Aktif (6–7 hari/minggu)",act5:"Sangat aktif (olahraga berat/pekerjaan fisik)",
+waistCm:"Lingkar pinggang (cm, untuk lemak tubuh)",neckCm:"Lingkar leher (cm)",hipCm:"Lingkar pinggul (cm, perempuan)",restingHr:"Detak jantung istirahat (bpm, opsional)",
+bmr:"BMR (kalori istirahat)",tdee:"TDEE (total kalori harian)",calMaintain:"Kalori mempertahankan berat",calLose:"Kalori menurunkan berat (−0,5 kg/minggu)",calGain:"Kalori menaikkan berat (+0,5 kg/minggu)",
+idealWeight:"Berat badan ideal (Devine)",bodyFat:"Perkiraan lemak tubuh",waterNeed:"Kebutuhan air minum",perDay:"per hari",
+maxHr:"Detak jantung maksimum",hrZones:"Zona detak jantung latihan",zone:"Zona",
+dueDateTitle:"Tanggal Perkiraan Lahir",lmpDate:"Hari pertama haid terakhir (HPHT)",dueDate:"Perkiraan tanggal lahir",gestAge:"Usia kehamilan saat ini",weeks:"minggu",days:"hari",
+healthDisclaimer:"Catatan: hasil ini hanya perkiraan umum dan bukan nasihat medis. Konsultasikan ke tenaga kesehatan untuk keputusan kesehatan."},
+en:{tabs:{bmi:"BMI & Health"},healthTitle:"Health Calculator",
+healthNote:"BMR, TDEE, daily calories, ideal weight, body fat, water intake, and heart-rate zones. Weight in kg, height and circumferences in cm.",
+sex:"Sex",male:"Male",female:"Female",ageYears:"Age (years)",activityLevel:"Activity level",
+act1:"Sedentary (little exercise)",act2:"Light (1–3 days/week)",act3:"Moderate (3–5 days/week)",act4:"Active (6–7 days/week)",act5:"Very active (hard exercise/physical job)",
+waistCm:"Waist circumference (cm, for body fat)",neckCm:"Neck circumference (cm)",hipCm:"Hip circumference (cm, female)",restingHr:"Resting heart rate (bpm, optional)",
+bmr:"BMR (resting calories)",tdee:"TDEE (total daily calories)",calMaintain:"Calories to maintain weight",calLose:"Calories to lose weight (−0.5 kg/week)",calGain:"Calories to gain weight (+0.5 kg/week)",
+idealWeight:"Ideal body weight (Devine)",bodyFat:"Estimated body fat",waterNeed:"Daily water need",perDay:"per day",
+maxHr:"Maximum heart rate",hrZones:"Exercise heart-rate zones",zone:"Zone",
+dueDateTitle:"Estimated Due Date",lmpDate:"First day of last period (LMP)",dueDate:"Estimated due date",gestAge:"Current gestational age",weeks:"weeks",days:"days",
+healthDisclaimer:"Note: these results are general estimates, not medical advice. Consult a health professional for health decisions."},
+ms:{tabs:{bmi:"BMI & Kesihatan"},healthTitle:"Kalkulator Kesihatan",
+healthNote:"BMR, TDEE, kalori harian, berat ideal, lemak badan, air minuman, dan zon kadar jantung. Berat dalam kg, tinggi dan lilitan dalam cm.",
+sex:"Jantina",male:"Lelaki",female:"Perempuan",ageYears:"Umur (tahun)",activityLevel:"Tahap aktiviti",
+act1:"Sedentari (jarang bersenam)",act2:"Ringan (1–3 hari/minggu)",act3:"Sederhana (3–5 hari/minggu)",act4:"Aktif (6–7 hari/minggu)",act5:"Sangat aktif (senaman berat/kerja fizikal)",
+waistCm:"Lilitan pinggang (cm, untuk lemak badan)",neckCm:"Lilitan leher (cm)",hipCm:"Lilitan pinggul (cm, perempuan)",restingHr:"Kadar jantung rehat (bpm, pilihan)",
+bmr:"BMR (kalori rehat)",tdee:"TDEE (jumlah kalori harian)",calMaintain:"Kalori mengekalkan berat",calLose:"Kalori menurunkan berat (−0.5 kg/minggu)",calGain:"Kalori menaikkan berat (+0.5 kg/minggu)",
+idealWeight:"Berat badan ideal (Devine)",bodyFat:"Anggaran lemak badan",waterNeed:"Keperluan air minuman",perDay:"sehari",
+maxHr:"Kadar jantung maksimum",hrZones:"Zon kadar jantung senaman",zone:"Zon",
+dueDateTitle:"Tarikh Jangkaan Bersalin",lmpDate:"Hari pertama haid terakhir (HPHT)",dueDate:"Tarikh jangkaan bersalin",gestAge:"Usia kehamilan semasa",weeks:"minggu",days:"hari",
+healthDisclaimer:"Nota: keputusan ini hanya anggaran umum dan bukan nasihat perubatan. Rujuk profesional kesihatan untuk keputusan kesihatan."},
+es:{tabs:{bmi:"IMC y salud"},healthTitle:"Calculadora de salud",
+healthNote:"BMR, TDEE, calorías diarias, peso ideal, grasa corporal, agua y zonas de frecuencia cardíaca. Peso en kg, altura y contornos en cm.",
+sex:"Sexo",male:"Masculino",female:"Femenino",ageYears:"Edad (años)",activityLevel:"Nivel de actividad",
+act1:"Sedentario (poco ejercicio)",act2:"Ligero (1–3 días/semana)",act3:"Moderado (3–5 días/semana)",act4:"Activo (6–7 días/semana)",act5:"Muy activo (ejercicio intenso/trabajo físico)",
+waistCm:"Contorno de cintura (cm, para grasa corporal)",neckCm:"Contorno de cuello (cm)",hipCm:"Contorno de cadera (cm, femenino)",restingHr:"Frecuencia cardíaca en reposo (lpm, opcional)",
+bmr:"BMR (calorías en reposo)",tdee:"TDEE (calorías diarias totales)",calMaintain:"Calorías para mantener el peso",calLose:"Calorías para perder peso (−0,5 kg/semana)",calGain:"Calorías para ganar peso (+0,5 kg/semana)",
+idealWeight:"Peso corporal ideal (Devine)",bodyFat:"Grasa corporal estimada",waterNeed:"Agua diaria necesaria",perDay:"por día",
+maxHr:"Frecuencia cardíaca máxima",hrZones:"Zonas de frecuencia cardíaca",zone:"Zona",
+dueDateTitle:"Fecha probable de parto",lmpDate:"Primer día de la última regla (FUR)",dueDate:"Fecha probable de parto",gestAge:"Edad gestacional actual",weeks:"semanas",days:"días",
+healthDisclaimer:"Nota: estos resultados son estimaciones generales, no consejo médico. Consulta a un profesional de salud para decisiones de salud."},
+zh:{tabs:{bmi:"BMI 与健康"},healthTitle:"健康计算器",
+healthNote:"BMR、TDEE、每日热量、理想体重、体脂、饮水量和心率区间。体重单位 kg，身高和围度单位 cm。",
+sex:"性别",male:"男",female:"女",ageYears:"年龄（岁）",activityLevel:"活动水平",
+act1:"久坐（很少运动）",act2:"轻度（每周 1–3 天）",act3:"中度（每周 3–5 天）",act4:"活跃（每周 6–7 天）",act5:"非常活跃（高强度运动/体力工作）",
+waistCm:"腰围（cm，用于体脂）",neckCm:"颈围（cm）",hipCm:"臀围（cm，女性）",restingHr:"静息心率（bpm，可选）",
+bmr:"BMR（静息热量）",tdee:"TDEE（每日总热量）",calMaintain:"维持体重热量",calLose:"减重热量（每周 −0.5 kg）",calGain:"增重热量（每周 +0.5 kg）",
+idealWeight:"理想体重（Devine）",bodyFat:"估计体脂率",waterNeed:"每日饮水需求",perDay:"每天",
+maxHr:"最大心率",hrZones:"运动心率区间",zone:"区间",
+dueDateTitle:"预产期",lmpDate:"末次月经第一天",dueDate:"预产期",gestAge:"当前孕周",weeks:"周",days:"天",
+healthDisclaimer:"注意：这些结果只是一般估计，不是医疗建议。健康决定请咨询医疗专业人员。"},
+ja:{tabs:{bmi:"BMIと健康"},healthTitle:"健康計算機",
+healthNote:"BMR、TDEE、1日のカロリー、理想体重、体脂肪、水分、運動心拍ゾーン。体重は kg、身長と周囲径は cm。",
+sex:"性別",male:"男性",female:"女性",ageYears:"年齢（歳）",activityLevel:"活動レベル",
+act1:"座りがち（運動少なめ）",act2:"軽い（週1–3日）",act3:"中程度（週3–5日）",act4:"活発（週6–7日）",act5:"とても活発（激しい運動・肉体労働）",
+waistCm:"腹囲（cm、体脂肪用）",neckCm:"首回り（cm）",hipCm:"ヒップ（cm、女性）",restingHr:"安静時心拍数（bpm、任意）",
+bmr:"BMR（安静時カロリー）",tdee:"TDEE（1日の総カロリー）",calMaintain:"体重維持カロリー",calLose:"減量カロリー（週−0.5kg）",calGain:"増量カロリー（週+0.5kg）",
+idealWeight:"理想体重（Devine）",bodyFat:"推定体脂肪率",waterNeed:"1日の水分量",perDay:"1日あたり",
+maxHr:"最大心拍数",hrZones:"運動心拍ゾーン",zone:"ゾーン",
+dueDateTitle:"出産予定日",lmpDate:"最終月経の初日",dueDate:"出産予定日",gestAge:"現在の妊娠週数",weeks:"週",days:"日",
+healthDisclaimer:"注：これらの結果は一般的な推定であり、医療アドバイスではありません。健康上の決定は医療専門家に相談してください。"}
+};
+Object.keys(HEALTH_T).forEach(function(lg){
+  if(!T[lg])return;
+  Object.keys(HEALTH_T[lg]).forEach(function(k){
+    if(k==="tabs")Object.assign(T[lg].tabs,HEALTH_T[lg].tabs);
+    else T[lg][k]=HEALTH_T[lg][k];
+  });
+});
+
+/* ================= Kalkulator Kesehatan ================= */
+function healthCalc(o){
+  if(!(o.weight>0)||!(o.height>0)||!(o.age>0))return null;
+  var bmr=10*o.weight+6.25*o.height-5*o.age+(o.sex==="male"?5:-161);
+  var tdee=bmr*o.activity;
+  var inchesOver5ft=o.height/2.54-60;
+  var ideal=(o.sex==="male"?50:45.5)+2.3*inchesOver5ft;
+  var bodyFat=null;
+  if(o.waist>0&&o.neck>0){
+    if(o.sex==="male"&&o.waist>o.neck)
+      bodyFat=495/(1.0324-0.19077*Math.log10(o.waist-o.neck)+0.15456*Math.log10(o.height))-450;
+    else if(o.sex==="female"&&o.hip>0&&(o.waist+o.hip)>o.neck)
+      bodyFat=495/(1.29579-0.35004*Math.log10(o.waist+o.hip-o.neck)+0.22100*Math.log10(o.height))-450;
+  }
+  var maxHr=220-o.age;
+  var zones=[[0.5,0.6],[0.6,0.7],[0.7,0.8],[0.8,0.9],[0.9,1]].map(function(z){
+    if(o.restHr>0&&o.restHr<maxHr)
+      return [Math.round(o.restHr+(maxHr-o.restHr)*z[0]),Math.round(o.restHr+(maxHr-o.restHr)*z[1])];
+    return [Math.round(maxHr*z[0]),Math.round(maxHr*z[1])];
+  });
+  return {bmr:bmr,tdee:tdee,maintain:tdee,lose:tdee-500,gain:tdee+500,
+    ideal:ideal,bodyFat:bodyFat,waterMl:o.weight*35,maxHr:maxHr,zones:zones};
+}
+function dueDateCalc(lmpStr,today){
+  if(!lmpStr)return null;
+  var lmp=new Date(lmpStr+"T00:00:00");
+  if(isNaN(lmp))return null;
+  var due=new Date(lmp.getTime()+280*86400000);
+  var now=today?new Date(today):new Date();
+  var gestDays=Math.floor((now-lmp)/86400000);
+  return {due:due,gestWeeks:Math.floor(gestDays/7),gestDays:gestDays%7,totalDays:gestDays};
+}
+$("hCalc").onclick=function(){
+  var L=t();
+  var o={sex:$("hSex").value,age:num("hAge"),weight:num("hWeight"),height:num("hHeight"),
+    activity:parseFloat($("hActivity").value),waist:num("hWaist")||0,neck:num("hNeck")||0,
+    hip:num("hHip")||0,restHr:num("hRestHr")||0};
+  var r=healthCalc(o);
+  if(!r){toast(L.invalid);return}
+  var kcal=function(v){return fmtNum(Math.round(v))+" kkal".replace("kkal",settings.lang==="en"?"kcal":"kkal")};
+  var rows=[
+    [L.bmr,kcal(r.bmr)],[L.tdee,kcal(r.tdee)],
+    [L.calMaintain,kcal(r.maintain)],[L.calLose,kcal(r.lose)],[L.calGain,kcal(r.gain)],
+    [L.idealWeight,fmtNum(Math.round(r.ideal*10)/10)+" kg"]
+  ];
+  if(r.bodyFat!==null&&isFinite(r.bodyFat))
+    rows.push([L.bodyFat,fmtNum(Math.round(r.bodyFat*10)/10)+" %"]);
+  rows.push([L.waterNeed,fmtNum(Math.round(r.waterMl))+" mL ("+
+    fmtNum(Math.round(r.waterMl/100)/10)+" L) "+L.perDay]);
+  rows.push([L.maxHr,fmtNum(r.maxHr)+" bpm"]);
+  var html=rows.map(function(row){return row[0]+": <b>"+row[1]+"</b>"}).join("<br>");
+  html+="<br><br><b>"+L.hrZones+"</b><br>"+r.zones.map(function(z,i){
+    return L.zone+" "+(i+1)+" ("+(50+i*10)+"–"+(60+i*10)+"%): "+z[0]+"–"+z[1]+" bpm";
+  }).join("<br>");
+  $("hResult").innerHTML=html;
+  addHistory(L.healthTitle+" "+fmtNum(o.weight)+" kg / "+fmtNum(o.height)+" cm / "+fmtNum(o.age),
+    "TDEE "+kcal(r.tdee));
+};
+$("hDueCalc").onclick=function(){
+  var L=t(),r=dueDateCalc($("hLmp").value);
+  if(!r){toast(L.invalid);return}
+  var dueStr=r.due.toLocaleDateString(LOCALES[settings.lang]||"id-ID",
+    {day:"numeric",month:"long",year:"numeric"});
+  var gest=r.totalDays>=0?("<br>"+L.gestAge+": <b>"+r.gestWeeks+" "+L.weeks+" "+
+    r.gestDays+" "+L.days+"</b>"):"";
+  $("hDueResult").innerHTML=L.dueDate+": <b>"+dueStr+"</b>"+gest;
+  addHistory(L.dueDateTitle+" "+$("hLmp").value,dueStr);
+};
+
+/* ================= Mode Lanjutan ================= */
+var advMode="graph";
+$("advSeg").querySelectorAll("button").forEach(function(b){
+  b.onclick=function(){
+    advMode=b.getAttribute("data-adv");
+    $("advSeg").querySelectorAll("button").forEach(function(x){x.classList.toggle("on",x===b)});
+    ["graph","eq","frac","matrix","stats","prog"].forEach(function(m){
+      $("adv-"+m).style.display=m===advMode?"block":"none"});
+    if(advMode==="graph")drawGraph(false);
+  };
+});
+function drawGraph(saveIt){
+  var fx=($("gFx").value||"").trim(),xmin=num("gMin"),xmax=num("gMax");
+  if(!fx||xmin===null||xmax===null||xmax<=xmin){toast(t().invalid);return}
+  var cv=$("graphCanvas");
+  var pts=[],i,x,y;
+  for(i=0;i<=240;i++){
+    x=xmin+(xmax-xmin)*i/240;
+    try{y=evaluate(fx,x)}catch(e){y=NaN}
+    pts.push([x,isFinite(y)?y:NaN]);
+  }
+  var ys=pts.map(function(p){return p[1]}).filter(isFinite);
+  if(!ys.length){$("gResult").innerHTML=t().error;return}
+  var ymin=Math.min.apply(null,ys),ymax=Math.max.apply(null,ys);
+  if(ymin===ymax){ymin-=1;ymax+=1}
+  var pad=(ymax-ymin)*0.12;ymin-=pad;ymax+=pad;
+  if(cv.getContext){
+    var ctx=cv.getContext("2d"),W=cv.width,H=cv.height;
+    var cs=(window.getComputedStyle?getComputedStyle(document.documentElement):null);
+    var col=function(v,d){var c=cs?cs.getPropertyValue(v).trim():"";return c||d};
+    ctx.clearRect(0,0,W,H);
+    var X=function(v){return (v-xmin)/(xmax-xmin)*W};
+    var Y=function(v){return H-(v-ymin)/(ymax-ymin)*H};
+    ctx.strokeStyle=col("--border","#ccc");ctx.lineWidth=1;
+    for(i=1;i<10;i++){ctx.beginPath();ctx.moveTo(W*i/10,0);ctx.lineTo(W*i/10,H);ctx.stroke();
+      ctx.beginPath();ctx.moveTo(0,H*i/10);ctx.lineTo(W,H*i/10);ctx.stroke()}
+    ctx.strokeStyle=col("--muted","#888");ctx.lineWidth=2;
+    if(xmin<0&&xmax>0){ctx.beginPath();ctx.moveTo(X(0),0);ctx.lineTo(X(0),H);ctx.stroke()}
+    if(ymin<0&&ymax>0){ctx.beginPath();ctx.moveTo(0,Y(0));ctx.lineTo(W,Y(0));ctx.stroke()}
+    ctx.strokeStyle=col("--accent","#0e7a5f");ctx.lineWidth=3.5;ctx.beginPath();
+    var pen=false;
+    pts.forEach(function(p){
+      if(!isFinite(p[1])||p[1]<ymin||p[1]>ymax){pen=false;return}
+      if(!pen){ctx.moveTo(X(p[0]),Y(p[1]));pen=true}else ctx.lineTo(X(p[0]),Y(p[1]));
+    });
+    ctx.stroke();
+    ctx.fillStyle=col("--muted","#888");ctx.font="20px system-ui";
+    ctx.fillText(fmtNum(xmin),8,H-10);
+    var xr=fmtNum(xmax);ctx.fillText(xr,W-ctx.measureText(xr).width-8,H-10);
+    ctx.fillText(fmtNum(Math.round(ymax*100)/100),8,24);
+  }
+  $("gResult").innerHTML=t().graphOf+"<b>"+fx.replace(/</g,"&lt;")+"</b>";
+  if(saveIt)addHistory("f(x) = "+fx,"x ∈ ["+fmtNum(xmin)+", "+fmtNum(xmax)+"]");
+}
+$("gPlot").onclick=function(){drawGraph(true)};
+
+function solveQuadratic(a,b,c){
+  if(a===0)return null;
+  var D=b*b-4*a*c;
+  if(D>0)return {D:D,roots:[(-b+Math.sqrt(D))/(2*a),(-b-Math.sqrt(D))/(2*a)]};
+  if(D===0)return {D:D,roots:[-b/(2*a)]};
+  return {D:D,real:-b/(2*a),imag:Math.sqrt(-D)/Math.abs(2*a)};
+}
+function solveLinear(a,b){
+  if(a===0)return b===0?{infinite:true}:{none:true};
+  return {x:-b/a};
+}
+$("qCalc").onclick=function(){
+  var a=num("qA"),b=num("qB"),c=num("qC"),L=t();
+  if(a===null||b===null||c===null){toast(L.invalid);return}
+  if(a===0){$("qResult").innerHTML=L.notQuadratic;return}
+  var r=solveQuadratic(a,b,c),html=L.discriminant+": "+fmtNum(r.D)+"<br>",ans;
+  if(r.roots&&r.roots.length===2){ans="x₁ = "+fmtNum(r.roots[0])+", x₂ = "+fmtNum(r.roots[1]);
+    html+=L.roots+": <b>"+ans+"</b>"}
+  else if(r.roots){ans="x = "+fmtNum(r.roots[0]);html+=L.oneRoot+": <b>"+ans+"</b>"}
+  else{ans=fmtNum(r.real)+" ± "+fmtNum(r.imag)+"i";html+=L.noRealRoots+" <b>"+ans+"</b>"}
+  $("qResult").innerHTML=html;
+  addHistory(fmtNum(a)+"x² + "+fmtNum(b)+"x + "+fmtNum(c)+" = 0",ans);
+};
+$("linCalc").onclick=function(){
+  var a=num("linA"),b=num("linB"),L=t();
+  if(a===null||b===null){toast(L.invalid);return}
+  var r=solveLinear(a,b),ans;
+  if(r.none)ans=L.noSolution;else if(r.infinite)ans=L.infiniteSolutions;
+  else ans="x = "+fmtNum(r.x);
+  $("linResult").innerHTML="<b>"+ans+"</b>";
+  addHistory(fmtNum(a)+"x + "+fmtNum(b)+" = 0",ans);
+};
+
+function gcd(a,b){a=Math.abs(a);b=Math.abs(b);while(b){var t2=a%b;a=b;b=t2}return a||1}
+function fractionCalc(a,b,op,c,d){
+  if(b===0||d===0||(op==="/"&&c===0))return null;
+  var n,dn;
+  if(op==="+"){n=a*d+c*b;dn=b*d}
+  else if(op==="-"){n=a*d-c*b;dn=b*d}
+  else if(op==="*"){n=a*c;dn=b*d}
+  else{n=a*d;dn=b*c}
+  if(dn<0){n=-n;dn=-dn}
+  var g=gcd(n,dn);n/=g;dn/=g;
+  return {n:n,d:dn,decimal:n/dn,
+    mixed:dn===1?String(n):(Math.abs(n)>dn?((n<0?"−":"")+Math.floor(Math.abs(n)/dn)+" "+(Math.abs(n)%dn)+"/"+dn):n+"/"+dn)};
+}
+$("frCalc").onclick=function(){
+  var a=num("frA"),b=num("frB"),c=num("frC"),d=num("frD"),op=$("frOp").value,L=t();
+  if([a,b,c,d].some(function(v){return v===null})){toast(L.invalid);return}
+  var r=fractionCalc(a,b,op,c,d);
+  if(!r){toast(L.invalid);return}
+  var opS=op==="*"?"×":op==="/"?"÷":op==="-"?"−":"+";
+  var ans=r.n+"/"+r.d;
+  $("frResult").innerHTML=L.simplified+": <b>"+ans+"</b><br>"+L.mixed+": "+r.mixed+
+    "<br>"+L.decimal+": "+fmtNum(r.decimal);
+  addHistory(a+"/"+b+" "+opS+" "+c+"/"+d,ans);
+};
+
+function readMatrix(prefix){
+  var v=["11","12","21","22"].map(function(k){return num(prefix+k)});
+  return v.some(function(x){return x===null})?null:v;
+}
+function fmtMatrix(m){return "[ "+fmtNum(m[0])+"  "+fmtNum(m[1])+" ]\n[ "+fmtNum(m[2])+"  "+fmtNum(m[3])+" ]"}
+function matrixDet(m){return m[0]*m[3]-m[1]*m[2]}
+function matrixInv(m){var d=matrixDet(m);return d===0?null:[m[3]/d,-m[1]/d,-m[2]/d,m[0]/d]}
+function matrixAdd(a,b){return a.map(function(v,i){return v+b[i]})}
+function matrixMul(a,b){return [a[0]*b[0]+a[1]*b[2],a[0]*b[1]+a[1]*b[3],
+  a[2]*b[0]+a[3]*b[2],a[2]*b[1]+a[3]*b[3]]}
+function matrixShow(label,text,q){
+  $("mResult").textContent=label+"\n"+text;
+  addHistory(q,text.replace(/\n/g," "));
+}
+$("mDet").onclick=function(){
+  var A=readMatrix("mA");if(!A){toast(t().invalid);return}
+  var d=matrixDet(A);
+  matrixShow(t().determinant+": "+fmtNum(d),fmtMatrix(A),"det(A)");
+};
+$("mInv").onclick=function(){
+  var A=readMatrix("mA");if(!A){toast(t().invalid);return}
+  var inv=matrixInv(A);
+  if(!inv){$("mResult").textContent=t().noInverse;return}
+  matrixShow(t().inverse+":",fmtMatrix(inv),"A⁻¹");
+};
+$("mAdd").onclick=function(){
+  var A=readMatrix("mA"),B=readMatrix("mB");if(!A||!B){toast(t().invalid);return}
+  matrixShow("A + B =",fmtMatrix(matrixAdd(A,B)),"A + B");
+};
+$("mMul").onclick=function(){
+  var A=readMatrix("mA"),B=readMatrix("mB");if(!A||!B){toast(t().invalid);return}
+  matrixShow("A × B =",fmtMatrix(matrixMul(A,B)),"A × B");
+};
+
+function statsCalc(data){
+  if(!data.length)return null;
+  var sorted=data.slice().sort(function(a,b){return a-b});
+  var n=data.length,sum=data.reduce(function(a,b){return a+b},0),mean=sum/n;
+  var median=n%2?sorted[(n-1)/2]:(sorted[n/2-1]+sorted[n/2])/2;
+  var freq={},best=0;
+  data.forEach(function(v){freq[v]=(freq[v]||0)+1;if(freq[v]>best)best=freq[v]});
+  var modes=Object.keys(freq).filter(function(k){return freq[k]===best}).map(Number);
+  var variance=data.reduce(function(a,v){return a+(v-mean)*(v-mean)},0)/n;
+  return {count:n,sum:sum,mean:mean,median:median,
+    modes:best>1?modes:[],min:sorted[0],max:sorted[n-1],
+    range:sorted[n-1]-sorted[0],variance:variance,stdDev:Math.sqrt(variance)};
+}
+$("stCalc").onclick=function(){
+  var raw=($("stData").value||"").trim();
+  var data=raw.split(/[\s,;]+/).filter(Boolean).map(function(x){return parseFloat(x.replace(",","."))});
+  if(!data.length||data.some(isNaN)){toast(t().invalid);return}
+  var r=statsCalc(data),L=t();
+  var rows=[[L.count,r.count],[L.sum,r.sum],[L.mean,r.mean],[L.median,r.median],
+    [L.mode,r.modes.length?r.modes.map(fmtNum).join(", "):L.noMode],
+    [L.minimum,r.min],[L.maximum,r.max],[L.range,r.range],
+    [L.variance,r.variance],[L.stdDev,r.stdDev]];
+  $("stResult").innerHTML=rows.map(function(row){
+    return row[0]+": <b>"+(typeof row[1]==="number"?fmtNum(row[1]):row[1])+"</b>"}).join("<br>");
+  addHistory(L.advSeg.stats+" ("+r.count+")",L.mean+" "+fmtNum(r.mean));
+};
+
+function parseBase(str,base){
+  str=String(str||"").trim().toUpperCase().replace(/^0X/,"").replace(/^0B/,"");
+  if(!str)return null;
+  var neg=str[0]==="-";if(neg)str=str.slice(1);
+  var digits="0123456789ABCDEF".slice(0,base);
+  for(var i=0;i<str.length;i++)if(digits.indexOf(str[i])<0)return null;
+  var v=parseInt(str,base);
+  return isNaN(v)?null:(neg?-v:v);
+}
+function fmtBases(v){
+  var u=v>>>0;
+  return "BIN  "+u.toString(2)+"\nOCT  "+u.toString(8)+
+    "\nDEC  "+(v<0?v:u)+"\nHEX  "+u.toString(16).toUpperCase();
+}
+$("pgCalc").onclick=function(){
+  var base=Number($("pgBase").value),op=$("pgOp").value;
+  var A=parseBase($("pgA").value,base),B=parseBase($("pgB").value,base);
+  if(A===null||(op!=="convert"&&op!=="not"&&B===null)){toast(t().invalid);return}
+  var r,label;
+  if(op==="convert"){r=A;label="A"}
+  else if(op==="and"){r=A&B;label="A AND B"}
+  else if(op==="or"){r=A|B;label="A OR B"}
+  else if(op==="xor"){r=A^B;label="A XOR B"}
+  else if(op==="not"){r=~A;label="NOT A"}
+  else if(op==="shl"){r=A<<B;label="A << B"}
+  else{r=A>>B;label="A >> B"}
+  $("pgResult").textContent=label+" =\n"+fmtBases(r);
+  addHistory(label+" (base "+base+")","DEC "+(r<0?r:r>>>0));
+};
+
+/* ================= Riwayat ================= */
+function renderHistory(){
+  var box=$("histList");
+  if(!histData.length){box.innerHTML='<div class="empty">'+t().historyEmpty+"</div>";return}
+  box.innerHTML=histData.map(function(h,i){
+    return '<div class="hitem" data-i="'+i+'"><div class="ht"><div class="hq">'+
+      h.q.replace(/</g,"&lt;")+'</div><div class="ha">= '+String(h.a).replace(/</g,"&lt;")+
+      '</div></div><button class="hdel" data-del="'+i+'">✕</button></div>'}).join("");
+  box.querySelectorAll(".hitem").forEach(function(el){
+    el.onclick=function(e){
+      if(e.target.hasAttribute("data-del"))return;
+      var h=histData[Number(el.getAttribute("data-i"))];
+      if(/^[0-9.+\-×÷^%()! πeAnsincostalgrq√]+$/.test(h.q)){expr=h.q;justEq=false;showTab("calc");renderCalc()}
+      else{
+        if(window.AndroidBridge&&AndroidBridge.copyText)AndroidBridge.copyText(String(h.a));
+        else if(navigator.clipboard)navigator.clipboard.writeText(String(h.a));
+        toast(t().copied);
+      }
+    };
+  });
+  box.querySelectorAll("[data-del]").forEach(function(b){
+    b.onclick=function(){
+      histData.splice(Number(b.getAttribute("data-del")),1);
+      save("kalkulatorq.history",histData);renderHistory();
+    };
+  });
+}
+$("histClear").onclick=function(){histData=[];save("kalkulatorq.history",histData);renderHistory()};
+
+
+/* ================= Bahasa tambahan: Notifikasi & Timer ================= */
+var NOTIF_T={
+id:{notifTitle:"Notifikasi",notifNote:"Pengingat dibuat lokal di perangkatmu. Pemeriksaan update memakai internet ke GitHub; tidak ada akun, iklan, atau pelacakan.",
+notifMaster:"Semua notifikasi",notifWater:"Pengingat minum air",notifWaterInterval:"Interval pengingat air (jam)",
+notifHealth:"Pengingat kesehatan harian",notifUpdate:"Notifikasi update versi baru",notifTimer:"Notifikasi timer selesai",
+notifQuiet:"Jam tenang 22.00–07.00 (pengingat berkala)",notifAllow:"Izinkan notifikasi",
+permGranted:"Izin notifikasi: diberikan ✓",permDenied:"Izin notifikasi: belum diberikan. Ketuk tombol di bawah atau aktifkan di pengaturan Android.",
+permNotAsked:"Izin notifikasi: belum diminta.",
+permTitle:"Izinkan notifikasi?",permBody:"KalkulatorQ bisa mengingatkanmu minum air, cek kesehatan harian, memberi tahu update versi baru, dan memberi tahu saat timer selesai. Kamu bisa mengubahnya kapan saja di Pengaturan.",
+permAllowBtn:"Izinkan",permSkipBtn:"Lewati",
+timerTitle:"Timer / Hitung Mundur",timerNote:"Notifikasi muncul saat waktu habis, juga bila aplikasi di latar belakang.",
+minutes:"Menit",seconds:"Detik",timerStart:"Mulai",timerCancel:"Batalkan",timerDone:"Timer selesai ⏰",
+chWater:"Pengingat minum air",chHealth:"Pengingat kesehatan",chUpdate:"Update aplikasi",chTimer:"Timer",
+waterTitle:"Waktunya minum air 💧",waterBody:"Minum segelas air dulu yuk, jaga hidrasimu.",
+healthTitle:"Cek kesehatan hari ini",healthBody:"Hitung BMI, kebutuhan kalori, dan air minummu di KalkulatorQ.",
+updateTitle:"Update KalkulatorQ tersedia",updateBody:"Versi {v} sudah terbit. Ketuk untuk membuka halaman release.",
+timerBody:"Waktu hitung mundurmu sudah habis.",
+privacyExtra:"Bila kamu mengizinkan notifikasi, pengingat minum air, kesehatan, dan timer dibuat lokal di perangkatmu. Untuk notifikasi update, aplikasi memeriksa release terbaru di GitHub secara berkala; tidak ada data pribadi yang dikirim."},
+en:{notifTitle:"Notifications",notifNote:"Reminders are created locally on your device. Update checks use the internet to reach GitHub; no account, ads, or tracking.",
+notifMaster:"All notifications",notifWater:"Drink-water reminders",notifWaterInterval:"Water reminder interval (hours)",
+notifHealth:"Daily health reminder",notifUpdate:"New-version update notifications",notifTimer:"Timer-finished notifications",
+notifQuiet:"Quiet hours 22:00–07:00 (periodic reminders)",notifAllow:"Allow notifications",
+permGranted:"Notification permission: granted ✓",permDenied:"Notification permission: not granted yet. Tap the button below or enable it in Android settings.",
+permNotAsked:"Notification permission: not requested yet.",
+permTitle:"Allow notifications?",permBody:"KalkulatorQ can remind you to drink water, check your health daily, tell you about new versions, and alert you when a timer finishes. You can change this anytime in Settings.",
+permAllowBtn:"Allow",permSkipBtn:"Skip",
+timerTitle:"Timer / Countdown",timerNote:"A notification appears when time is up, even if the app is in the background.",
+minutes:"Minutes",seconds:"Seconds",timerStart:"Start",timerCancel:"Cancel",timerDone:"Timer finished ⏰",
+chWater:"Drink-water reminders",chHealth:"Health reminders",chUpdate:"App updates",chTimer:"Timer",
+waterTitle:"Time to drink water 💧",waterBody:"Have a glass of water and stay hydrated.",
+healthTitle:"Check your health today",healthBody:"Calculate your BMI, calorie needs, and water intake in KalkulatorQ.",
+updateTitle:"KalkulatorQ update available",updateBody:"Version {v} is out. Tap to open the release page.",
+timerBody:"Your countdown has finished.",
+privacyExtra:"If you allow notifications, water, health, and timer reminders are created locally on your device. For update notifications, the app periodically checks the latest release on GitHub; no personal data is sent."},
+ms:{notifTitle:"Pemberitahuan",notifNote:"Peringatan dibuat setempat pada peranti anda. Semakan kemas kini menggunakan internet ke GitHub; tiada akaun, iklan, atau penjejakan.",
+notifMaster:"Semua pemberitahuan",notifWater:"Peringatan minum air",notifWaterInterval:"Selang peringatan air (jam)",
+notifHealth:"Peringatan kesihatan harian",notifUpdate:"Pemberitahuan kemas kini versi baharu",notifTimer:"Pemberitahuan pemasa selesai",
+notifQuiet:"Jam senyap 22:00–07:00 (peringatan berkala)",notifAllow:"Benarkan pemberitahuan",
+permGranted:"Kebenaran pemberitahuan: diberikan ✓",permDenied:"Kebenaran pemberitahuan: belum diberikan. Ketik butang di bawah atau aktifkan dalam tetapan Android.",
+permNotAsked:"Kebenaran pemberitahuan: belum diminta.",
+permTitle:"Benarkan pemberitahuan?",permBody:"KalkulatorQ boleh mengingatkan anda minum air, menyemak kesihatan harian, memberitahu versi baharu, dan memaklumkan apabila pemasa selesai. Anda boleh mengubahnya bila-bila masa dalam Tetapan.",
+permAllowBtn:"Benarkan",permSkipBtn:"Langkau",
+timerTitle:"Pemasa / Kira Detik",timerNote:"Pemberitahuan muncul apabila masa tamat, walaupun aplikasi di latar belakang.",
+minutes:"Minit",seconds:"Saat",timerStart:"Mula",timerCancel:"Batal",timerDone:"Pemasa selesai ⏰",
+chWater:"Peringatan minum air",chHealth:"Peringatan kesihatan",chUpdate:"Kemas kini aplikasi",chTimer:"Pemasa",
+waterTitle:"Masa minum air 💧",waterBody:"Minum segelas air dan kekal terhidrat.",
+healthTitle:"Semak kesihatan anda hari ini",healthBody:"Kira BMI, keperluan kalori, dan air minuman anda dalam KalkulatorQ.",
+updateTitle:"Kemas kini KalkulatorQ tersedia",updateBody:"Versi {v} telah diterbitkan. Ketik untuk membuka halaman release.",
+timerBody:"Kira detik anda telah tamat.",
+privacyExtra:"Jika anda membenarkan pemberitahuan, peringatan air, kesihatan, dan pemasa dibuat setempat pada peranti anda. Untuk pemberitahuan kemas kini, aplikasi menyemak release terkini di GitHub secara berkala; tiada data peribadi dihantar."},
+es:{notifTitle:"Notificaciones",notifNote:"Los recordatorios se crean localmente en tu dispositivo. La comprobación de actualizaciones usa internet hacia GitHub; sin cuenta, anuncios ni rastreo.",
+notifMaster:"Todas las notificaciones",notifWater:"Recordatorios de beber agua",notifWaterInterval:"Intervalo del recordatorio de agua (horas)",
+notifHealth:"Recordatorio diario de salud",notifUpdate:"Notificaciones de nuevas versiones",notifTimer:"Notificaciones de temporizador",
+notifQuiet:"Horas de silencio 22:00–07:00 (recordatorios periódicos)",notifAllow:"Permitir notificaciones",
+permGranted:"Permiso de notificaciones: concedido ✓",permDenied:"Permiso de notificaciones: aún no concedido. Toca el botón o actívalo en los ajustes de Android.",
+permNotAsked:"Permiso de notificaciones: aún no solicitado.",
+permTitle:"¿Permitir notificaciones?",permBody:"KalkulatorQ puede recordarte beber agua, revisar tu salud a diario, avisarte de nuevas versiones y cuando termine un temporizador. Puedes cambiarlo cuando quieras en Ajustes.",
+permAllowBtn:"Permitir",permSkipBtn:"Omitir",
+timerTitle:"Temporizador / Cuenta atrás",timerNote:"Aparece una notificación al terminar el tiempo, incluso con la app en segundo plano.",
+minutes:"Minutos",seconds:"Segundos",timerStart:"Iniciar",timerCancel:"Cancelar",timerDone:"Temporizador terminado ⏰",
+chWater:"Recordatorios de agua",chHealth:"Recordatorios de salud",chUpdate:"Actualizaciones",chTimer:"Temporizador",
+waterTitle:"Hora de beber agua 💧",waterBody:"Toma un vaso de agua y mantente hidratado.",
+healthTitle:"Revisa tu salud hoy",healthBody:"Calcula tu IMC, calorías y agua diaria en KalkulatorQ.",
+updateTitle:"Actualización de KalkulatorQ disponible",updateBody:"La versión {v} ya salió. Toca para abrir la página de la versión.",
+timerBody:"Tu cuenta atrás ha terminado.",
+privacyExtra:"Si permites las notificaciones, los recordatorios de agua, salud y temporizador se crean localmente en tu dispositivo. Para avisar de actualizaciones, la app comprueba periódicamente la última versión en GitHub; no se envía ningún dato personal."},
+zh:{notifTitle:"通知",notifNote:"提醒在你的设备本地创建。更新检查会通过互联网访问 GitHub；无账户、无广告、无追踪。",
+notifMaster:"所有通知",notifWater:"喝水提醒",notifWaterInterval:"喝水提醒间隔（小时）",
+notifHealth:"每日健康提醒",notifUpdate:"新版本更新通知",notifTimer:"计时器完成通知",
+notifQuiet:"安静时段 22:00–07:00（定期提醒）",notifAllow:"允许通知",
+permGranted:"通知权限：已授予 ✓",permDenied:"通知权限：尚未授予。点击下方按钮或在 Android 设置中开启。",
+permNotAsked:"通知权限：尚未请求。",
+permTitle:"允许通知吗？",permBody:"KalkulatorQ 可以提醒你喝水、每日健康检查、新版本发布，以及计时器结束。你随时可以在设置中更改。",
+permAllowBtn:"允许",permSkipBtn:"跳过",
+timerTitle:"计时器 / 倒计时",timerNote:"时间到时会发出通知，即使应用在后台。",
+minutes:"分钟",seconds:"秒",timerStart:"开始",timerCancel:"取消",timerDone:"计时器完成 ⏰",
+chWater:"喝水提醒",chHealth:"健康提醒",chUpdate:"应用更新",chTimer:"计时器",
+waterTitle:"该喝水了 💧",waterBody:"喝一杯水，保持水分充足。",
+healthTitle:"今天检查一下健康",healthBody:"在 KalkulatorQ 计算 BMI、热量需求和饮水量。",
+updateTitle:"KalkulatorQ 有新版本",updateBody:"版本 {v} 已发布。点击打开发布页面。",
+timerBody:"你的倒计时已结束。",
+privacyExtra:"如果你允许通知，喝水、健康和计时器提醒均在你的设备本地创建。为通知更新，应用会定期检查 GitHub 上的最新版本；不会发送任何个人数据。"},
+ja:{notifTitle:"通知",notifNote:"リマインダーはデバイス上でローカルに作成されます。更新チェックは GitHub へのインターネット接続を使います。アカウント・広告・追跡はありません。",
+notifMaster:"すべての通知",notifWater:"水分補給リマインダー",notifWaterInterval:"水分リマインダーの間隔（時間）",
+notifHealth:"毎日の健康リマインダー",notifUpdate:"新バージョンの通知",notifTimer:"タイマー完了の通知",
+notifQuiet:"サイレント時間 22:00–07:00（定期リマインダー）",notifAllow:"通知を許可",
+permGranted:"通知の許可：許可済み ✓",permDenied:"通知の許可：まだ許可されていません。下のボタンをタップするか、Android 設定で有効にしてください。",
+permNotAsked:"通知の許可：まだ要求されていません。",
+permTitle:"通知を許可しますか？",permBody:"KalkulatorQ は水分補給、毎日の健康チェック、新バージョン、タイマー完了をお知らせできます。設定でいつでも変更できます。",
+permAllowBtn:"許可",permSkipBtn:"スキップ",
+timerTitle:"タイマー / カウントダウン",timerNote:"アプリがバックグラウンドでも、時間になると通知が表示されます。",
+minutes:"分",seconds:"秒",timerStart:"開始",timerCancel:"キャンセル",timerDone:"タイマー完了 ⏰",
+chWater:"水分補給リマインダー",chHealth:"健康リマインダー",chUpdate:"アプリ更新",chTimer:"タイマー",
+waterTitle:"水分補給の時間です 💧",waterBody:"コップ一杯の水を飲んで、水分を補給しましょう。",
+healthTitle:"今日の健康チェック",healthBody:"KalkulatorQ で BMI、カロリー、水分量を計算しましょう。",
+updateTitle:"KalkulatorQ の更新があります",updateBody:"バージョン {v} が公開されました。タップしてリリースページを開きます。",
+timerBody:"カウントダウンが終了しました。",
+privacyExtra:"通知を許可すると、水分・健康・タイマーのリマインダーはデバイス上でローカルに作成されます。更新通知のため、アプリは GitHub の最新リリースを定期的に確認します。個人データは送信されません。"}
+};
+Object.keys(NOTIF_T).forEach(function(lg){if(T[lg])Object.assign(T[lg],NOTIF_T[lg])});
+
+/* ================= Notifikasi & izin ================= */
+function bridge(){return window.AndroidBridge||null}
+function notifTexts(){
+  var L=t(),keys=["chWater","chHealth","chUpdate","chTimer","waterTitle","waterBody",
+    "healthTitle","healthBody","updateTitle","updateBody","timerDone","timerBody"];
+  var out={};keys.forEach(function(k){out[k]=L[k]||""});
+  out.timerTitle=L.timerDone;return out;
+}
+function syncNotifications(){
+  var b=bridge();if(!b||!b.syncNotifications)return;
+  var n=settings.notif;
+  b.syncNotifications(JSON.stringify({master:n.master,water:n.water,health:n.health,
+    update:n.update,timer:n.timer,quiet:n.quiet,waterHours:Number(n.waterHours)||2,
+    texts:notifTexts()}));
+}
+function permStatus(){
+  var b=bridge();
+  if(!b||!b.notificationPermissionStatus)return "granted";
+  try{return b.notificationPermissionStatus()}catch(e){return "not_asked"}
+}
+function renderNotifSettings(){
+  var n=settings.notif;
+  $("ntMaster").checked=!!n.master;$("ntWater").checked=!!n.water;
+  $("ntHealth").checked=!!n.health;$("ntUpdate").checked=!!n.update;
+  $("ntTimer").checked=!!n.timer;$("ntQuiet").checked=!!n.quiet;
+  $("ntWaterHours").value=String(n.waterHours||2);
+  var st=permStatus();
+  $("notifPermStatus").textContent=st==="granted"?t().permGranted:
+    st==="denied"?t().permDenied:t().permNotAsked;
+  $("notifPermBtn").style.display=st==="granted"?"none":"block";
+}
+[["ntMaster","master"],["ntWater","water"],["ntHealth","health"],
+ ["ntUpdate","update"],["ntTimer","timer"],["ntQuiet","quiet"]].forEach(function(pair){
+  $(pair[0]).onchange=function(){
+    settings.notif[pair[1]]=this.checked;saveSettings();syncNotifications();
+  };
+});
+$("ntWaterHours").onchange=function(){
+  settings.notif.waterHours=Number(this.value)||2;saveSettings();syncNotifications();
+};
+$("notifPermBtn").onclick=function(){
+  settings.notifAsked=true;saveSettings();
+  var b=bridge();if(b&&b.requestNotificationPermission)b.requestNotificationPermission();
+};
+window.onNotificationPermissionResult=function(){
+  $("permOverlay").classList.remove("on");renderNotifSettings();
+};
+$("permAllow").onclick=function(){
+  settings.notifAsked=true;saveSettings();
+  $("permOverlay").classList.remove("on");
+  var b=bridge();if(b&&b.requestNotificationPermission)b.requestNotificationPermission();
+};
+$("permSkip").onclick=function(){
+  settings.notifAsked=true;saveSettings();
+  $("permOverlay").classList.remove("on");
+};
+function maybeAskPermissionFirstLaunch(){
+  if(settings.notifAsked)return;
+  if(!bridge())return;
+  if(permStatus()!=="not_asked")return;
+  $("permOverlay").classList.add("on");
+}
+
+/* ================= Timer ================= */
+var timerInt=null,timerEnd=0;
+function fmtTimer(sec){
+  sec=Math.max(0,Math.ceil(sec));
+  var m=Math.floor(sec/60),ss=sec%60;
+  return (m<10?"0":"")+m+":"+(ss<10?"0":"")+ss;
+}
+function stopTimerUi(){
+  if(timerInt){clearInterval(timerInt);timerInt=null}
+}
+$("tmStart").onclick=function(){
+  var total=(num("tmMin")||0)*60+(num("tmSec")||0);
+  if(!(total>0)){toast(t().invalid);return}
+  stopTimerUi();
+  timerEnd=Date.now()+total*1000;
+  $("tmDisplay").textContent=fmtTimer(total);
+  var b=bridge();
+  if(b&&b.scheduleTimer)b.scheduleTimer(Math.round(total),t().timerDone,t().timerBody);
+  timerInt=setInterval(function(){
+    var left=(timerEnd-Date.now())/1000;
+    $("tmDisplay").textContent=fmtTimer(left);
+    if(left<=0){
+      stopTimerUi();$("tmDisplay").textContent="00:00";
+      toast(t().timerDone);
+      addHistory(t().timerTitle,fmtTimer(total));
+    }
+  },250);
+};
+$("tmCancel").onclick=function(){
+  stopTimerUi();
+  var b=bridge();if(b&&b.cancelTimer)b.cancelTimer();
+  $("tmDisplay").textContent=fmtTimer((num("tmMin")||0)*60+(num("tmSec")||0));
+};
+
+/* ================= Pengaturan & bahasa ================= */
+function saveSettings(){save("kalkulatorq.settings",settings)}
+function applyTheme(){document.documentElement.setAttribute("data-theme",settings.theme)}
+var TABIDS=["calc","conv","pct","fin","bmi","adv","other","hist","set"];
+function showTab(id){
+  document.querySelectorAll(".tab").forEach(function(b){b.classList.toggle("on",b.getAttribute("data-tab")===id)});
+  TABIDS.forEach(function(x){$("panel-"+x).classList.toggle("on",x===id)});
+  window.scrollTo(0,0);
+}
+window.handleBack=function(){
+  var on=document.querySelector(".tab.on");
+  if(on&&on.getAttribute("data-tab")!=="calc"){showTab("calc");return true}
+  return false;
+};
+function applyLanguage(){
+  var L=t();
+  document.documentElement.lang=settings.lang;
+  document.querySelectorAll("[data-i18n]").forEach(function(el){
+    var k=el.getAttribute("data-i18n");if(L[k])el.textContent=L[k];
+  });
+  $("tabs").innerHTML=TABIDS.map(function(id){
+    return '<button class="tab" data-tab="'+id+'">'+L.tabs[id]+"</button>"}).join("");
+  document.querySelectorAll(".tab").forEach(function(b){
+    b.onclick=function(){showTab(b.getAttribute("data-tab"))};
+  });
+  showTab(document.querySelector(".panel.on")?document.querySelector(".panel.on").id.replace("panel-",""):"calc");
+  $("pctSeg").querySelectorAll("button").forEach(function(b){b.textContent=L.pctSeg[b.getAttribute("data-pct")]});
+  $("finSeg").querySelectorAll("button").forEach(function(b){b.textContent=L.finSeg[b.getAttribute("data-fin")]});
+  $("hSex").options[0].textContent=L.male;$("hSex").options[1].textContent=L.female;
+  [L.act1,L.act2,L.act3,L.act4,L.act5].forEach(function(txt,i){$("hActivity").options[i].textContent=txt});
+  $("advSeg").querySelectorAll("button").forEach(function(b){b.textContent=L.advSeg[b.getAttribute("data-adv")]});
+  if($("pgOp").options&&$("pgOp").options[0])$("pgOp").options[0].textContent=L.convertBase;
+  $("lType").options[0].textContent=L.eff;$("lType").options[1].textContent=L.flat;
+  var cat=$("convCat").value||"length";
+  $("convCat").innerHTML=Object.keys(CONV).map(function(c){
+    return '<option value="'+c+'">'+L.convCats[c]+"</option>"}).join("");
+  $("convCat").value=cat;fillConvUnits(true);
+  var curOpts=CURR.map(function(c){return '<option value="'+c[0]+'">'+c[0]+" ("+c[1]+")</option>"}).join("");
+  var fxF=$("fxFrom").value,fxT=$("fxTo").value;
+  $("fxFrom").innerHTML=curOpts;$("fxTo").innerHTML=curOpts;
+  $("fxFrom").value=fxF||settings.currency;$("fxTo").value=fxT||"USD";
+  $("setLang").innerHTML=LANGS.map(function(l){return '<option value="'+l[0]+'">'+l[1]+"</option>"}).join("");
+  $("setLang").value=settings.lang;
+  $("setCurrency").innerHTML=curOpts;$("setCurrency").value=settings.currency;
+  $("themeGrid").innerHTML=THEMES.map(function(th){
+    return '<div class="themeopt'+(settings.theme===th[0]?" on":"")+'" data-theme-opt="'+th[0]+
+      '"><div class="swatch" style="background:'+th[1]+'"></div>'+L.themes[th[0]]+"</div>"}).join("");
+  document.querySelectorAll("[data-theme-opt]").forEach(function(el){
+    el.onclick=function(){
+      settings.theme=el.getAttribute("data-theme-opt");saveSettings();applyTheme();applyLanguage();
+    };
+  });
+  $("aboutText").textContent=L.aboutBody;
+  $("privacyText").textContent=L.privacyBody+" "+(L.privacyExtra||"");
+  renderHistory();renderCalc();renderNotifSettings();syncNotifications();
+}
+$("setLang").onchange=function(){settings.lang=this.value;saveSettings();applyLanguage()};
+$("setCurrency").onchange=function(){settings.currency=this.value;saveSettings()};
+
+/* ================= Mulai ================= */
+try{
+  applyTheme();
+  buildKeys();
+  applyLanguage();
+  showTab("calc");
+  renderCalc();
+  window.__kqReady=true;
+  maybeAskPermissionFirstLaunch();
+}catch(e){
+  if(window.__kqShowError)window.__kqShowError(e&&e.message?e.message:String(e));
+}
+window.KalkulatorQ={settings:settings,press:press,showTab:showTab,evaluate:evaluate,bmiValue:bmiValue,solveQuadratic:solveQuadratic,solveLinear:solveLinear,fractionCalc:fractionCalc,healthCalc:healthCalc,dueDateCalc:dueDateCalc,matrixDet:matrixDet,matrixInv:matrixInv,matrixAdd:matrixAdd,matrixMul:matrixMul,statsCalc:statsCalc,parseBase:parseBase,
+  getHistory:function(){return histData},getExpr:function(){return expr}};
+})();
+</script>
+</body>
+</html>

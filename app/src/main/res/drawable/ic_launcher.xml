@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+    <!-- Latar hijau tua membulat, saudara DompetQ -->
+    <path
+        android:fillColor="#0B3D2E"
+        android:pathData="M18,4h72a14,14 0,0 1,14 14v72a14,14 0,0 1,-14 14h-72a14,14 0,0 1,-14 -14v-72a14,14 0,0 1,14 -14z" />
+    <!-- Badan kalkulator putih -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M34,16h40a8,8 0,0 1,8 8v60a8,8 0,0 1,-8 8h-40a8,8 0,0 1,-8 -8v-60a8,8 0,0 1,8 -8z" />
+    <!-- Layar -->
+    <path
+        android:fillColor="#D9F5E8"
+        android:pathData="M34,26h40v14h-40z" />
+    <path
+        android:fillColor="#0E7A5F"
+        android:pathData="M58,30h12v6h-12z" />
+    <!-- Tombol-tombol -->
+    <path android:fillColor="#0E7A5F" android:pathData="M34,48h9v9h-9z" />
+    <path android:fillColor="#B9CFC6" android:pathData="M49,48h9v9h-9z" />
+    <path android:fillColor="#B9CFC6" android:pathData="M64,48h10v9h-10z" />
+    <path android:fillColor="#B9CFC6" android:pathData="M34,62h9v9h-9z" />
+    <path android:fillColor="#B9CFC6" android:pathData="M49,62h9v9h-9z" />
+    <path android:fillColor="#F59E0B" android:pathData="M64,62h10v9h-10z" />
+    <path android:fillColor="#B9CFC6" android:pathData="M34,76h9v9h-9z" />
+    <path android:fillColor="#B9CFC6" android:pathData="M49,76h9v9h-9z" />
+    <path android:fillColor="#25D69A" android:pathData="M64,76h10v9h-10z" />
+</vector>
