@@ -56,7 +56,7 @@ Butuh JDK 17 dan Android SDK (platform + build-tools), lalu:
 KS_PASS='kata-sandi-keystore-lokalmu' ./build.sh
 ```
 
-Hasilnya `KalkulatorQ.apk` (package `com.kalkulatorq.app`, versi 1.1.0).
+Hasilnya `KalkulatorQ.apk` (package `com.kalkulatorq.app`, versi 1.1.1).
 Build pertama membuat keystore lokal `keystore.jks` dengan kata sandi dari
 `KS_PASS`; build berikutnya memakai keystore yang sama supaya APK baru
 bisa menimpa versi lama. **Jangan unggah keystore atau kata sandinya ke

@@ -5,7 +5,7 @@
   <rect width="1024" height="500" fill="url(#g)"/>
   <rect x="90" y="70" width="250" height="360" rx="36" fill="#FFFFFF"/>
   <rect x="118" y="100" width="194" height="64" rx="12" fill="#D9F5E8"/>
-  <text x="300" y="148" font-family="sans-serif" font-size="40" font-weight="bold" fill="#0E7A5F" text-anchor="end">1.1.0</text>
+  <text x="300" y="148" font-family="sans-serif" font-size="40" font-weight="bold" fill="#0E7A5F" text-anchor="end">1.1.1</text>
   <g fill="#B9CFC6">
     <rect x="118" y="190" width="52" height="44" rx="10"/><rect x="189" y="190" width="52" height="44" rx="10"/><rect x="260" y="190" width="52" height="44" rx="10"/>
     <rect x="118" y="252" width="52" height="44" rx="10"/><rect x="189" y="252" width="52" height="44" rx="10"/>

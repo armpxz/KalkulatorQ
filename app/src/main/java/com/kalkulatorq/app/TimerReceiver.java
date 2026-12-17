@@ -8,7 +8,11 @@ import android.content.Intent;
 public class TimerReceiver extends BroadcastReceiver {
     @Override
     public void onReceive(Context context, Intent intent) {
-        NotificationHelper.timerFired(context,
-                intent.getStringExtra("title"), intent.getStringExtra("body"));
+        try {
+            NotificationHelper.timerFired(context,
+                    intent != null ? intent.getStringExtra("title") : null,
+                    intent != null ? intent.getStringExtra("body") : null);
+        } catch (Exception ignored) {
+        }
     }
 }

@@ -10,8 +10,15 @@ public class NotificationJobService extends JobService {
         String kind = params.getExtras() != null
                 ? params.getExtras().getString("kind", "") : "";
         new Thread(() -> {
-            NotificationHelper.runJob(getApplicationContext(), kind);
-            jobFinished(params, false);
+            try {
+                NotificationHelper.runJob(getApplicationContext(), kind);
+            } catch (Exception ignored) {
+            } finally {
+                try {
+                    jobFinished(params, false);
+                } catch (Exception ignored) {
+                }
+            }
         }).start();
         return true;
     }

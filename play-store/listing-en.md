@@ -38,7 +38,7 @@ build with 💕 by Aliffatur
 ## Category
 Tools
 
-## Release notes v1.1.0
+## Release notes v1.1.1
 New Advanced mode (function graph, equations, fractions, matrices,
 statistics, programmer), complete BMI & Health calculator, timer,
 water/health/update reminder notifications with first-launch permission,

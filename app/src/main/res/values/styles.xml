@@ -5,6 +5,9 @@
         <item name="android:navigationBarColor">#ffffff</item>
         <item name="android:windowLightNavigationBar">true</item>
         <item name="android:fontFamily">sans</item>
-        <item name="android:windowBackground">@drawable/splash</item>
+        <!-- Latar jendela polos: layer-list berisi vector pada windowBackground
+             bisa gagal di-inflate di sebagian perangkat dan membuat aplikasi
+             crash saat dibuka. Splash Android 12+ memakai ikon aplikasi. -->
+        <item name="android:windowBackground">@color/ic_launcher_background</item>
     </style>
 </resources>

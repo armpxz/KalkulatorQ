@@ -37,7 +37,7 @@ build with 💕 by Aliffatur
 ## Kategori
 Alat (Tools)
 
-## Catatan rilis v1.1.0
+## Catatan rilis v1.1.1
 Mode Lanjutan baru (grafik fungsi, persamaan, pecahan, matriks, statistik,
 programmer), Kalkulator BMI & Kesehatan lengkap, timer, notifikasi
 pengingat air/kesehatan/update dengan izin pertama install, ikon adaptif,

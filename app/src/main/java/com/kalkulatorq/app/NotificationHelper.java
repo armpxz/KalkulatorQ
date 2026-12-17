@@ -41,7 +41,7 @@ public final class NotificationHelper {
     private static final int JOB_HEALTH = 4102;
     private static final int JOB_UPDATE = 4103;
     private static final int REQ_TIMER = 4201;
-    static final String CURRENT_VERSION = "1.1.0";
+    static final String CURRENT_VERSION = "1.1.1";
     static final String RELEASES_URL = "https://github.com/armpxz/KalkulatorQ/releases";
 
     private NotificationHelper() {}
@@ -82,9 +82,13 @@ public final class NotificationHelper {
     }
 
     public static boolean permissionGranted(Context ctx) {
-        if (Build.VERSION.SDK_INT < 33) return true;
-        return ctx.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
-                == PackageManager.PERMISSION_GRANTED;
+        try {
+            if (Build.VERSION.SDK_INT < 33) return true;
+            return ctx.checkSelfPermission(android.Manifest.permission.POST_NOTIFICATIONS)
+                    == PackageManager.PERMISSION_GRANTED;
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     public static String permissionStatus(Context ctx) {
@@ -92,31 +96,52 @@ public final class NotificationHelper {
         return prefs(ctx).getBoolean(KEY_PERMISSION_ASKED, false) ? "denied" : "not_asked";
     }
 
+    /**
+     * Jadwalkan ulang semua pekerjaan berkala. Tidak pernah melempar:
+     * kegagalan satu job (izin, API, atau kebijakan perangkat) tidak
+     * boleh membuat aplikasi crash saat dibuka atau setelah reboot.
+     */
     public static void scheduleJobs(Context ctx) {
-        JobScheduler js = (JobScheduler) ctx.getSystemService(Context.JOB_SCHEDULER_SERVICE);
-        if (js == null) return;
-        SharedPreferences p = prefs(ctx);
-        boolean master = p.getBoolean("master", true);
-        ComponentName svc = new ComponentName(ctx, NotificationJobService.class);
+        try {
+            JobScheduler js = (JobScheduler)
+                    ctx.getSystemService(Context.JOB_SCHEDULER_SERVICE);
+            if (js == null) return;
+            SharedPreferences p = prefs(ctx);
+            boolean master = p.getBoolean("master", true);
+            ComponentName svc = new ComponentName(ctx, NotificationJobService.class);
+            long flex = 15 * 60_000L;
 
-        if (master && p.getBoolean("water", true)) {
-            long interval = p.getInt("waterHours", 2) * 3600_000L;
-            js.schedule(job(JOB_WATER, svc, "water").setPeriodic(interval).build());
-        } else {
-            js.cancel(JOB_WATER);
-        }
-        if (master && p.getBoolean("health", true)) {
-            js.schedule(job(JOB_HEALTH, svc, "health").setPeriodic(24 * 3600_000L).build());
-        } else {
-            js.cancel(JOB_HEALTH);
-        }
-        if (master && p.getBoolean("update", true)) {
-            js.schedule(job(JOB_UPDATE, svc, "update")
-                    .setPeriodic(24 * 3600_000L)
-                    .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
-                    .build());
-        } else {
-            js.cancel(JOB_UPDATE);
+            try {
+                if (master && p.getBoolean("water", true)) {
+                    long hours = Math.max(1, Math.min(8, p.getInt("waterHours", 2)));
+                    js.schedule(job(JOB_WATER, svc, "water")
+                            .setPeriodic(hours * 3600_000L, flex).build());
+                } else {
+                    js.cancel(JOB_WATER);
+                }
+            } catch (Exception ignored) {
+            }
+            try {
+                if (master && p.getBoolean("health", true)) {
+                    js.schedule(job(JOB_HEALTH, svc, "health")
+                            .setPeriodic(24 * 3600_000L, flex).build());
+                } else {
+                    js.cancel(JOB_HEALTH);
+                }
+            } catch (Exception ignored) {
+            }
+            try {
+                if (master && p.getBoolean("update", true)) {
+                    js.schedule(job(JOB_UPDATE, svc, "update")
+                            .setPeriodic(24 * 3600_000L, flex)
+                            .setRequiredNetworkType(JobInfo.NETWORK_TYPE_ANY)
+                            .build());
+                } else {
+                    js.cancel(JOB_UPDATE);
+                }
+            } catch (Exception ignored) {
+            }
+        } catch (Exception ignored) {
         }
     }
 
@@ -135,6 +160,7 @@ public final class NotificationHelper {
     }
 
     static void ensureChannels(Context ctx) {
+        try {
         if (Build.VERSION.SDK_INT < 26) return;
         NotificationManager nm =
                 (NotificationManager) ctx.getSystemService(Context.NOTIFICATION_SERVICE);
@@ -147,10 +173,13 @@ public final class NotificationHelper {
                 txt(ctx, "chUpdate", "Update aplikasi"), NotificationManager.IMPORTANCE_DEFAULT));
         nm.createNotificationChannel(new NotificationChannel(CH_TIMER,
                 txt(ctx, "chTimer", "Timer"), NotificationManager.IMPORTANCE_HIGH));
+        } catch (Exception ignored) {
+        }
     }
 
     static void notify(Context ctx, int id, String channel, String title, String body,
                        Intent tapIntent) {
+        try {
         SharedPreferences p = prefs(ctx);
         if (!p.getBoolean("master", true) || !permissionGranted(ctx)) return;
         ensureChannels(ctx);
@@ -168,9 +197,8 @@ public final class NotificationHelper {
                 .setStyle(new Notification.BigTextStyle().bigText(body))
                 .setContentIntent(pi)
                 .setAutoCancel(true);
-        try {
-            nm.notify(id, b.build());
-        } catch (SecurityException ignored) {
+        nm.notify(id, b.build());
+        } catch (Exception ignored) {
         }
     }
 
@@ -183,6 +211,7 @@ public final class NotificationHelper {
 
     /** Dipanggil NotificationJobService sesuai jenis pekerjaan. */
     public static void runJob(Context ctx, String kind) {
+        try {
         SharedPreferences p = prefs(ctx);
         if (!p.getBoolean("master", true)) return;
         if ("water".equals(kind)) {
@@ -199,6 +228,8 @@ public final class NotificationHelper {
                     openAppIntent(ctx, "bmi"));
         } else if ("update".equals(kind)) {
             if (p.getBoolean("update", true)) checkUpdate(ctx);
+        }
+        } catch (Exception ignored) {
         }
     }
 
@@ -259,6 +290,7 @@ public final class NotificationHelper {
 
     /** Jadwalkan notifikasi timer selesai (alarm tidak eksak, tanpa izin khusus). */
     public static void scheduleTimer(Context ctx, long seconds, String title, String body) {
+        try {
         cancelTimer(ctx);
         if (!prefs(ctx).getBoolean("master", true)
                 || !prefs(ctx).getBoolean("timer", true)) return;
@@ -275,9 +307,12 @@ public final class NotificationHelper {
         } else {
             am.set(AlarmManager.RTC_WAKEUP, at, pi);
         }
+        } catch (Exception ignored) {
+        }
     }
 
     public static void cancelTimer(Context ctx) {
+        try {
         AlarmManager am = (AlarmManager) ctx.getSystemService(Context.ALARM_SERVICE);
         if (am == null) return;
         Intent i = new Intent(ctx, TimerReceiver.class);
@@ -287,9 +322,12 @@ public final class NotificationHelper {
             am.cancel(pi);
             pi.cancel();
         }
+        } catch (Exception ignored) {
+        }
     }
 
     static void timerFired(Context ctx, String title, String body) {
+        try {
         if (!prefs(ctx).getBoolean("timer", true)) return;
         notify(ctx, 5104, CH_TIMER,
                 title == null || title.isEmpty()
@@ -297,5 +335,7 @@ public final class NotificationHelper {
                 body == null || body.isEmpty()
                         ? txt(ctx, "timerBody", "Waktu hitung mundurmu sudah habis.") : body,
                 openAppIntent(ctx, "other"));
+        } catch (Exception ignored) {
+        }
     }
 }
